@@ -17,7 +17,7 @@ window.SITE = {
   // Buttons and links used across the site
   links: {
     bookCall: "https://wa.me/919321474231?text=Hi%2C%20I%27d%20like%20to%20book%20a%20call%20with%20Proption%20Fintech",
-    watchDemo: "https://www.youtube.com/",           // ← put your demo video link
+    watchDemo: "https://www.youtube.com/@RuchinTejawat92/videos",   // Watch Demo button
     curriculum: "#curriculum",                        // "#curriculum" opens the pop-up; or put a PDF / form link
     // Button next to the performance chart
     performanceLink: "https://docs.google.com/spreadsheets/d/17cfDVer-_asbVh2n-GQQEr6pzwi67_j93nmq8z9OeYs/edit?gid=874859976#gid=874859976",
