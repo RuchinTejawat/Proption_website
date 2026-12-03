@@ -548,3 +548,45 @@ body { background: var(--bg); }
   .tfeat .ticks { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ─── Alignment pass ─────────────────────────────────────────────────── */
+/* animation panels: subtle grid on navy instead of bright page-border colour */
+:root { --viz-grid: #1c2530; --viz-dim: #6b7785; --viz-peg: #2b3a48; }
+[data-theme="light"] { --viz-grid: #22325e; --viz-dim: #8393bb; --viz-peg: #6b7cab; }
+
+/* hero: chart top lines up with the headline instead of floating */
+.hero { align-items: start; }
+.hero-art { margin-top: 62px; }
+
+/* stats strip: first column text lines up with the page edge */
+.strip-in > div:first-child { padding-left: 0; }
+
+/* product cards: the grey detail box fills the card height, button sits at the bottom */
+.product .side { align-self: stretch; display: flex; flex-direction: column; }
+.product .side .btn { margin-top: auto; }
+.product .side .kv:last-of-type { margin-bottom: 18px; }
+
+/* Academy heading starts at the top like every other section */
+.acad-head { align-items: start; }
+
+/* the banner is its own box, so it doesn't need a full section gap above it */
+#cta { padding-top: 16px; }
+
+@media (max-width: 1080px) {
+  .tiles .tile:last-child { grid-column: span 2; }
+}
+@media (max-width: 900px) {
+  .hero-art { margin-top: 0; }
+  .strip-in > div:nth-child(odd) { padding-left: 0; }
+}
+@media (max-width: 720px) {
+  .tiles .tile:last-child { grid-column: 1 / -1; }
+  #cta { padding-top: 8px; }
+}
+/* option chain: rows fill the panel evenly */
+.hv-chain td { height: 27px; }
+@media (max-width: 600px) {
+  .viz-chain { aspect-ratio: 1 / 1; }
+  .hv-chain td { height: 24px; }
+}

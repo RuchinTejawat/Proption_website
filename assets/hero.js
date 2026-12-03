@@ -8,7 +8,7 @@
   let C = {};
   const readColors = () => {
     C = { green: css("--green", "#12d99a"), green2: css("--green-2", "#7ff0c6"), orange: css("--orange", "#f7a531"),
-          red: "#f0616d", grid: css("--line", "#1c2530"), dim: css("--muted-2", "#6b7785"), text: css("--text", "#f2f5f7") };
+          red: "#f0616d", grid: css("--viz-grid", css("--line", "#1c2530")), dim: css("--viz-dim", css("--muted-2", "#6b7785")), peg: css("--viz-peg", css("--line", "#2b3a48")), text: css("--text", "#f2f5f7") };
   };
   const rgba = (hex, a) => { const h = hex.replace("#", ""); const n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 
@@ -148,7 +148,7 @@
       });
       ctx.font = "10.5px 'JetBrains Mono', monospace"; ctx.textAlign = "center"; ctx.fillStyle = C.dim;
       [["−2σ", -2], ["−1σ", -1], ["μ", 0], ["+1σ", 1], ["+2σ", 2]].forEach(([t, k]) => ctx.fillText(t, binX(mid + k * sd), baseY + 16));
-      ctx.fillStyle = C.grid; for (let r = 0; r < ROWS; r++) for (let j = 0; j <= r; j++) { ctx.beginPath(); ctx.arc(pegX(r, j), pegY(r), 2.2, 0, 7); ctx.fill(); }
+      ctx.fillStyle = C.peg; for (let r = 0; r < ROWS; r++) for (let j = 0; j <= r; j++) { ctx.beginPath(); ctx.arc(pegX(r, j), pegY(r), 2.2, 0, 7); ctx.fill(); }
       const maxB = Math.max(8, ...bins), availH = baseY - pegY(ROWS) - 12;
       bins.forEach((x, i) => {
         const bh = (x / maxB) * availH, dist = Math.abs(i - mid);
@@ -180,7 +180,7 @@
   function chain(host) {
     let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     let spot = 24012.35; const em = 198, strikes = [];
-    for (let k = 23700; k <= 24300; k += 50) strikes.push(k);
+    for (let k = 23750; k <= 24250; k += 50) strikes.push(k);
     const iv = (k) => 0.13 + (Math.abs(k - spot) / 24000) * 0.4;
     const prem = (k, ce) => Math.max(0, ce ? spot - k : k - spot) + 95 * Math.exp(-(((k - spot) / 260) ** 2)) * (iv(k) / 0.13) + 1.5;
     const oi = strikes.map((k) => ({ ce: 20 + 80 * rnd() * (k > 24000 ? 1.4 : 0.7), pe: 20 + 80 * rnd() * (k < 24000 ? 1.4 : 0.7) }));
