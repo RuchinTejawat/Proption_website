@@ -34,12 +34,12 @@ window.SITE = {
   // ─── Homepage hero ───────────────────────────────────────────────────
   // visual: "curve" draws your live equity curve; set to "" for no animation.
   hero: {
-    badge: "Verified on Zerodha",
+    badge: "SEBI Registered Research Analyst · INH000017879",
     line1: "Compound your",
     line2: "capital.",           // green
     line3: "Master the",
     line4: "markets.",           // orange
-    text: "India's research-first fintech delivering institutional-grade quant strategies and a world-class stock market academy — built by quant experts.",
+    text: "A quant research and education firm from Udaipur, founded by an IIT Kanpur alumnus. We trade a rules-based intraday options system on NIFTY and SENSEX, and teach the statistics behind it.",
     primaryCta: "Explore Strategies",
     secondaryCta: "Watch Demo",
     visual: "curve",
@@ -48,10 +48,10 @@ window.SITE = {
   },
 
   performance: {
-    badge: "Verified Performance",
-    titleA: "12 months of",
-    titleB: "verified alpha.",
-    text: "Cumulative net returns of our flagship strategy, independently verified on Zerodha. Past performance is not indicative of future results.",
+    badge: "Live Performance",
+    titleA: "Every trading day,",
+    titleB: "on the record.",
+    text: "Cumulative net returns of our flagship strategy since 1 January 2026, after all charges, including every losing day. Past performance is not indicative of future results.",
     seriesName: "Proption Quant Strategy",
   },
 
@@ -91,15 +91,15 @@ window.SITE = {
     },
     visualCaption: "Every trade is one draw from a distribution. Watch the law of large numbers build the bell curve: about 68% of outcomes land within ±1σ and 95% within ±2σ.",
     badge: "Proption Academy",
-    titleA: "Learn the markets from",
-    titleB: "Quant Experts.",
+    titleA: "Learn options from",
+    titleB: "the people who trade them.",
     tag: "Flagship · Beginner to Advanced",
     name: "Statistical Options Trading Program",
-    text: "A structured, statistics-first program built for serious traders who want to move beyond guesswork. Learn the exact framework — probability, volatility, Greeks, position sizing and disciplined risk management — that powers our verified flagship strategy.",
+    text: "A structured, statistics-first program built for serious traders who want to move beyond guesswork. Learn the exact framework — probability, volatility, Greeks, position sizing and disciplined risk management — that runs our live flagship strategy.",
     features: [
       { icon: "play", strong: "2 weeks", text: "· Live + Recorded" },
       { icon: "users", strong: "", text: "Cohort + community" },
-      { icon: "shield", strong: "", text: "Mentored by quant experts" },
+      { icon: "shield", strong: "", text: "Taught by the strategy's designer" },
     ],
     fee: "",            // leave empty to hide the fee; e.g. "₹20,000"
     feeNote: "",        // e.g. "+ GST · one-time"
@@ -119,8 +119,8 @@ window.SITE = {
         ["Format", "Live + Recorded"],
       ],
       benefits: [
-        "Live + recorded sessions by quant experts",
-        "Real, verified trade examples from our flagship strategy",
+        "Live + recorded sessions with Ruchin Tejawat",
+        "Real trade examples from our live strategy",
         "Statistical & probability-driven approach (not chart guessing)",
         "Hands-on with option chain, Greeks, IV and position sizing",
         "Lifetime access to recordings & curriculum updates",

@@ -82,9 +82,9 @@
       <p class="lead">${esc(H.text)}</p>
       <div class="hero-ctas">${btn("#strategies", H.primaryCta)}<a class="btn btn-ghost" href="${esc(S.links.watchDemo)}"${ext(S.links.watchDemo)}>${I.play}${esc(H.secondaryCta)}</a></div>
       <div class="hero-stats">
-        <div><div class="v" data-k="returnPct">—</div><div class="l">1Y Return</div></div>
-        <div><div class="v" data-k="netPnl">—</div><div class="l">Net PnL</div></div>
-        <div><div class="v" data-k="sharpe">—</div><div class="l">Sharpe</div></div>
+        <div><div class="v" data-k="returnPct">—</div><div class="l" data-k="yearRet">Net return</div></div>
+        <div><div class="v" data-k="maxDD">—</div><div class="l">Max drawdown</div></div>
+        <div><div class="v" data-k="tradingDays">—</div><div class="l">Trading days</div></div>
       </div>
     ${H.founder ? `<a class="founder" href="#about"><img src="${esc(H.founder.photo)}" alt="${esc(H.founder.name)}" width="48" height="48"><span><strong>${esc(H.founder.name)}</strong><small>${esc(H.founder.line)}</small></span></a>` : ""}
     </div>
@@ -92,7 +92,7 @@
   if (H.visual) window.ProptionVisuals.mount($("viz-hero"), H.visual);
 
   $("strip").innerHTML = `<div class="container strip-in">
-    <div><div class="k-label">1Y Net Return</div><div class="k-val" data-k="returnPct">—</div><div class="k-sub">verified on Zerodha</div></div>
+    <div><div class="k-label" data-k="yearRetUp">Net Return</div><div class="k-val" data-k="returnPct">—</div><div class="k-sub">since 1 Jan · after charges</div></div>
     <div><div class="k-label">Net PnL</div><div class="k-val" data-k="netPnl">—</div><div class="k-sub" data-k="capitalNote">&nbsp;</div></div>
     <div><div class="k-label">Sharpe Ratio</div><div class="k-val white" data-k="sharpe">—</div><div class="k-sub">risk-adjusted</div></div>
     <div><div class="k-label">Win Rate</div><div class="k-val" data-k="winRate">—</div><div class="k-sub" data-k="rrNote">&nbsp;</div></div>
@@ -121,7 +121,7 @@
       ${[["Net PnL", "netPnl"], ["% Return", "returnPct"], ["Sharpe", "sharpe"], ["Win Rate", "winRate"], ["Avg RR", "avgRR"], ["Max DD", "maxDD"], ["Avg Profit", "avgProfit"]]
         .map(([l, k]) => `<div class="tile"><div class="k-label">${l}</div><div class="tv" data-k="${k}">—</div></div>`).join("")}
     </div>
-    <div class="live-note"><i class="live-dot"></i><span id="updated">Live data · auto-synced from verified Zerodha P&amp;L</span></div>`;
+    <div class="live-note"><i class="live-dot"></i><span id="updated">Updated from our trading records</span></div>`;
   });
 
   // ─── Quant Strategies ─────────────────────────────────────────────────────────────────
@@ -134,9 +134,9 @@
     <div class="product" style="margin-top:40px">
       <div><span class="chip">${esc(M.tag)}</span><h3>${esc(M.name)}</h3><p>${esc(M.text)}</p>${feats(M.features)}</div>
       <div class="side">
-        <div class="k-label">1Y Verified Return</div>
+        <div class="k-label" data-k="sideLabel">Net return</div>
         <div class="big" data-k="returnPct">—</div>
-        <div class="note">Live · Zerodha verified</div>
+        <div class="note" data-k="sideNote">Live account · after charges</div>
         <div class="kv"><span>Min. Capital</span><span>${esc(M.minCapital)}</span></div>
         <div class="kv"><span>Win Rate</span><span class="mono" data-k="winRate">—</span></div>
         <div class="kv"><span>Sharpe</span><span class="mono" data-k="sharpe">—</span></div>
@@ -289,6 +289,7 @@
     const s = d.stats;
     const pct = (v) => (v == null ? "—" : `${Number(v).toFixed(2)}%`);
     const signed = (v) => (v == null ? "—" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}%`);
+    const yr = (d.period && d.period.from ? d.period.from.slice(0, 4) : String(new Date().getFullYear()));
     const vals = {
       returnPct: pct(s.returnPct), returnPctSigned: signed(s.returnPct),
       netPnl: inr(s.netPnl), sharpe: s.sharpe == null ? "—" : Number(s.sharpe).toFixed(2),
@@ -298,12 +299,15 @@
       niftySigned: signed(s.niftyReturn), alphaSigned: signed(s.alpha),
       capitalNote: s.tradingDays ? `net of charges · ${s.tradingDays} trading days` : "net of charges",
       rrNote: s.avgRR == null ? "" : `avg RR ${Number(s.avgRR).toFixed(2)}`,
+      tradingDays: s.tradingDays ? String(s.tradingDays) : "—",
+      yearRet: `${yr} net return`, yearRetUp: `${yr} Net Return`, sideLabel: `Net return in ${yr}`,
+      sideNote: s.tradingDays ? `Live account · ${s.tradingDays} trading days · after charges` : "Live account · after charges",
     };
     document.querySelectorAll("[data-k]").forEach((el) => { const k = el.dataset.k; if (k in vals) el.textContent = vals[k]; });
     if (s.niftyReturn == null) { $("lg-nifty").style.display = "none"; $("lg-alpha").style.display = "none"; }
     const vl = $("verified-link");
     const vu = S.links.performanceLink || d.verifiedUrl; if (vu) vl.href = vu; else vl.removeAttribute("href");
-    $("updated").textContent = `Live data · auto-synced from verified Zerodha P&L · Last updated ${new Date(d.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}`;
+    $("updated").textContent = `Updated from our trading records · Last updated ${new Date(d.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}`;
     drawChart($("chart"), d.series || [], d.benchmark || []);
     if (window.ProptionVisuals) window.ProptionVisuals.setData(d);
   }
