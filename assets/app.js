@@ -221,7 +221,14 @@
     <span class="badge">${esc(B.badge)}</span>
     <h3 style="margin-top:14px">${esc(B.titleA)} <span class="g">${esc(B.titleB)}</span></h3>
     <p class="modal-lead">${esc(B.text)}</p>
-    <div class="team-grid">${B.team.map((p, i) => `<div class="tcard">
+    ${B.team.map((p, i) => p.featured ? `<div class="tfeat">
+      ${avatar(p, "avatar avatar-xl")}
+      <div class="tfeat-body">
+        <div class="tfeat-head"><div><h4>${esc(p.name)}</h4><div class="trole">${esc(p.role)}</div></div><div class="texp">${esc(p.exp)}</div></div>
+        <p>${esc(p.bio)}</p>
+        <ul class="ticks">${p.points.map((x) => `<li>${I.shield}<span>${esc(x)}</span></li>`).join("")}</ul>
+      </div></div>` : "").join("")}
+    <div class="team-grid">${B.team.map((p, i) => p.featured ? "" : `<div class="tcard${p.lead ? " lead" : ""}">
       <div class="thead">${avatar(p)}<div><h4>${esc(p.name)}</h4><div class="texp">${esc(p.exp)}</div></div></div>
       <div class="trole">${esc(p.role)}</div>
       <ul class="tpts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>

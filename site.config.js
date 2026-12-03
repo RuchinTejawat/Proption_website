@@ -158,24 +158,28 @@ window.SITE = {
     titleA: "Built by",
     titleB: "quants, for traders.",
     text: "Proption Fintech is a quant-led research and education firm from Udaipur. We combine statistics, data and disciplined execution to help traders make better decisions.",
+    // Order here = order on the site. featured: one large card on top; lead: two-card row; the rest: three-card row.
     team: [
       {
-        name: "Kishore Kumar", exp: "15+ years of experience",
-        role: "Senior Software Engineer | Trading Systems & Infrastructure", photo: "",
-        points: ["Ex — Wipro / Honeywell", "Deep experience with broker APIs", "Designed distributed algo execution", "Strong DevOps exposure"],
-        bio: "Kishore brings over 15 years of deep hands-on experience in designing, building, and maintaining automated trading infrastructure. Having worked at global technology leaders like Wipro and Honeywell, he specializes in broker API integrations, distributed algorithmic execution engines, and robust DevOps practices that keep mission-critical trading systems running 24/7.",
+        featured: true,   // shown large at the top
+        name: "Ruchin Tejawat", exp: "12+ years of experience",
+        role: "Real-Time Trading Strategist | Quant Research", photo: "assets/team/ruchin.jpg",
+        points: ["Alumnus — IIT Kanpur", "Research Associate — IIM Udaipur", "Statistical Designing of Options Trading Systems", "Managing Different Risk Profiles"],
+        bio: "An IIT Kanpur alumnus and Research Associate at IIM Udaipur, Ruchin combines academic rigor with 12+ years of live-market experience. His expertise lies in the statistical design of options trading systems, dynamic risk profiling, and translating quantitative research into profitable, real-time execution strategies.",
       },
       {
+        lead: true,       // shown in the two-card row
         name: "CA Prachi Mehta", exp: "8+ years of experience",
         role: "Chartered Accountant | SEBI Registered Research Analyst", photo: "",
         points: ["SEBI RA — INH000017879", "Ex. Hedge Fund Admin (Citco, Morgan Stanley)", "Expertise in Cash Market Portfolios", "Designing Swing & Long-Term Investing Systems"],
         bio: "A Chartered Accountant and SEBI Registered Research Analyst (INH000017879), Prachi has spent over 8 years at the intersection of finance, compliance, and fund administration. Her prior roles at Citco and Morgan Stanley gave her an insider's view into hedge fund operations, cash-market portfolio construction, and the design of disciplined swing and long-term investing frameworks.",
       },
       {
-        name: "Ruchin Tejawat", exp: "12+ years of experience",
-        role: "Real-Time Trading Strategist | Quant Research", photo: "assets/team/ruchin.jpg",
-        points: ["Alumnus — IIT Kanpur", "Research Associate — IIM Udaipur", "Statistical Designing of Options Trading Systems", "Managing Different Risk Profiles"],
-        bio: "An IIT Kanpur alumnus and Research Associate at IIM Udaipur, Ruchin combines academic rigor with 12+ years of live-market experience. His expertise lies in the statistical design of options trading systems, dynamic risk profiling, and translating quantitative research into profitable, real-time execution strategies.",
+        lead: true,
+        name: "Kishore Kumar", exp: "15+ years of experience",
+        role: "Senior Software Engineer | Trading Systems & Infrastructure", photo: "",
+        points: ["Ex — Wipro / Honeywell", "Deep experience with broker APIs", "Designed distributed algo execution", "Strong DevOps exposure"],
+        bio: "Kishore brings over 15 years of deep hands-on experience in designing, building, and maintaining automated trading infrastructure. Having worked at global technology leaders like Wipro and Honeywell, he specializes in broker API integrations, distributed algorithmic execution engines, and robust DevOps practices that keep mission-critical trading systems running 24/7.",
       },
       {
         name: "Aviroop", exp: "2 years of experience",

@@ -523,3 +523,28 @@ body { background: var(--bg); }
   .founder { border-radius: 16px; align-items: center; }
   .founder small { font-size: 12px; }
 }
+
+
+/* ─── About: founder on top, then 2 leads, then 3 developers ─────────── */
+.tfeat { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 26px; align-items: start; padding: 22px; margin-bottom: 14px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; }
+.avatar-xl { width: 168px; height: 168px; border-radius: 16px; font-size: 44px; }
+.tfeat-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.tfeat h4 { margin: 0 0 2px; font-family: var(--display); font-size: 22px; letter-spacing: -0.01em; }
+.tfeat .trole { margin-bottom: 0; }
+.tfeat .texp { padding: 3px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); white-space: nowrap; }
+.tfeat p { color: var(--text-2); margin: 0 0 14px; font-size: 15px; }
+.tfeat .ticks { grid-template-columns: 1fr 1fr; }
+.team-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.team-grid .tcard { grid-column: span 2; }
+.team-grid .tcard.lead { grid-column: span 3; }
+@media (max-width: 900px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-grid .tcard, .team-grid .tcard.lead { grid-column: span 1; }
+}
+@media (max-width: 600px) {
+  .tfeat { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+  .avatar-xl { width: 112px; height: 112px; }
+  .tfeat .ticks { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+}
