@@ -34,7 +34,7 @@ window.SITE = {
   // ─── Homepage hero ───────────────────────────────────────────────────
   // visual: "curve" draws your live equity curve; set to "" for no animation.
   hero: {
-    badge: "SEBI Registered Research Analyst · INH000017879",
+    badge: "Quant-led research & market education",
     line1: "Compound your",
     line2: "capital.",           // green
     line3: "Master the",
