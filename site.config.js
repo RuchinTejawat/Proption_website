@@ -43,6 +43,8 @@ window.SITE = {
     primaryCta: "Explore Strategies",
     secondaryCta: "Watch Demo",
     visual: "curve",
+    // Founder line under the hero numbers (click opens the About pop-up). Set to null to hide.
+    founder: { name: "Ruchin Tejawat", photo: "assets/team/ruchin.jpg", line: "Founder · Alumnus, IIT Kanpur · Research Associate, IIM Udaipur" },
   },
 
   performance: {
@@ -78,6 +80,15 @@ window.SITE = {
   academy: {
     // Animation beside the Academy heading ("probability" = bell-curve engine). Set to "" to hide.
     visual: "probability",
+    // "Your mentor" card under the course card. Set to null to hide.
+    mentor: {
+      photo: "assets/team/ruchin-academy.jpg",
+      label: "Your mentor",
+      name: "Learn directly from Ruchin Tejawat",
+      text: "Every session is taught by the person who designed and trades the flagship strategy. You learn the same statistical framework, with real trades from live accounts as examples.",
+      points: ["Alumnus — IIT Kanpur", "Research Associate — IIM Udaipur", "12+ years in live markets"],
+      cta: "Meet the team",
+    },
     visualCaption: "Every trade is one draw from a distribution. Watch the law of large numbers build the bell curve: about 68% of outcomes land within ±1σ and 95% within ±2σ.",
     badge: "Proption Academy",
     titleA: "Learn the markets from",
@@ -162,7 +173,7 @@ window.SITE = {
       },
       {
         name: "Ruchin Tejawat", exp: "12+ years of experience",
-        role: "Real-Time Trading Strategist | Quant Research", photo: "",
+        role: "Real-Time Trading Strategist | Quant Research", photo: "assets/team/ruchin.jpg",
         points: ["Alumnus — IIT Kanpur", "Research Associate — IIM Udaipur", "Statistical Designing of Options Trading Systems", "Managing Different Risk Profiles"],
         bio: "An IIT Kanpur alumnus and Research Associate at IIM Udaipur, Ruchin combines academic rigor with 12+ years of live-market experience. His expertise lies in the statistical design of options trading systems, dynamic risk profiling, and translating quantitative research into profitable, real-time execution strategies.",
       },

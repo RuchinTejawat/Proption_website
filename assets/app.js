@@ -86,6 +86,7 @@
         <div><div class="v" data-k="netPnl">—</div><div class="l">Net PnL</div></div>
         <div><div class="v" data-k="sharpe">—</div><div class="l">Sharpe</div></div>
       </div>
+    ${H.founder ? `<a class="founder" href="#about"><img src="${esc(H.founder.photo)}" alt="${esc(H.founder.name)}" width="48" height="48"><span><strong>${esc(H.founder.name)}</strong><small>${esc(H.founder.line)}</small></span></a>` : ""}
     </div>
     <div class="hero-art">${H.visual ? `<div id="viz-hero"></div>` : `<div class="screen">${candleArt()}</div>`}</div>`;
   if (H.visual) window.ProptionVisuals.mount($("viz-hero"), H.visual);
@@ -168,6 +169,18 @@
         <a class="btn btn-primary btn-block" id="curr-btn" href="${esc(link(S.links.curriculum))}"${ext(S.links.curriculum)}>${esc(A.cta)} ${I.arrow}</a>
       </div>
     </div>`;
+  if (A.mentor) {
+    const MT = A.mentor;
+    $("academy").insertAdjacentHTML("beforeend", `<div class="mentor card">
+      <img src="${esc(MT.photo)}" alt="${esc(MT.name.replace(/^Learn directly from /, ""))}" loading="lazy" width="1100" height="771">
+      <div class="mentor-body">
+        <span class="chip">${esc(MT.label)}</span>
+        <h3>${esc(MT.name)}</h3>
+        <p>${esc(MT.text)}</p>
+        <ul class="ticks">${MT.points.map((x) => `<li>${I.shield}<span>${esc(x)}</span></li>`).join("")}</ul>
+        <a class="btn btn-ghost btn-sm" href="#about">${esc(MT.cta)} ${I.arrow}</a>
+      </div></div>`);
+  }
   if (A.visual) window.ProptionVisuals.mount($("viz-acad"), A.visual);
   // Curriculum pop-up
   const CU = A.curriculum;
