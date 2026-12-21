@@ -76,20 +76,6 @@ Those cells can be formulas, so you control the maths in the sheet.
 In Cloudflare: **Pages → your project → Settings → Variables and secrets** add
 `SHEET_ID`, `PERF_GID`, `OVERRIDE_TAB`, `CAPITAL` or `CACHE_SECONDS`. Redeploy.
 
-## Strategy Builder (proption.in/strategy-builder/)
-
-The page lives in `strategy-builder/index.html`, with its logic in `assets/builder.js` and styles in `assets/builder.css`.
-All payoff, breakeven, probability and Greeks maths runs in the visitor's browser.
-
-Prices come from `functions/api/chain.js`, which calls a Google Apps Script web app inside the LiveOptions sheet.
-That script returns only spot, future, lot size, expiry, VIX and the Strike / CE LTP / PE LTP columns of
-`Copy of Nifty_Calc_SA` and `Copy of Sensex_Calc_SA`. It never reads any other tab.
-
-- Cloudflare → Pages → proption-website → Settings → Variables and Secrets → add **CHAIN_SOURCE_URL** as an
-  encrypted secret: the web app URL followed by `?key=` and the script's ACCESS_KEY.
-- Optional: **CHAIN_CACHE_SECONDS** (default 15).
-- Without the secret the page still works: visitors type spot and premiums themselves.
-
 ## First-time deploy (GitHub → Cloudflare Pages)
 
 1. Push this folder to a GitHub repo (e.g. `proption-site`).
