@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strategy Builder — Proption Fintech</title>
+  <meta name="description" content="Build NIFTY and SENSEX option strategies with live premiums: payoff chart at expiry and today, breakevens, max profit and loss, probability of profit and Greeks." />
+  <meta property="og:title" content="Strategy Builder — Proption Fintech" />
+  <meta property="og:description" content="Payoff chart, breakevens, probability of profit and Greeks for NIFTY and SENSEX option strategies." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="../assets/logo-light.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css?v=25" />
+  <link rel="stylesheet" href="../assets/builder.css?v=25" />
+</head>
+<body data-base="../">
+  <header class="nav" id="nav"></header>
+
+  <main class="container sb">
+    <div class="sb-head">
+      <div>
+        <span class="badge"><span class="live-dot" id="sb-dot"></span><span id="sb-status">Connecting to prices…</span></span>
+        <h1>Strategy Builder</h1>
+        <p class="sb-sub">Pick strikes for NIFTY or SENSEX options. Premiums fill in from current prices, and the payoff, breakevens, probability of profit and Greeks update as you go.</p>
+      </div>
+      <div class="sb-index" role="tablist" aria-label="Index">
+        <button class="on" data-idx="nifty" role="tab">NIFTY</button>
+        <button data-idx="sensex" role="tab">SENSEX</button>
+      </div>
+    </div>
+
+    <div class="sb-market" id="sb-market"></div>
+
+    <div class="sb-presets" id="sb-presets"></div>
+
+    <div class="sb-card">
+      <div class="sb-legs-wrap">
+        <table class="sb-legs">
+          <thead><tr><th>Buy / Sell</th><th>Type</th><th>Strike</th><th>Lots</th><th>Premium</th><th>IV</th><th>Qty</th><th></th></tr></thead>
+          <tbody id="sb-legs"></tbody>
+        </table>
+      </div>
+      <div class="sb-legs-foot">
+        <button class="btn btn-ghost btn-sm" id="sb-add">+ Add leg</button>
+        <button class="sb-link" id="sb-clear">Clear all</button>
+      </div>
+    </div>
+
+    <div class="sb-grid">
+      <div class="sb-card sb-chart-card">
+        <div class="sb-chart-top">
+          <div class="sb-legend">
+            <span><i class="ln exp"></i>At expiry</span>
+            <span><i class="ln t0"></i><span id="sb-t0-label">Today (T+0)</span></span>
+          </div>
+          <div class="sb-ctrls">
+            <label>Target day <input type="range" id="sb-days" min="0" max="0" step="1" value="0" /> <b id="sb-days-v">T+0</b></label>
+            <label>Range <select id="sb-range"><option value="0.02">±2%</option><option value="0.03" selected>±3%</option><option value="0.05">±5%</option><option value="0.08">±8%</option><option value="0.12">±12%</option></select></label>
+          </div>
+        </div>
+        <div class="sb-chart" id="sb-chart"></div>
+      </div>
+
+      <div class="sb-stats" id="sb-stats"></div>
+    </div>
+
+    <p class="sb-note">
+      For education only. This tool is not investment advice or a recommendation to buy or sell any security.
+      Premiums come from our own data feed and may be delayed or differ from your broker's prices. Figures exclude brokerage, taxes, slippage and margin.
+      Probability of profit comes from a lognormal model using implied volatility and is not a forecast.
+    </p>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="../site.config.js?v=25"></script>
+  <script src="../assets/app.js?v=25"></script>
+  <script src="../assets/builder.js?v=25"></script>
+</body>
+</html>
