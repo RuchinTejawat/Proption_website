@@ -40,7 +40,7 @@
     const v = canvasVisual(host, (s, now) => {
       const { ctx, w, h } = s; if (!w) return;
       ctx.clearRect(0, 0, w, h);
-      if (!rows) { ctx.fillStyle = C.dim; ctx.font = "13px Inter, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Loading live performance…", w / 2, h / 2); return; }
+      if (!rows) { ctx.fillStyle = C.dim; ctx.font = "13px Inter, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Loading performance…", w / 2, h / 2); return; }
       const n = rows.length, t = reduce ? 1 : Math.min(1, (now - s.t0) / DUR), p = ease(t);
       const L = 42, R = 16, T = 78, B = 28, X = (i) => L + (i / Math.max(1, n - 1)) * (w - L - R), Y = (val) => T + (1 - (val - lo) / (hi - lo)) * (h - T - B);
       ctx.font = "11px Inter, system-ui, sans-serif"; ctx.textAlign = "right"; ctx.fillStyle = C.dim;
