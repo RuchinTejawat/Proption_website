@@ -4,7 +4,7 @@
   const { $, esc, MN, minus, sg, num, lakh, nice, sum, T, L, svg, bar, ticks, plot, showTip, hideTip, phi } = window.ProptionCharts;
   const history = window.SITE.performance.history || [];
   const fig = (id, title, text, h, full, extra = "", legend = "") => `<figure class="card sys-card${full ? " full" : ""}"><figcaption><h3>${title}</h3><p>${text}</p></figcaption>${legend}
-    <div class="plot${id === "c-calendar" ? " scroll-x" : ""}" id="${id}" style="min-height:${h}px"><div class="plot-empty">Loading the live record…</div></div>${extra}</figure>`;
+    <div class="plot${id === "c-calendar" ? " scroll-x" : ""}" id="${id}" style="min-height:${h}px"><div class="plot-empty">Loading the record…</div></div>${extra}</figure>`;
   const table = (id) => `<details><summary>View as a table</summary><div class="tbl" id="${id}"></div></details>`;
 
   const html = () => `<div class="sys-grid">
@@ -19,7 +19,7 @@
   <h3 class="sys-noteshead">How these numbers are calculated</h3><div class="sys-notes" id="notes"></div>`;
 
   function fail() {
-    ["c-equity", "c-calendar", "c-months", "c-hist", "c-bridge", "c-week"].forEach((i) => { $(i).innerHTML = '<div class="plot-empty">Live performance is temporarily unavailable. Please try again in a few minutes.</div>'; });
+    ["c-equity", "c-calendar", "c-months", "c-hist", "c-bridge", "c-week"].forEach((i) => { $(i).innerHTML = '<div class="plot-empty">Performance is temporarily unavailable. Please try again in a few minutes.</div>'; });
     $("t-months").parentElement.hidden = true; years(null); notes(null);
   }
 

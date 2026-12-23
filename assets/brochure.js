@@ -23,7 +23,7 @@
   const prepare = () => libs || (libs = (async () => {
     if (!window.jspdf) await js("assets/brochure/jspdf.umd.min.js");
     if (!window.ProptionCharts) await js("assets/charts.js?v=3");
-    if (!window.ProptionRecord || !window.ProptionRecord.noteList) await js("assets/record.js?v=3");
+    if (!window.ProptionRecord || !window.ProptionRecord.noteList) await js("assets/record.js?v=4");
     const f = await Promise.all(["inter-400", "inter-600", "poppins-600"].map((n) => get(`assets/brochure/${n}.ttf`, "arrayBuffer")));
     return f.map(b64);
   })().catch((e) => { libs = null; throw e; }));
@@ -130,7 +130,7 @@
     doc.setFillColor(C.navy); doc.rect(0, 0, W, H, "F");
     logo(M, 52, 34); t(S.brand.name, M + 46, 75, { f: "b", z: 15, c: C.white });
     y = 190; y += p("Proption Quant Intraday System", M, y, 440, { f: "h", z: 40, c: C.white, lh: 47 });
-    p("About us, our research and our live performance", M, y - 8, 420, { z: 14, c: "#b8c6ee" });
+    p("About us, our research and our performance", M, y - 8, 420, { z: 14, c: "#b8c6ee" });
     { const cy = 390, ch = 190, all = d.series.concat(bm || []).map((q) => q.pct), lo = Math.min(0, ...all), hi = Math.max(1, ...all), gx = (i) => M + ((Date.parse(i) - T0) / (T1 - T0 || 1)) * CW, f = (v) => cy + (1 - (v - lo) / (hi - lo)) * ch, P = d.series.map((q) => [gx(q.date), f(q.pct)]);
       ln(M, f(0), W - M, f(0), "#3c4f86", 0.7); alpha(0.25, () => poly(P.concat([[P.at(-1)[0], f(0)], [P[0][0], f(0)]]), { fill: "#4b82ff" })); if (bm) poly(bm.map((q) => [gx(q.date), f(q.pct)]), { line: "#8794bd", w: 1.2 }); poly(P, { line: "#6f9bff", w: 2 });
       t(`Cumulative net return in ${yr}: our system ${sg(s.returnPct)}${bm ? `, Nifty 50 ${sg(bm.at(-1).pct)} (grey)` : ""}`, M, cy + ch + 22, { z: 9, c: "#b8c6ee" }); }
@@ -208,7 +208,7 @@
 
     // ─── 8. Performance ────────────────────────────────────────────────────
     const N = window.ProptionRecord.noteList(d);
-    page("Performance"); h1("Live performance", `Net results from 1 January ${yr} to ${nice(d.period.to)}, after all charges, including every losing day.`);
+    page("Performance"); h1("Performance", `Net results from 1 January ${yr} to ${nice(d.period.to)}, after all charges, including every losing day.`);
     { const w = CW / 4, K = [["Net return", `${s.returnPct.toFixed(2)}%`], ["Net profit", inr(s.netPnl)], ["Maximum drawdown", `${s.maxDD.toFixed(2)}%`], ["Sharpe ratio", Number(s.sharpe).toFixed(2)], ["Winning days", `${Number(s.winRate).toFixed(1)}%`], ["Average win to loss", Number(s.avgRR).toFixed(2)], ["Trading days", s.tradingDays], ["Average capital", inr(s.avgCapital)]]; box(M, y - 4, CW, 106, C.pale, 10); K.forEach(([k, v], i) => { const X = M + 16 + (i % 4) * w, Y = y + 24 + Math.floor(i / 4) * 47; t(v, X, Y, { f: "h", z: 15, c: C.ink }); t(k, X, Y + 13, { z: 8.4, c: C.mute }); }); y += 134; }
     h2("Growth and drawdown"); y += 12; legend([[C.blue, `Our system ${sg(s.returnPct)}`]].concat(bm ? [[C.grey, `Nifty 50 ${sg(bm.at(-1).pct)}`]] : [], [[C.orange, "Drawdown"]]), M, y); y += 14; equity(M, y, CW, 180, 58); y += 180 + 22 + 58 + 46;
     h2("Month by month"); y += 10; t("Net return on that month’s capital, in percent.", M, y, { z: 8.8, c: C.mute }); y += 8; months(M, y, CW, 122);

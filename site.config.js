@@ -49,7 +49,7 @@ window.SITE = {
   },
 
   performance: {
-    badge: "Live Performance",
+    badge: "Performance",
     titleA: "Every trading day,",
     titleB: "on the record.",
     text: "Cumulative net returns of our flagship strategy since 1 January 2026, after all charges, including every losing day. Past performance is not indicative of future results.",

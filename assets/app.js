@@ -73,14 +73,14 @@
   // ─── "Download brochure (PDF)" buttons ───────────────────────────────────
   // assets/brochure.js builds the PDF on each click from the latest numbers. It loads only when needed.
   const DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
-  window.ProptionBrochureButton = `<div class="bro"><button type="button" class="btn btn-primary" data-brochure>${DL}<span>Download brochure (PDF)</span></button><small role="status">About us, research and live performance, with the latest figures.</small></div>`;
+  window.ProptionBrochureButton = `<div class="bro"><button type="button" class="btn btn-primary" data-brochure>${DL}<span>Download brochure (PDF)</span></button><small role="status">About us, research and performance, with the latest figures.</small></div>`;
   document.querySelectorAll("[data-brochure-slot]").forEach((el) => { el.innerHTML = window.ProptionBrochureButton; });
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-brochure]"); if (!b || b.disabled) return;
     const label = b.querySelector("span"), note = b.parentElement.querySelector("small"), say = (m) => { note.textContent = m; };
     b.disabled = true; label.textContent = "Preparing your brochure…"; say("Collecting the latest figures. This takes a few seconds.");
     try {
-      if (!window.ProptionBrochure) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = `${BASE}assets/brochure.js?v=3`; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+      if (!window.ProptionBrochure) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = `${BASE}assets/brochure.js?v=4`; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
       await window.ProptionBrochure.download();
       say("Your brochure has been downloaded. Download it again any time for the latest figures.");
     } catch (err) { console.error("[site] brochure:", err); say("The brochure could not be created just now. Please check your connection and try again."); }
