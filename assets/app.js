@@ -80,7 +80,7 @@
     const label = b.querySelector("span"), note = b.parentElement.querySelector("small"), say = (m) => { note.textContent = m; };
     b.disabled = true; label.textContent = "Preparing your brochure…"; say("Collecting the latest figures. This takes a few seconds.");
     try {
-      if (!window.ProptionBrochure) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = `${BASE}assets/brochure.js?v=1`; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+      if (!window.ProptionBrochure) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = `${BASE}assets/brochure.js?v=3`; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
       await window.ProptionBrochure.download();
       say("Your brochure has been downloaded. Download it again any time for the latest figures.");
     } catch (err) { console.error("[site] brochure:", err); say("The brochure could not be created just now. Please check your connection and try again."); }
