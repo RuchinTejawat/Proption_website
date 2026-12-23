@@ -11,7 +11,7 @@
       <thead>
         <tr class="eod-top"><th>Spot</th><td class="box">${f(t.spot, 2)}</td><th class="ix">${esc(name)}</th><td class="box">${f(t.future, 1)}</td><th>Syn. future</th></tr>
         <tr class="eod-side"><th colspan="2" class="side">CE</th><th class="k"></th><th colspan="2" class="side">PE</th></tr>
-        <tr class="eod-head"><th>Expected payoff</th><th>LTP</th><th class="k">Strike</th><th>LTP</th><th>Expected payoff</th></tr>
+        <tr class="eod-head"><th>Theoretical price</th><th>LTP</th><th class="k">Strike</th><th>LTP</th><th>Theoretical price</th></tr>
       </thead>
       <tbody>${t.rows.map((r) => `<tr><td>${f(r.ceModel, 2)}</td><td>${f(r.ceLtp, 1)}</td><td class="k${r.strike === atm ? " atm" : ""}">${r.strike}</td><td>${f(r.peLtp, 1)}</td><td>${f(r.peModel, 2)}</td></tr>`).join("")}</tbody>
     </table></div>`;
