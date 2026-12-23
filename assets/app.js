@@ -106,22 +106,13 @@
     <span class="badge">${I.chart}${esc(P.badge)}</span>
     <h2>${esc(P.titleA)} <span class="g">${esc(P.titleB)}</span></h2>
     <p class="sub">${esc(P.text)}</p>
-    <div class="card chart-card">
-      <div class="chart-head">
-        <div class="legend">
-          <span><i class="dot" style="background:var(--green)"></i>${esc(P.seriesName)}<b class="g" data-k="returnPctSigned">—</b></span>
-          <span id="lg-nifty"><i class="dot" style="background:var(--orange)"></i>Nifty 50<b class="o" data-k="niftySigned">—</b></span>
-          <span id="lg-alpha">Alpha<b class="g" data-k="alphaSigned">—</b></span>
-        </div>
-        <a class="badge" id="verified-link" href="${esc(S.links.performanceLink || "#")}" target="_blank" rel="noopener">${I.chart}${esc(S.links.performanceLabel || "View Performance")}</a>
-      </div>
-      <div class="chart-wrap" id="chart"><div class="chart-empty">Loading live performance…</div></div>
-    </div>
     <div class="tiles">
       ${[["Net PnL", "netPnl"], ["% Return", "returnPct"], ["Sharpe", "sharpe"], ["Win Rate", "winRate"], ["Avg RR", "avgRR"], ["Max DD", "maxDD"], ["Avg Profit", "avgProfit"], ["Avg Capital", "avgCapital"]]
         .map(([l, k]) => `<div class="tile"><div class="k-label">${l}</div><div class="tv" data-k="${k}">—</div></div>`).join("")}
     </div>
-    <div class="live-note"><i class="live-dot"></i><span id="updated">Updated from our trading records</span></div>`;
+    <div class="live-note"><i class="live-dot"></i><span id="updated">Updated from our trading records</span></div>
+    ${window.ProptionRecord.html()}
+    <div class="rec-link"><a class="badge" id="verified-link" href="${esc(S.links.performanceLink || "#")}" target="_blank" rel="noopener">${I.chart}${esc(S.links.performanceLabel || "View Performance")}</a></div>`;
   });
 
   // ─── Quant Strategies ─────────────────────────────────────────────────────────────────
@@ -282,11 +273,11 @@
 
   // ─── Live data ───────────────────────────────────────────────────────────
   fetch("/api/performance").then((r) => r.json()).then(fill).catch(() => {
-    $("chart").innerHTML = '<div class="chart-empty">Live performance is temporarily unavailable.</div>';
+    window.ProptionRecord.fail();
   });
 
   function fill(d) {
-    if (!d || !d.ok) { $("chart").innerHTML = `<div class="chart-empty">Live performance is temporarily unavailable.</div>`; return; }
+    if (!d || !d.ok) { window.ProptionRecord.fail(); return; }
     const s = d.stats;
     const pct = (v) => (v == null ? "—" : `${Number(v).toFixed(2)}%`);
     const signed = (v) => (v == null ? "—" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}%`);
@@ -307,11 +298,10 @@
       sideNote: s.tradingDays ? `Live account · ${s.tradingDays} trading days · after charges` : "Live account · after charges",
     };
     document.querySelectorAll("[data-k]").forEach((el) => { const k = el.dataset.k; if (k in vals) el.textContent = vals[k]; });
-    if (s.niftyReturn == null) { $("lg-nifty").style.display = "none"; $("lg-alpha").style.display = "none"; }
     const vl = $("verified-link");
     const vu = S.links.performanceLink || d.verifiedUrl; if (vu) vl.href = vu; else vl.removeAttribute("href");
     $("updated").textContent = `Updated from our trading records · Last updated ${new Date(d.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}`;
-    drawChart($("chart"), d.series || [], d.benchmark || []);
+    window.ProptionRecord.fill(d);
     if (window.ProptionVisuals) window.ProptionVisuals.setData(d);
   }
 
@@ -325,91 +315,6 @@
   }
   function inrFull(v) { return v == null ? "—" : `₹${Math.round(v).toLocaleString("en-IN")}`; }
 
-  // ─── Chart (plain SVG, no library) ───────────────────────────────────────
-  function drawChart(el, a, b) {
-    if (!a.length) { el.innerHTML = '<div class="chart-empty">No trades in the sheet yet.</div>'; return; }
-    const W = el.clientWidth || 900, Hh = el.clientHeight || 340, pl = 46, pr = 10, pt = 10, pb = 30;
-    const t0 = Date.parse(a[0].date), t1 = Date.parse(a.at(-1).date) || t0 + 1;
-    const all = a.concat(b).map((p) => p.pct);
-    let lo = Math.min(0, ...all), hi = Math.max(...all);
-    const step = niceStep((hi - lo) / 3);
-    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
-    const X = (d) => pl + ((Date.parse(d) - t0) / (t1 - t0 || 1)) * (W - pl - pr);
-    const Y = (v) => pt + (1 - (v - lo) / (hi - lo || 1)) * (Hh - pt - pb);
-    const pts = (s) => s.map((p) => [X(p.date), Y(p.pct)]);
-    const path = (p) => smooth(p);
-    const area = (p) => `${smooth(p)} L${p.at(-1)[0]},${Y(Math.max(lo, 0))} L${p[0][0]},${Y(Math.max(lo, 0))} Z`;
-
-    let grid = "";
-    for (let v = lo; v <= hi + 1e-9; v += step) {
-      grid += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1c2530" stroke-dasharray="${v === 0 ? "" : "3 4"}"/>
-               <text x="${pl - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#6b7785" font-size="12">${+v.toFixed(1)}%</text>`;
-    }
-    // month ticks
-    const d0 = new Date(t0), months = [];
-    for (let d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1)); d.getTime() <= t1; d.setUTCMonth(d.getUTCMonth() + 1)) months.push(new Date(d));
-    const every = W < 600 ? 2 : 1;
-    months.forEach((m, i) => {
-      const x = X(m.toISOString().slice(0, 10));
-      grid += `<line x1="${x}" x2="${x}" y1="${pt}" y2="${Hh - pb}" stroke="#161e27" stroke-dasharray="2 5"/>`;
-      if (i % every === 0) grid += `<text x="${x}" y="${Hh - 8}" text-anchor="middle" fill="#6b7785" font-size="12">${m.toLocaleString("en", { month: "short", timeZone: "UTC" })}</text>`;
-    });
-
-    const A = pts(a), Bp = b.length ? pts(b) : null;
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12d99a" stop-opacity=".32"/><stop offset="1" stop-color="#12d99a" stop-opacity="0"/></linearGradient>
-        <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a531" stop-opacity=".18"/><stop offset="1" stop-color="#f7a531" stop-opacity="0"/></linearGradient>
-      </defs>
-      ${grid}
-      <line x1="${pl}" x2="${pl}" y1="${pt}" y2="${Hh - pb}" stroke="#2a3642"/>
-      ${Bp ? `<path d="${area(Bp)}" fill="url(#gb)"/><path d="${path(Bp)}" fill="none" stroke="#f7a531" stroke-width="2"/>` : ""}
-      <path d="${area(A)}" fill="url(#ga)"/><path d="${path(A)}" fill="none" stroke="#12d99a" stroke-width="2.4"/>
-      <line id="hx" y1="${pt}" y2="${Hh - pb}" stroke="#3a4856" opacity="0"/>
-      <circle id="hd" r="4.5" fill="#12d99a" stroke="#0b0f14" stroke-width="2" opacity="0"/>
-    </svg><div class="chart-tip" id="tip"></div>`;
-
-    const svg = el.querySelector("svg"), tip = el.querySelector("#tip"), hx = el.querySelector("#hx"), hd = el.querySelector("#hd");
-    const bmap = new Map(b.map((p) => [p.date, p.pct]));
-    svg.addEventListener("mousemove", (e) => {
-      const r = svg.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * W;
-      let i = 0, best = Infinity;
-      A.forEach((p, k) => { const dd = Math.abs(p[0] - x); if (dd < best) { best = dd; i = k; } });
-      const [px, py] = A[i], dt = a[i].date;
-      hx.setAttribute("x1", px); hx.setAttribute("x2", px); hx.setAttribute("opacity", 1);
-      hd.setAttribute("cx", px); hd.setAttribute("cy", py); hd.setAttribute("opacity", 1);
-      const bv = bmap.get(dt);
-      tip.innerHTML = `<div class="d">${new Date(dt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</div>
-        <div><span class="g mono">${a[i].pct >= 0 ? "+" : ""}${a[i].pct.toFixed(2)}%</span> Proption</div>
-        ${bv != null ? `<div><span class="o mono">${bv >= 0 ? "+" : ""}${bv.toFixed(2)}%</span> Nifty 50</div>` : ""}`;
-      tip.style.opacity = 1;
-      const tx = (px / W) * r.width, ty = (py / Hh) * r.height;
-      tip.style.left = Math.min(tx + 12, r.width - 150) + "px"; tip.style.top = Math.max(ty - 60, 0) + "px";
-    });
-    svg.addEventListener("mouseleave", () => { tip.style.opacity = 0; hx.setAttribute("opacity", 0); hd.setAttribute("opacity", 0); });
-    if (!drawChart.bound) {
-      drawChart.bound = true;
-      let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => drawChart(el, a, b), 150); });
-    }
-  }
-  function niceStep(raw) {
-    const p = 10 ** Math.floor(Math.log10(raw || 1)), n = raw / p;
-    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
-  }
-  // Monotone cubic smoothing (no overshoot)
-  function smooth(p) {
-    if (p.length < 3) return "M" + p.map((q) => q.join(",")).join(" L");
-    const n = p.length, m = new Array(n), dx = [], dy = [], s = [];
-    for (let i = 0; i < n - 1; i++) { dx[i] = p[i + 1][0] - p[i][0] || 1e-6; dy[i] = p[i + 1][1] - p[i][1]; s[i] = dy[i] / dx[i]; }
-    m[0] = s[0]; m[n - 1] = s[n - 2];
-    for (let i = 1; i < n - 1; i++) m[i] = s[i - 1] * s[i] <= 0 ? 0 : (3 * (dx[i - 1] + dx[i])) / ((2 * dx[i] + dx[i - 1]) / s[i - 1] + (dx[i] + 2 * dx[i - 1]) / s[i]);
-    let d = `M${p[0][0]},${p[0][1]}`;
-    for (let i = 0; i < n - 1; i++) {
-      const h = dx[i] / 3;
-      d += ` C${p[i][0] + h},${p[i][1] + m[i] * h} ${p[i + 1][0] - h},${p[i + 1][1] - m[i + 1] * h} ${p[i + 1][0]},${p[i + 1][1]}`;
-    }
-    return d;
-  }
 
   // Decorative candlestick screen for the hero (generated, no image files)
   function candleArt() {

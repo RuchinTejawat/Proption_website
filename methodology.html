@@ -3,45 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Methodology and live record | Proption Fintech</title>
-  <meta name="description" content="Live performance record, pricing model and risk limits of the Proption Quant Intraday System on NIFTY and SENSEX index options." />
+  <title>Methodology | Proption Fintech</title>
+  <meta name="description" content="Pricing model, position structure and risk limits of the Proption Quant Intraday System on NIFTY and SENSEX index options." />
   <link rel="icon" href="assets/logo-light.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=28" />
-  <link rel="stylesheet" href="assets/system.css?v=1" />
+  <link rel="stylesheet" href="assets/styles.css?v=29" />
+  <link rel="stylesheet" href="assets/system.css?v=2" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
 
   <main class="sys">
     <section class="container sys-top" id="sys-top"></section>
-
-    <section class="container sys-sec" id="record">
-      <h2>The live record</h2>
-      <p class="sub" id="record-sub">Every trading day this year, after charges, including the losing ones.</p>
-      <div class="sys-grid">
-        <figure class="card sys-card full"><figcaption><h3>Growth and drawdown</h3><p>Cumulative net return on average capital, with the fall from the latest high below it.</p></figcaption>
-          <div class="sys-legend" id="lg-equity"></div>
-          <div class="plot" id="c-equity"></div></figure>
-        <figure class="card sys-card full"><figcaption><h3>Every day of the year</h3><p>One square for each trading day, as a percentage of the capital in place that day.</p></figcaption>
-          <div class="plot scroll-x" id="c-calendar"></div></figure>
-        <figure class="card sys-card"><figcaption><h3>Month by month</h3><p>Net return on that month’s capital.</p></figcaption>
-          <div class="plot" id="c-months"></div>
-          <details><summary>View as a table</summary><div class="tbl" id="t-months"></div></details></figure>
-        <figure class="card sys-card"><figcaption><h3>Spread of daily results</h3><p>How often each size of day has happened, against a normal curve with the same average and spread.</p></figcaption>
-          <div class="plot" id="c-hist"></div></figure>
-        <figure class="card sys-card"><figcaption><h3>From gross to net</h3><p>Where the year’s profit came from and what charges took, in ₹ lakh.</p></figcaption>
-          <div class="plot" id="c-bridge"></div></figure>
-        <figure class="card sys-card"><figcaption><h3>By day of the week</h3><p>Average result per trading day, on that day’s capital.</p></figcaption>
-          <div class="plot" id="c-week"></div></figure>
-        <figure class="card sys-card full"><figcaption><h3>Year by year against the Nifty 50</h3><p>Annual net return beside the price change in the index.</p></figcaption>
-          <div class="sys-legend"><span><i style="background:var(--c1)"></i>Our system</span><span><i style="background:var(--c0)"></i>Nifty 50</span></div>
-          <div class="plot" id="c-years"></div>
-          <details><summary>View as a table</summary><div class="tbl" id="t-years"></div></details></figure>
-      </div>
-    </section>
 
     <section class="container sys-sec" id="model">
       <h2>The pricing model</h2>
@@ -108,20 +83,17 @@
       <h2>Risk limits</h2>
       <p class="sub">Risk is set before the first trade, then checked for the order, the position, the day and the system itself.</p>
       <div class="card sys-card"><div class="tbl" id="t-risk"></div></div>
-      <div class="note"><h3>What these limits cannot do</h3><p>A stop loss is an instruction, not a guaranteed price. In a fast market it can fill at a worse level, and some days have closed past the daily limit. If many stops failed together, hedges would still cap the loss, but at many times the daily limit. Selling options can lose more than the premium received.</p></div>
+      <div class="sys-note"><h3>What these limits cannot do</h3><p>A stop loss is an instruction, not a guaranteed price. In a fast market it can fill at a worse level, and some days have closed past the daily limit. If many stops failed together, hedges would still cap the loss, but at many times the daily limit. Selling options can lose more than the premium received.</p></div>
+      <div class="sys-note"><h3>What the model cannot do</h3><p>Theoretical prices rest on assumptions about volatility and a bell-shaped spread of returns. Markets can move further and faster than that. The tools on this page are illustrations, not advice, and your results may differ with capital, timing, charges and taxes.</p></div>
     </section>
 
-    <section class="container sys-sec" id="method">
-      <h2>How the numbers are calculated</h2>
-      <div class="sys-notes" id="notes"></div>
-    </section>
   </main>
 
-  <div class="sys-tip" id="sys-tip" role="status" aria-live="off"></div>
   <footer class="footer" id="footer"></footer>
 
-  <script src="site.config.js?v=28"></script>
-  <script src="assets/app.js?v=28"></script>
-  <script src="assets/system.js?v=1"></script>
+  <script src="site.config.js?v=29"></script>
+  <script src="assets/app.js?v=29"></script>
+  <script src="assets/charts.js?v=1"></script>
+  <script src="assets/system.js?v=2"></script>
 </body>
 </html>

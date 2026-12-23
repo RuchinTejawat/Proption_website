@@ -54,6 +54,17 @@ window.SITE = {
     titleB: "on the record.",
     text: "Cumulative net returns of our flagship strategy since 1 January 2026, after all charges, including every losing day. Past performance is not indicative of future results.",
     seriesName: "Proption Quant Strategy",
+    // Earlier years. The current year is added from the live sheet.
+    // ret = system return %, dd = max drawdown %, nifty = Nifty 50 price index %
+    history: [
+      { year: "2019", ret: 24.9, dd: 3.5, nifty: 12.0, note: "February to December; Nifty is the full year" },
+      { year: "2020", ret: 23.4, dd: 6.0, nifty: 14.9 },
+      { year: "2021", ret: 43.2, dd: 5.4, nifty: 24.1 },
+      { year: "2022", ret: 39.8, dd: 3.2, nifty: 4.3 },
+      { year: "2023", ret: 28.9, dd: 4.0, nifty: 20.0 },
+      { year: "2024", ret: 36.9, dd: 6.0, nifty: 8.8 },
+      { year: "2025", ret: 26.8, dd: 6.3, nifty: 10.5 },
+    ],
   },
 
   strategy: {
@@ -204,22 +215,11 @@ window.SITE = {
   },
 
   // ─── "Methodology" page (methodology.html → proption.in/methodology) ─────────
-  // Performance on that page is live from the Google Sheet. Edit the rest here.
+  // The live record is in the Performance section of the home page.
   system: {
-    badge: "Live record and methodology",
+    badge: "Methodology",
     title: "Inside the Proption Quant Intraday System",
-    text: "One page with the full record and the maths behind it. The numbers refresh from our trading sheet, so this link is always current.",
-    // Earlier years. The current year is added from the live sheet.
-    // ret = system return %, dd = max drawdown %, nifty = Nifty 50 price index %
-    history: [
-      { year: "2019", ret: 24.9, dd: 3.5, nifty: 12.0, note: "February to December; Nifty is the full year" },
-      { year: "2020", ret: 23.4, dd: 6.0, nifty: 14.9 },
-      { year: "2021", ret: 43.2, dd: 5.4, nifty: 24.1 },
-      { year: "2022", ret: 39.8, dd: 3.2, nifty: 4.3 },
-      { year: "2023", ret: 28.9, dd: 4.0, nifty: 20.0 },
-      { year: "2024", ret: 36.9, dd: 6.0, nifty: 8.8 },
-      { year: "2025", ret: 26.8, dd: 6.3, nifty: 10.5 },
-    ],
+    text: "How we price an option, how a position is built, and the limits that control risk.",
     // Starting values in the pricing lab
     lab: {
       NIFTY: { spot: 25465, vix: 13.38, days: 7, step: 50 },
