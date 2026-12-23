@@ -172,7 +172,7 @@ window.SITE = {
     text: "Proption Fintech is a quantitative research and trading technology firm from Udaipur. We research systematic options strategies, build the software that runs them, and teach the statistics behind them. Our focus is Indian index derivatives.",
     facts: [
       ["30,000+", "backtest runs in one research programme"],
-      ["5 years", "of option data behind that research"],
+      ["8 years", "of options data used in our research"],
       ["NIFTY + SENSEX", "index options, traded by rules"],
     ],
     workTitle: "What we do",
