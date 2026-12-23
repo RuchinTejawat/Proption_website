@@ -27,6 +27,7 @@ window.SITE = {
   nav: [
     { label: "Performance", href: "#performance" },
     { label: "Quant Strategies", href: "#strategies" },
+    { label: "How It Works", href: "system" },
     { label: "Academy", href: "#academy" },
     { label: "About", href: "#about" },
   ],
@@ -202,6 +203,51 @@ window.SITE = {
     ],
   },
 
+  // ─── "How It Works" page (system.html → proption.in/system) ─────────
+  // Performance on that page is live from the Google Sheet. Edit the rest here.
+  system: {
+    badge: "Live record and methodology",
+    title: "Inside the Proption Quant Intraday System",
+    text: "One page with the full record and the maths behind it. The numbers refresh from our trading sheet, so this link is always current.",
+    // Earlier years. The current year is added from the live sheet.
+    // ret = system return %, dd = max drawdown %, nifty = Nifty 50 price index %
+    history: [
+      { year: "2019", ret: 24.9, dd: 3.5, nifty: 12.0, note: "February to December; Nifty is the full year" },
+      { year: "2020", ret: 23.4, dd: 6.0, nifty: 14.9 },
+      { year: "2021", ret: 43.2, dd: 5.4, nifty: 24.1 },
+      { year: "2022", ret: 39.8, dd: 3.2, nifty: 4.3 },
+      { year: "2023", ret: 28.9, dd: 4.0, nifty: 20.0 },
+      { year: "2024", ret: 36.9, dd: 6.0, nifty: 8.8 },
+      { year: "2025", ret: 26.8, dd: 6.3, nifty: 10.5 },
+    ],
+    // Starting values in the pricing lab
+    lab: {
+      NIFTY: { spot: 25465, vix: 13.38, days: 7, step: 50 },
+      SENSEX: { spot: 82832, vix: 13.38, days: 2, step: 100 },
+    },
+    // Worked example: closing prices against the model (index points)
+    example: {
+      title: "Sensex, 22 December 2026 close, 24 December expiry",
+      spot: 82831.56, vix: 13.38, days: 2,
+      rows: [ // strike, call price, put price
+        [82400, 650.8, 153.6], [82500, 582.3, 184.0], [82600, 516.0, 219.0], [82700, 457.0, 255.25], [82800, 399.9, 301.9],
+        [82900, 345.0, 347.6], [83000, 295.05, 395.3], [83100, 254.4, 451.3], [83200, 215.8, 514.5], [83300, 177.1, 573.0],
+      ],
+    },
+    // Risk table: parameter, rule, what it protects against
+    risk: [
+      ["Daily loss limit", "1.7% of capital", "One bad day doing lasting damage"],
+      ["Stop loss", "Set in advance on every short option, placed automatically", "A losing leg running on"],
+      ["Hedge first", "Protective option bought before each short option is sold", "Sudden, very large index moves"],
+      ["Position size", "Lots per entry set from the stop distance and the daily risk budget", "Too much capital behind one entry"],
+      ["Entry timing", "Small entries spread from 9:20 AM to 2:45 PM", "Poor timing on a single entry"],
+      ["Worst case", "Maximum hedged loss worked out with stops ignored", "Hidden exposure across many positions"],
+      ["Same-day exit", "All short positions closed before the market closes", "Overnight and weekend gaps"],
+      ["Data-feed guard", "No new orders if the Nifty or Sensex price feed stops", "Trading on stale prices"],
+      ["Instruments", "Nifty and Sensex index options only", "Thin trading and single-stock shocks"],
+    ],
+  },
+
   cta: {
     titleA: "Ready to trade with",
     titleB: "research-backed",
@@ -218,7 +264,7 @@ window.SITE = {
 
   footer: {
     company: [
-      ["About Us", "#about"], ["Performance", "#performance"], ["Quant Strategies", "#strategies"],
+      ["About Us", "#about"], ["Performance", "#performance"], ["Quant Strategies", "#strategies"], ["How It Works", "system"],
       ["Academy", "#academy"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [

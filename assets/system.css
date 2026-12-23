@@ -1,0 +1,96 @@
+/* "How It Works" page (system.html). Colours come from styles.css; chart colours are set here. */
+:root { --c1: #3b82f6; --c1-soft: rgba(59,130,246,.45); --c2: #d9662f; --c3: #12a578; --c0: #7c86a0; --neg: #d9662f; --cell: #202a36; }
+[data-theme="light"] { --c1: #1f5ae6; --c1-soft: #b9cbf7; --c2: #c2571f; --c3: #0b8a63; --c0: #8a93ab; --neg: #c2571f; --cell: #eef1f8; }
+
+.sys-top { padding: 56px 0 28px; }
+.sys-top h1 { font-family: var(--display); font-weight: var(--head-weight); letter-spacing: var(--head-track); font-size: clamp(34px, 5vw, 58px); line-height: 1.08; margin: 18px 0 16px; max-width: 860px; text-wrap: balance; }
+.sys-top > p { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0; }
+.sys-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 32px; }
+.sys-jump a { border: 1px solid var(--line-2); border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+.sys-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.sys-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.sys-kpis > div { padding: 20px 14px 20px 0; }
+.sys-kpis .v { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.5vw, 30px); line-height: 1.2; white-space: nowrap; }
+.sys-kpis .l { font-size: 13px; line-height: 1.4; color: var(--muted); margin-top: 4px; }
+.sys-live { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+.sys-sec { padding: 56px 0 24px; }
+.sys-sec h2 { font-family: var(--display); font-weight: var(--head-weight); letter-spacing: var(--head-track); font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; margin: 0 0 12px; }
+.sys-sec .sub { color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+.sys-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.sys-grid .full { grid-column: 1 / -1; }
+.sys-card { margin: 0; padding: 24px 26px; min-width: 0; }
+.sys .card { box-shadow: none; }
+.sys-card h3, .lab h3, .note h3 { font-size: 18px; font-weight: 600; line-height: 1.3; margin: 0; }
+.sys-card figcaption p, .lab-head p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 4px 0 0; }
+.sys-card figcaption { margin-bottom: 14px; }
+.sys-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
+.sys-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.plot { position: relative; min-height: 60px; }
+.plot svg { width: 100%; height: auto; overflow: visible; font-family: var(--font); }
+.plot text { font-size: 12px; fill: var(--muted); }
+.plot text.val { fill: var(--text); font-weight: 600; }
+.plot [data-tip]:hover { filter: brightness(.88); }
+.scroll-x { overflow-x: auto; }
+.empty { display: grid; place-items: center; min-height: 140px; color: var(--muted); font-size: 14px; }
+.fine { font-size: 13px; line-height: 1.55; color: var(--muted); margin: 14px 0 0; }
+.sys details { margin-top: 12px; font-size: 14px; }
+.sys summary { cursor: pointer; color: var(--accent); font-weight: 500; padding: 6px 0; }
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-2); }
+.tbl th { color: var(--text); font-weight: 600; }
+.tbl thead th { color: var(--muted); font-weight: 500; }
+.tbl .n { text-align: right; }
+.tbl tbody tr:last-child > * { border-bottom: 0; }
+.fx { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; white-space: nowrap; }
+
+.flow { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.flow li { padding: 18px 16px 20px; border-left: 1px solid var(--line); background: var(--card); position: relative; }
+.flow li:first-child { border-left: 0; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; right: -6px; top: 26px; width: 10px; height: 10px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: rotate(45deg); background: var(--card); z-index: 1; }
+.flow svg { width: 100%; height: 52px; margin-bottom: 10px; }
+.flow strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.flow span { display: block; font-size: 13px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
+
+.lab { padding: 26px; margin-bottom: 20px; }
+.lab-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+.lab-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; margin-top: 20px; }
+.lab-ctl label { display: block; font-size: 14px; font-weight: 500; color: var(--text-2); margin-bottom: 14px; }
+.lab-ctl output { float: right; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.lab-ctl input[type=range] { display: block; width: 100%; height: 28px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.lab-ctl dl { margin: 18px 0 0; border-top: 1px solid var(--line-2); font-size: 14px; }
+.lab-ctl dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.lab-ctl dt { color: var(--muted); } .lab-ctl dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.lab-plot { min-width: 0; }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: none; font: 600 14px var(--font); color: var(--muted); padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+.sys-sec > .lab + .sys-card, .sys-grid + .sys-card { margin-top: 20px; }
+.note { margin-top: 20px; background: var(--bg-2); border-radius: var(--radius); padding: 24px 26px; }
+.note p { margin: 8px 0 0; color: var(--text-2); font-size: 15px; max-width: 860px; }
+.sys-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; margin-top: 24px; padding-bottom: 48px; }
+.sys-notes h3 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+.sys-notes p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.sys-tip { position: fixed; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .1s; background: var(--text); color: var(--bg); font-size: 13px; line-height: 1.45; padding: 8px 11px; border-radius: 8px; max-width: 240px; white-space: pre-line; left: 0; top: 0; }
+
+@media (max-width: 1000px) {
+  .sys-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flow li:nth-child(4) { border-left: 0; } .flow li:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .flow li:nth-child(3)::after { display: none; }
+  .lab-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .sys-grid, .sys-notes { grid-template-columns: 1fr; }
+  .sys-top { padding-top: 32px; }
+  .sys-card, .lab { padding: 18px 16px; }
+}
+@media (max-width: 520px) {
+  .sys-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow { grid-template-columns: 1fr; }
+  .flow li { border-left: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 84px 1fr; column-gap: 14px; }
+  .flow li:first-child { border-top: 0; } .flow li::after { display: none; }
+  .flow svg { grid-row: 1 / 3; margin: 0; }
+  .fx { white-space: normal; }
+}

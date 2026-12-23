@@ -7,9 +7,9 @@
   const LOGO = S.theme === "dark" ? "assets/logo-dark.svg" : "assets/logo-light.svg";
   { const fav = document.querySelector('link[rel="icon"]'); if (fav) fav.href = (document.body.dataset.base || "") + LOGO; }
   const BASE = document.body.dataset.base || "";          // "../" on legal pages
-  const isHome = !BASE;
+  const isHome = !!document.getElementById("hero");   // only the home page has the hero
   const $ = (id) => document.getElementById(id);
-  const link = (h) => (/^(https?:|mailto:|tel:)/.test(h) ? h : h.startsWith("#") ? (isHome ? h : BASE + h) : BASE + h);
+  const link = (h) => (/^(https?:|mailto:|tel:)/.test(h) ? h : h.startsWith("#") ? (isHome ? h : (BASE || "./") + h) : BASE + h);
   const ext = (h) => (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : "");
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -33,7 +33,7 @@
 
   // ─── Header ──────────────────────────────────────────────────────────────
   $("nav").innerHTML = `<div class="container nav-in">
-      <a class="brand" href="${isHome ? "#hero" : BASE}"><img src="${BASE}${LOGO}" alt="">${esc(S.brand.name)}</a>
+      <a class="brand" href="${isHome ? "#hero" : BASE || "./"}"><img src="${BASE}${LOGO}" alt="">${esc(S.brand.name)}</a>
       <nav class="nav-links" id="navlinks">${S.nav.map((n) => `<a href="${esc(link(n.href))}">${esc(n.label)}</a>`).join("")}</nav>
       <div style="display:flex;gap:10px;align-items:center">
         ${btn(S.links.bookCall, "Book a Call", "btn-primary btn-sm")}
@@ -48,7 +48,7 @@
   $("footer").innerHTML = `<div class="container">
     <div class="f-grid">
       <div class="f-about">
-        <a class="brand" href="${isHome ? "#hero" : BASE}"><img src="${BASE}${LOGO}" alt="">${esc(S.brand.name)}</a>
+        <a class="brand" href="${isHome ? "#hero" : BASE || "./"}"><img src="${BASE}${LOGO}" alt="">${esc(S.brand.name)}</a>
         <p>${esc(S.brand.tagline)}</p>
         <div class="f-contact">
           <div>${I.pin}<span>${esc(c.address)}</span></div>

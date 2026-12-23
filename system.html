@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How It Works: live record and methodology | Proption Fintech</title>
+  <meta name="description" content="Live performance record, pricing model and risk limits of the Proption Quant Intraday System on NIFTY and SENSEX index options." />
+  <link rel="icon" href="assets/logo-light.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=28" />
+  <link rel="stylesheet" href="assets/system.css?v=1" />
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+
+  <main class="sys">
+    <section class="container sys-top" id="sys-top"></section>
+
+    <section class="container sys-sec" id="record">
+      <h2>The live record</h2>
+      <p class="sub" id="record-sub">Every trading day this year, after charges, including the losing ones.</p>
+      <div class="sys-grid">
+        <figure class="card sys-card full"><figcaption><h3>Growth and drawdown</h3><p>Cumulative net return on average capital, with the fall from the latest high below it.</p></figcaption>
+          <div class="sys-legend" id="lg-equity"></div>
+          <div class="plot" id="c-equity"></div></figure>
+        <figure class="card sys-card full"><figcaption><h3>Every day of the year</h3><p>One square for each trading day, as a percentage of the capital in place that day.</p></figcaption>
+          <div class="plot scroll-x" id="c-calendar"></div></figure>
+        <figure class="card sys-card"><figcaption><h3>Month by month</h3><p>Net return on that month’s capital.</p></figcaption>
+          <div class="plot" id="c-months"></div>
+          <details><summary>View as a table</summary><div class="tbl" id="t-months"></div></details></figure>
+        <figure class="card sys-card"><figcaption><h3>Spread of daily results</h3><p>How often each size of day has happened, against a normal curve with the same average and spread.</p></figcaption>
+          <div class="plot" id="c-hist"></div></figure>
+        <figure class="card sys-card"><figcaption><h3>From gross to net</h3><p>Where the year’s profit came from and what charges took, in ₹ lakh.</p></figcaption>
+          <div class="plot" id="c-bridge"></div></figure>
+        <figure class="card sys-card"><figcaption><h3>By day of the week</h3><p>Average result per trading day, on that day’s capital.</p></figcaption>
+          <div class="plot" id="c-week"></div></figure>
+        <figure class="card sys-card full"><figcaption><h3>Year by year against the Nifty 50</h3><p>Annual net return beside the price change in the index.</p></figcaption>
+          <div class="sys-legend"><span><i style="background:var(--c1)"></i>Our system</span><span><i style="background:var(--c0)"></i>Nifty 50</span></div>
+          <div class="plot" id="c-years"></div>
+          <details><summary>View as a table</summary><div class="tbl" id="t-years"></div></details></figure>
+      </div>
+    </section>
+
+    <section class="container sys-sec" id="model">
+      <h2>The pricing model</h2>
+      <p class="sub">Every option has a price on the screen and a price its risk justifies. The model works out the second one for each strike, so we can see where the market is paying more or less than that.</p>
+      <ol class="flow" id="flow"></ol>
+
+      <div class="card lab">
+        <div class="lab-head"><div><h3>Pricing lab</h3><p>Move the sliders to see how the model prices an option. It starts from the 22 December 2026 close and does not show live quotes.</p></div>
+          <div class="seg" role="group" aria-label="Index"><button type="button" data-ix="SENSEX" aria-pressed="true">Sensex</button><button type="button" data-ix="NIFTY" aria-pressed="false">Nifty</button></div></div>
+        <div class="lab-body">
+          <div class="lab-ctl">
+            <label>Index level <output id="o-spot"></output><input type="range" id="i-spot"></label>
+            <label>Strike <output id="o-strike"></output><input type="range" id="i-strike"></label>
+            <label>India VIX <output id="o-vix"></output><input type="range" id="i-vix" min="8" max="35" step="0.1"></label>
+            <label>Days to expiry <output id="o-days"></output><input type="range" id="i-days" min="0.5" max="14" step="0.5"></label>
+            <dl id="lab-out"></dl>
+          </div>
+          <div class="lab-plot"><div class="sys-legend"><span><i style="background:var(--c1-soft)"></i>Probability of each close</span><span><i style="background:var(--c2)"></i>Call payoff</span><span><i style="background:var(--c3)"></i>Put payoff</span></div>
+            <div class="plot" id="c-lab"></div></div>
+        </div>
+      </div>
+
+      <div class="sys-grid">
+        <figure class="card sys-card full"><figcaption><h3>Theoretical price across strikes and time</h3><p>Call and put combined, in index points, for the index and VIX set in the lab. Darker is higher.</p></figcaption>
+          <div class="plot scroll-x" id="c-surface"></div></figure>
+        <figure class="card sys-card full"><figcaption><h3>Market price against model price</h3><p id="ex-title"></p></figcaption>
+          <div class="sys-legend"><span><i style="background:var(--c2)"></i>Market, call and put combined</span><span><i style="background:var(--c1)"></i>Model, call and put combined</span></div>
+          <div class="plot" id="c-gap"></div>
+          <p class="fine">A gap in the seller’s favour is not a guaranteed profit. The model can be wrong, and the market may be pricing a risk it does not see. Illustration only, not a trade recommendation.</p></figure>
+      </div>
+
+      <div class="card sys-card"><h3>The formulas</h3><div class="tbl"><table>
+        <thead><tr><th>Step</th><th>Formula</th><th>What it gives</th></tr></thead>
+        <tbody>
+          <tr><th>Synthetic future</th><td class="fx">F = K + C − P</td><td>Where the option market itself places the index</td></tr>
+          <tr><th>Volatility to expiry</th><td class="fx">σ<sub>T</sub> = VIX × √(T ÷ 365)</td><td>The one-standard-deviation move for the time left</td></tr>
+          <tr><th>Probability</th><td class="fx">p<sub>i</sub> = φ(r<sub>i</sub> ÷ σ<sub>T</sub>) ÷ Σ φ(r<sub>j</sub> ÷ σ<sub>T</sub>)</td><td>The chance of each closing level</td></tr>
+          <tr><th>Theoretical price</th><td class="fx">V(K) = Σ p<sub>i</sub> × max(S(1 + r<sub>i</sub>) − K, 0)</td><td>Expected payoff of a call; reversed for a put</td></tr>
+          <tr><th>Price gap</th><td class="fx">G(K) = market price − V(K)</td><td>How rich or cheap the option is against the model</td></tr>
+          <tr><th>Worst case</th><td class="fx">(hedge width − net premium) × quantity</td><td>The most a hedged position can lose at expiry</td></tr>
+        </tbody></table></div>
+        <p class="fine">S is the index level, K the strike, C and P the call and put prices, T days to expiry, r a possible return and φ the normal density.</p></div>
+    </section>
+
+    <section class="container sys-sec" id="position">
+      <h2>From model to position</h2>
+      <p class="sub">We sell index options and buy cheaper ones further out as protection. Orders follow written rules on a fixed intraday schedule. The model shows what the premium is worth; it does not predict the day.</p>
+      <div class="card lab">
+        <div class="lab-head"><div><h3>Shape of a hedged position</h3><p>Uses the index, VIX and days from the pricing lab, priced by the model.</p></div></div>
+        <div class="lab-body">
+          <div class="lab-ctl">
+            <label>Short strikes, distance from index <output id="o-short"></output><input type="range" id="i-short" min="0" max="2" step="0.1"></label>
+            <label>Hedge, distance beyond short strike <output id="o-wing"></output><input type="range" id="i-wing" min="0.5" max="4" step="0.1"></label>
+            <dl id="pos-out"></dl>
+          </div>
+          <div class="lab-plot"><div class="plot" id="c-payoff"></div></div>
+        </div>
+      </div>
+      <figure class="card sys-card"><figcaption><h3>Entries through the day</h3><p>23 entry slots, from 9:20 AM to 2:45 PM. Strikes are chosen again from the option chain at each one.</p></figcaption>
+        <div class="plot" id="c-slots"></div></figure>
+    </section>
+
+    <section class="container sys-sec" id="risk">
+      <h2>Risk limits</h2>
+      <p class="sub">Risk is set before the first trade, then checked for the order, the position, the day and the system itself.</p>
+      <div class="card sys-card"><div class="tbl" id="t-risk"></div></div>
+      <div class="note"><h3>What these limits cannot do</h3><p>A stop loss is an instruction, not a guaranteed price. In a fast market it can fill at a worse level, and some days have closed past the daily limit. If many stops failed together, hedges would still cap the loss, but at many times the daily limit. Selling options can lose more than the premium received.</p></div>
+    </section>
+
+    <section class="container sys-sec" id="method">
+      <h2>How the numbers are calculated</h2>
+      <div class="sys-notes" id="notes"></div>
+    </section>
+  </main>
+
+  <div class="sys-tip" id="sys-tip" role="status" aria-live="off"></div>
+  <footer class="footer" id="footer"></footer>
+
+  <script src="site.config.js?v=28"></script>
+  <script src="assets/app.js?v=28"></script>
+  <script src="assets/system.js?v=1"></script>
+</body>
+</html>

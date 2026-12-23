@@ -24,7 +24,7 @@ const DEFAULTS = {
 const SECRETS = ["GOOGLE_SERVICE_ACCOUNT", "GOOGLE_API_KEY"];
 
 // Column positions in the performance tab (A = 0, B = 1, ...)
-const COL = { date: 0, netPnl: 7, pctReturn: 8 };
+const COL = { date: 0, gross: 5, charges: 6, netPnl: 7, pctReturn: 8 };
 // ─────────────────────────────────────────────────────────────────────────────
 
 export async function onRequestGet(context) {
@@ -33,7 +33,7 @@ export async function onRequestGet(context) {
   const fresh = url.searchParams.has("fresh");
 
   const cache = caches.default;
-  const cacheKey = new Request(url.origin + "/api/performance?v=avgcap", { method: "GET" });
+  const cacheKey = new Request(url.origin + "/api/performance?v=detail1", { method: "GET" });
   if (!fresh) {
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
@@ -93,6 +93,7 @@ export async function buildPerformance(env, fetchImpl = fetch) {
     },
     series: metrics.series,          // [{date, pct}] cumulative %
     benchmark,                       // [{date, pct}] cumulative % or null
+    detail: buildDetail(rows, metrics.days), // daily, monthly and index split for system.html
   };
 
   for (const [k, v] of Object.entries(overrides)) {
@@ -137,7 +138,7 @@ export function computeMetrics(rows, capital) {
     const pct = toNum(r[COL.pctReturn]); // already a percent, e.g. -1.00
     if (pnl === null || pct === null) continue;
     if (pnl === 0 && pct === 0) continue;          // weekend / holiday / no trade
-    days.push({ date, pnl, pct: pct / 100 });
+    days.push({ date, pnl, pct: pct / 100, gross: toNum(r[COL.gross]) ?? pnl, charges: toNum(r[COL.charges]) ?? 0 });
   }
   days.sort((a, b) => a.date.localeCompare(b.date));
 
@@ -170,6 +171,49 @@ export function computeMetrics(rows, capital) {
     avgLoss: round(avgLoss, 0),
     tradingDays: days.length,
     series,
+    days,
+  };
+}
+
+// Extra numbers for the "How it works" page (system.html).
+export function buildDetail(rows, days) {
+  const norm = (x) => String(x ?? "").trim().toLowerCase();
+  // First row with this label followed by a run of monthly numbers
+  const monthly = (label) => {
+    for (const r of rows) {
+      const i = r.findIndex((c) => norm(c) === label);
+      if (i < 0) continue;
+      const v = r.slice(i + 1, i + 13).map(toNum);
+      if (v.filter((x) => x !== null).length >= 2) return v;
+    }
+    return [];
+  };
+  const caps = monthly("capital");
+  const total = (a) => (a.length ? round(sum(a.map((x) => x || 0)), 0) : null);
+  const byMonth = new Map();
+  for (const d of days) {
+    const k = d.date.slice(0, 7);
+    const m = byMonth.get(k) || { month: k, gross: 0, charges: 0, net: 0, days: 0 };
+    m.gross += d.gross; m.charges += d.charges; m.net += d.pnl; m.days++;
+    byMonth.set(k, m);
+  }
+  const months = [...byMonth.values()].map((m) => {
+    const capital = caps[Number(m.month.slice(5)) - 1] || null;
+    return { month: m.month, days: m.days, capital, gross: round(m.gross, 0), charges: round(m.charges, 0),
+      net: round(m.net, 0), pct: capital ? round((m.net / capital) * 100, 2) : null };
+  });
+  // Drawdown measured on the capital in place on each day, shown next to the average-capital figure
+  let c = 0, peak = 0, dd = 0;
+  for (const d of days) { c += d.pct; peak = Math.max(peak, c); dd = Math.max(dd, peak - c); }
+  return {
+    daily: days.map((d) => ({ date: d.date, pnl: round(d.pnl, 0), pct: round(d.pct * 100, 2) })),
+    months,
+    gross: round(sum(days.map((d) => d.gross)), 0),
+    charges: round(sum(days.map((d) => d.charges)), 0),
+    nifty: total(monthly("nifty")),
+    sensex: total(monthly("sensex")),
+    maxDDOnCapital: round(dd * 100, 2),
+    sumMonthlyPct: round(sum(months.map((m) => m.pct || 0)), 2),
   };
 }
 
