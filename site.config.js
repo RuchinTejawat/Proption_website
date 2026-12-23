@@ -165,14 +165,8 @@ window.SITE = {
 
   // ─── "About" pop-up (opens from the About link in the menu and footer) ──
   // To add a photo: put the image in assets/team/ and set photo: "assets/team/name.jpg"
-  // About Us page: the text is in about.html; the facts and team are here.
+  // About Us page: the text is in about.html; the team is here.
   about: {
-    facts: [
-      ["30,000+", "backtest runs in one research programme"],
-      ["43", "strike and exit combinations compared in it"],
-      ["8 years", "of options data used in our research"],
-      ["NIFTY + SENSEX", "index options, traded by rules"],
-    ],
     // Photos: square pictures in assets/team, used by the website and the brochure.
     // To replace one, upload it under a NEW file name and change the name here, so browsers do not show the old one.
     // Order here = order on the site. Everyone is shown the same size.

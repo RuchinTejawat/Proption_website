@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css?v=33" />
   <link rel="stylesheet" href="assets/system.css?v=2" />
-  <link rel="stylesheet" href="assets/about.css?v=5" />
+  <link rel="stylesheet" href="assets/about.css?v=6" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
@@ -20,10 +20,10 @@
     <section class="container sys-top">
       <span class="badge">About Us</span>
       <h1>We research options, build the software and trade by rules</h1>
-      <p>Proption Fintech is a quantitative research and algorithmic trading technology company from Udaipur. We focus on one thing: systematic trading in Indian index derivatives.</p>
+      <p>Proption Fintech is a quantitative research and trading technology firm. We trade Indian index options by rules, using probability-based pricing, live market data and predefined risk limits.</p>
+      <p>Our Proption Quant Intraday System has traded live since 2019. It prices NIFTY and SENSEX options against model values, builds hedged positions through the trading day, and closes short exposure before the market close.</p>
       <div data-brochure-slot></div>
-      <nav class="sys-jump" aria-label="On this page"><a href="#core-system">Our system</a><a href="#research">Research</a><a href="#technology">Technology</a><a href="#risk-control">Risk control</a><a href="#team">Team</a><a href="#registration">Registration</a></nav>
-      <div class="ab-facts" id="ab-facts"></div>
+      <nav class="sys-jump" aria-label="On this page"><a href="#core-system">Our system</a><a href="#research">Research</a><a href="#technology">Technology</a><a href="#risk-control">Risk control</a><a href="#adapting">Adapting</a><a href="#team">Team</a><a href="#registration">Registration</a></nav>
     </section>
 
     <section class="container sys-sec" id="work">
@@ -38,8 +38,8 @@
 
     <section class="container sys-sec" id="core-system">
       <h2>Our core system</h2>
-      <p class="sub">The Proption Quant Intraday System is our own systematic options strategy, traded live since 2019.</p>
-      <p class="ab-body">It values option contracts using probability distributions, theoretical pricing models and live market data, then looks for cases where the market price differs from the model’s estimate. The aim is to find favourable option-selling opportunities, and to build and manage each hedged position within risk limits set in advance.</p>
+      <p class="sub">How the Proption Quant Intraday System finds and manages a trade.</p>
+      <p class="ab-body">The system values option contracts using probability distributions, theoretical pricing models and live market data, then looks for cases where the market price differs from the model’s estimate. The aim is to find favourable option-selling opportunities, and to build and manage each hedged position within risk limits set in advance.</p>
       <div class="ab-split">
         <div class="card sys-card"><h3>What each trade decision rests on</h3><ul class="ab-list">
           <li>Probability-based option valuation</li>
@@ -117,6 +117,16 @@
       <p class="fine">Limits reduce risk; they do not remove it. In a fast market, a stop can fill at a worse price than planned. See all the <a href="research#risk">risk limits and what they cannot do</a>.</p>
     </section>
 
+    <section class="container sys-sec" id="adapting">
+      <h2>Adapting to rules and markets</h2>
+      <p class="sub">Indian derivatives rules and market conditions keep changing. We review our systems as they do.</p>
+      <div class="ab-three">
+        <div><h3>Regulatory changes</h3><p>We update our trading models and position-limit checks when SEBI or the exchanges change margin rules, lot sizes or contract specifications.</p></div>
+        <div><h3>Market conditions</h3><p>We recalibrate our pricing models and probability distributions as volatility and liquidity shift, including changes within the trading day.</p></div>
+        <div><h3>System resilience</h3><p>We stress-test our systems and build in fail-safes, so that execution and risk checks can cope with unusual conditions.</p></div>
+      </div>
+    </section>
+
     <section class="container sys-sec" id="principles">
       <h2>Our principles</h2>
       <div class="sys-notes">
@@ -141,8 +151,8 @@
 
   <footer class="footer" id="footer"></footer>
 
-  <script src="site.config.js?v=37"></script>
-  <script src="assets/app.js?v=38"></script>
-  <script src="assets/about.js?v=3"></script>
+  <script src="site.config.js?v=38"></script>
+  <script src="assets/app.js?v=39"></script>
+  <script src="assets/about.js?v=4"></script>
 </body>
 </html>
