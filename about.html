@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css?v=33" />
   <link rel="stylesheet" href="assets/system.css?v=2" />
-  <link rel="stylesheet" href="assets/about.css?v=4" />
+  <link rel="stylesheet" href="assets/about.css?v=5" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
@@ -20,9 +20,9 @@
     <section class="container sys-top">
       <span class="badge">About Us</span>
       <h1>We research options, build the software and trade by rules</h1>
-      <p>Proption Fintech is a quantitative research and trading technology firm from Udaipur. We work on one thing: systematic trading in Indian index options.</p>
+      <p>Proption Fintech is a quantitative research and algorithmic trading technology company from Udaipur. We focus on one thing: systematic trading in Indian index derivatives.</p>
       <div data-brochure-slot></div>
-      <nav class="sys-jump" aria-label="On this page"><a href="#research">Research</a><a href="#technology">Technology</a><a href="#risk-control">Risk control</a><a href="#team">Team</a><a href="#registration">Registration</a></nav>
+      <nav class="sys-jump" aria-label="On this page"><a href="#core-system">Our system</a><a href="#research">Research</a><a href="#technology">Technology</a><a href="#risk-control">Risk control</a><a href="#team">Team</a><a href="#registration">Registration</a></nav>
       <div class="ab-facts" id="ab-facts"></div>
     </section>
 
@@ -34,6 +34,28 @@
         <div><h3>Technology</h3><p>We write our own trading software. It reads the market, chooses strikes, places orders, manages exits and records every trade, without anyone placing orders by hand.</p><a href="#technology">See how it is built</a></div>
         <div><h3>Education</h3><p>Proption Academy teaches the statistics behind options: probability, volatility, Greeks and position sizing. We also explain personal finance and markets on YouTube.</p><a href="./#academy">Visit the Academy</a></div>
       </div>
+    </section>
+
+    <section class="container sys-sec" id="core-system">
+      <h2>Our core system</h2>
+      <p class="sub">The Proption Quant Intraday System is our own systematic options strategy, traded live since 2019.</p>
+      <p class="ab-body">It values option contracts using probability distributions, theoretical pricing models and live market data, then looks for cases where the market price differs from the model’s estimate. The aim is to find favourable option-selling opportunities, and to build and manage each hedged position within risk limits set in advance.</p>
+      <div class="ab-split">
+        <div class="card sys-card"><h3>What each trade decision rests on</h3><ul class="ab-list">
+          <li>Probability-based option valuation</li>
+          <li>The gap between market price and theoretical price</li>
+          <li>Volatility and time to expiry</li>
+          <li>Hedged payoff structures</li>
+          <li>Position size based on risk</li>
+        </ul></div>
+        <div class="card sys-card"><h3>What sets it apart</h3><ul class="ab-list">
+          <li>Automated entries spread through the trading day</li>
+          <li>No short positions held overnight</li>
+          <li>Value at Risk (VaR) tracked across the portfolio in real time</li>
+          <li>No technical indicators or support and resistance levels as entry rules</li>
+        </ul></div>
+      </div>
+      <p class="fine">A price gap is not a guaranteed profit, and the model can be wrong. See <a href="research">how the pricing model works</a>.</p>
     </section>
 
     <section class="container sys-sec" id="research">
@@ -120,7 +142,7 @@
   <footer class="footer" id="footer"></footer>
 
   <script src="site.config.js?v=37"></script>
-  <script src="assets/app.js?v=37"></script>
+  <script src="assets/app.js?v=38"></script>
   <script src="assets/about.js?v=3"></script>
 </body>
 </html>

@@ -57,3 +57,6 @@
 .ab-person .ab-role { min-height: 2.9em; } .ab-person p:last-of-type { margin-bottom: 16px; }
 @media (max-width: 1000px) { #ab-team { grid-template-columns: 1fr; } .ab-person { flex-direction: row; gap: 24px; } .ab-face { flex: none; } .ab-person .ab-role { min-height: 0; } }
 @media (max-width: 760px) { .ab-person { flex-direction: column; gap: 0; } }
+.ab-body { max-width: 760px; margin: 0 0 26px; color: var(--text-2); font-size: 16px; line-height: 1.65; }
+.ab-list { list-style: none; margin: 12px 0 0; padding: 0; } .ab-list li { position: relative; padding: 9px 0 9px 24px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--text-2); line-height: 1.5; } .ab-list li:last-child { border-bottom: 0; }
+.ab-list li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }

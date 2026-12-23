@@ -142,7 +142,9 @@
     page("About us"); h1(one(AB, ".sys-top h1"), one(AB, ".sys-top > p"));
     { const n = S.about.facts.length, w = CW / n; ln(M, y, W - M, y, C.axis); const hs = S.about.facts.map(([v, k], i) => { const X = M + i * w; t(v, X, y + 25, { f: "h", z: 14.5, c: C.ink }); return p(k, X, y + 41, w - 16, { z: 8.5, c: C.mute, lh: 12 }); }); y += 41 + Math.max(...hs); ln(M, y, W - M, y, C.axis); y += 34; }
     h2("What we do"); y += 14; blocks(many(AB, ".ab-three > div", "h3", "p"), 3); y += 14;
-    h2("How we control risk"); table(null, many(AB, "#risk-control tbody tr", "th", "td"), [{ w: 110 }, { w: CW - 110 }]); y += 14;
+    // Core system. (The risk limits have their own page in the Research part.)
+    h2(one(AB, "#core-system h2")); y += 12; y += p(`${one(AB, "#core-system .sub")} ${one(AB, "#core-system .ab-body")}`, M, y, CW, { z: 9.3 }) + 10;
+    { const g = 26, w = (CW - g) / 2, y0 = y; y += Math.max(...[...AB.querySelectorAll("#core-system .sys-card")].map((e, i) => { const X = M + i * (w + g); let k = y0; t(one(e, "h3"), X, k, { f: "b", z: 10.5, c: C.ink }); k += 16; e.querySelectorAll("li").forEach((l) => { doc.setFillColor(C.blue); doc.circle(X + 2.5, k - 3, 1.7, "F"); k += p(tx(l), X + 11, k, w - 14, { z: 9.2, lh: 13 }) + 3; }); return k - y0; })) + 14; }
     h2(one(AB, "#principles h2")); y += 14; blocks(many(AB, "#principles .sys-notes > div", "h4", "p"), 2);
 
     // ─── 3. How we work ────────────────────────────────────────────────────
