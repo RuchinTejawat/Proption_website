@@ -10,7 +10,7 @@
     im.className = "ab-face"; im.alt = el.dataset.name; im.onload = () => el.replaceWith(im); im.onerror = () => { if (list.length) im.src = list.shift(); }; im.src = list.shift();
   });
   $("ab-facts").innerHTML = B.facts.map(([v, k]) => `<div><strong>${esc(v)}</strong><span>${esc(k)}</span></div>`).join("");
-  const card = (p) => `<article class="ab-person${p.featured ? " big" : p.lead ? " lead" : ""}">${face(p)}<div>
+  const card = (p) => `<article class="ab-person">${face(p)}<div>
     <h3>${esc(p.name)}</h3><p class="ab-role">${esc(p.role)}</p><p class="ab-exp">${esc(p.exp)}</p>
     <p>${esc(p.bio)}</p><ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></article>`;
   $("ab-team").innerHTML = B.team.map(card).join("");
