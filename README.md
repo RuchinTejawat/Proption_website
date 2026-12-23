@@ -11,7 +11,7 @@ read live from Google Sheets.
 | `site.config.js` | **All text, prices, links, team, footer, and which animation shows in each section.** Edit this for 90% of changes. |
 | `assets/hero.js` | The four animations: equity curve (hero), market tape + option chain (Quant Strategies), probability engine (Academy). |
 | `functions/api/performance.js` | Reads the Google Sheet and computes the live numbers. Sheet ID / tab / capital at the top. |
-| `methodology.html`, `assets/system.js` | The **Methodology** page (`proption.in/methodology`): pricing lab, position, risk limits. Its text and risk table are in `site.config.js` → `system`. |
+| `research.html`, `assets/system.js` | The **Research** page (`proption.in/research`): pricing lab, position, risk limits. Its text and risk table are in `site.config.js` → `system`. |
 | `assets/record.js` | The live record charts in the **Performance** section of the home page. Earlier years are in `site.config.js` → `performance.history`. |
 | `assets/charts.js`, `assets/system.css` | Drawing helpers and styles shared by both. |
 | `assets/styles.css` | Colours and layout. Theme colours are at the top (`--green`, `--orange`, …). |

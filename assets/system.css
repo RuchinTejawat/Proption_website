@@ -1,4 +1,4 @@
-/* Live record (home page, Performance) and Methodology page. Colours come from styles.css; chart colours are set here. */
+/* Live record (home page, Performance) and Research page. Colours come from styles.css; chart colours are set here. */
 :root { --c1: #3b82f6; --c1-soft: rgba(59,130,246,.45); --c2: #d9662f; --c3: #12a578; --c0: #7c86a0; --neg: #d9662f; --cell: #202a36; }
 [data-theme="light"] { --c1: #1f5ae6; --c1-soft: #b9cbf7; --c2: #c2571f; --c3: #0b8a63; --c0: #8a93ab; --neg: #c2571f; --cell: #eef1f8; }
 

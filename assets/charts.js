@@ -1,4 +1,4 @@
-// Shared drawing helpers for the Performance section (record.js) and the Methodology page (system.js).
+// Shared drawing helpers for the Performance section (record.js) and the Research page (system.js).
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

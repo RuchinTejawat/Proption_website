@@ -27,7 +27,7 @@ window.SITE = {
   nav: [
     { label: "Performance", href: "#performance" },
     { label: "Quant Strategies", href: "#strategies" },
-    { label: "Methodology", href: "methodology" },
+    { label: "Research", href: "research" },
     { label: "Academy", href: "#academy" },
     { label: "About", href: "about" },
   ],
@@ -217,10 +217,10 @@ window.SITE = {
     ],
   },
 
-  // ─── "Methodology" page (methodology.html → proption.in/methodology) ─────────
+  // ─── "Research" page (research.html → proption.in/research) ─────────
   // The live record is in the Performance section of the home page.
   system: {
-    badge: "Methodology",
+    badge: "Research",
     title: "Inside the Proption Quant Intraday System",
     text: "How we price an option, how a position is built, and the limits that control risk.",
     // Starting values in the pricing lab
@@ -267,7 +267,7 @@ window.SITE = {
 
   footer: {
     company: [
-      ["About Us", "about"], ["Performance", "#performance"], ["Quant Strategies", "#strategies"], ["Methodology", "methodology"],
+      ["About Us", "about"], ["Performance", "#performance"], ["Quant Strategies", "#strategies"], ["Research", "research"],
       ["Academy", "#academy"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [

@@ -1,4 +1,4 @@
-// Draws the Methodology page (methodology.html): pricing lab, position and risk.
+// Draws the Research page (research.html): pricing lab, position and risk.
 // Text, risk table and lab start values live in site.config.js → system. The live record is in record.js.
 (function () {
   const Y = window.SITE.system;
