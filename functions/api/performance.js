@@ -18,7 +18,7 @@ const DEFAULTS = {
   PERF_TAB: "Normalized Performance 2026",
   PERF_GID: "874859976",          // same tab's gid (used by public-link fallback)
   OVERRIDE_TAB: "Website",        // optional tab with key | value rows (see README)
-  CAPITAL: "3500000",             // capital shown under "Net PnL" and used for the strategy card
+  CAPITAL: "3500000",             // only used if the tab has no "Average Capital" / "Capital" row
   CACHE_SECONDS: "300",           // how long a result is reused (5 minutes)
 };
 const SECRETS = ["GOOGLE_SERVICE_ACCOUNT", "GOOGLE_API_KEY"];
@@ -51,7 +51,7 @@ export async function onRequestGet(context) {
 
 export async function buildPerformance(env, fetchImpl = fetch) {
   const { rows, source } = await readTab(env, env.PERF_TAB, env.PERF_GID, fetchImpl);
-  const metrics = computeMetrics(rows, Number(env.CAPITAL));
+  const metrics = computeMetrics(rows, averageCapital(rows, Number(env.CAPITAL)));
 
   // Zerodha "verified P&L" link, if one is typed anywhere in the tab
   const flat = rows.map(r => r.join(" ")).join("\n");
@@ -81,6 +81,8 @@ export async function buildPerformance(env, fetchImpl = fetch) {
       winRate: metrics.winRate,
       avgRR: metrics.avgRR,
       maxDD: metrics.maxDD,
+      maxDDRs: metrics.maxDDRs,
+      avgCapital: metrics.capital,
       avgProfit: metrics.avgProfit,
       avgLoss: metrics.avgLoss,
       tradingDays: metrics.tradingDays,
@@ -103,6 +105,24 @@ export async function buildPerformance(env, fetchImpl = fetch) {
 }
 
 // ─── Metric maths ────────────────────────────────────────────────────────────
+// Average capital: the "Average Capital" cell in the tab (P22, label in column O).
+// If that label is missing, the average of the monthly "Capital" row; last resort CAPITAL.
+export function averageCapital(rows, fallback) {
+  const label = (r) => String(r[14] ?? "").trim().toLowerCase();
+  const avgRow = rows.find((r) => label(r) === "average capital");
+  const v = avgRow ? toNum(avgRow[15]) : null;
+  if (v > 0) return v;
+  const capRow = rows.find((r) => label(r) === "capital");
+  if (capRow) {
+    const caps = capRow.slice(15, 27).map(toNum).filter((x) => x > 0);
+    if (caps.length) return sum(caps) / caps.length;
+  }
+  return fallback;
+}
+
+// Return and drawdown are measured on average capital, the same way as the
+// sheet (% net return = net PnL / average capital; max DD = worst rupee
+// peak-to-trough fall / average capital).
 export function computeMetrics(rows, capital) {
   const days = [];
   for (const r of rows.slice(1)) {
@@ -116,31 +136,31 @@ export function computeMetrics(rows, capital) {
   }
   days.sort((a, b) => a.date.localeCompare(b.date));
 
-  // Return = sum of each day's % return. Daily % is measured on the capital
-  // used that day, so this stays correct when capital changes during the year.
-  let cum = 0, peak = 0, maxDD = 0;
+  let cum = 0, peak = 0, maxDDRs = 0;
   const series = [];
   for (const d of days) {
-    cum += d.pct;
+    cum += d.pnl;
     peak = Math.max(peak, cum);
-    maxDD = Math.max(maxDD, peak - cum);
-    series.push({ date: d.date, pct: round(cum * 100, 3) });
+    maxDDRs = Math.max(maxDDRs, peak - cum);
+    series.push({ date: d.date, pct: capital ? round((cum / capital) * 100, 3) : 0 });
   }
   const wins = days.filter(d => d.pnl > 0), losses = days.filter(d => d.pnl < 0);
   const avgProfit = wins.length ? sum(wins.map(d => d.pnl)) / wins.length : 0;
   const avgLoss = losses.length ? sum(losses.map(d => d.pnl)) / losses.length : 0;
+  // Sharpe uses each day's % return on the capital used that day (column I)
   const pcts = days.map(d => d.pct);
   const mean = pcts.length ? sum(pcts) / pcts.length : 0;
   const sd = pcts.length > 1 ? Math.sqrt(sum(pcts.map(p => (p - mean) ** 2)) / (pcts.length - 1)) : 0;
 
   return {
-    capital,
-    returnPct: round(cum * 100, 2),
-    netPnl: round(sum(days.map(d => d.pnl)), 0),
+    capital: round(capital, 0),
+    returnPct: capital ? round((cum / capital) * 100, 2) : null,
+    netPnl: round(cum, 0),
     sharpe: sd ? round((mean / sd) * Math.sqrt(252), 2) : null,
     winRate: days.length ? round((wins.length / days.length) * 100, 1) : null,
     avgRR: avgLoss ? round(avgProfit / -avgLoss, 2) : null,
-    maxDD: round(maxDD * 100, 2),
+    maxDD: capital ? round((maxDDRs / capital) * 100, 2) : null,
+    maxDDRs: round(maxDDRs, 0),
     avgProfit: round(avgProfit, 0),
     avgLoss: round(avgLoss, 0),
     tradingDays: days.length,

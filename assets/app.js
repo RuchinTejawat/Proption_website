@@ -92,7 +92,7 @@
   if (H.visual) window.ProptionVisuals.mount($("viz-hero"), H.visual);
 
   $("strip").innerHTML = `<div class="container strip-in">
-    <div><div class="k-label" data-k="yearRetUp">Net Return</div><div class="k-val" data-k="returnPct">—</div><div class="k-sub">since 1 Jan · after charges</div></div>
+    <div><div class="k-label" data-k="yearRetUp">Net Return</div><div class="k-val" data-k="returnPct">—</div><div class="k-sub" data-k="returnNote">since 1 Jan · after charges</div></div>
     <div><div class="k-label">Net PnL</div><div class="k-val" data-k="netPnl">—</div><div class="k-sub" data-k="capitalNote">&nbsp;</div></div>
     <div><div class="k-label">Sharpe Ratio</div><div class="k-val white" data-k="sharpe">—</div><div class="k-sub">risk-adjusted</div></div>
     <div><div class="k-label">Win Rate</div><div class="k-val" data-k="winRate">—</div><div class="k-sub" data-k="rrNote">&nbsp;</div></div>
@@ -118,7 +118,7 @@
       <div class="chart-wrap" id="chart"><div class="chart-empty">Loading live performance…</div></div>
     </div>
     <div class="tiles">
-      ${[["Net PnL", "netPnl"], ["% Return", "returnPct"], ["Sharpe", "sharpe"], ["Win Rate", "winRate"], ["Avg RR", "avgRR"], ["Max DD", "maxDD"], ["Avg Profit", "avgProfit"]]
+      ${[["Net PnL", "netPnl"], ["% Return", "returnPct"], ["Sharpe", "sharpe"], ["Win Rate", "winRate"], ["Avg RR", "avgRR"], ["Max DD", "maxDD"], ["Avg Profit", "avgProfit"], ["Avg Capital", "avgCapital"]]
         .map(([l, k]) => `<div class="tile"><div class="k-label">${l}</div><div class="tv" data-k="${k}">—</div></div>`).join("")}
     </div>
     <div class="live-note"><i class="live-dot"></i><span id="updated">Updated from our trading records</span></div>`;
@@ -138,6 +138,7 @@
         <div class="big" data-k="returnPct">—</div>
         <div class="note" data-k="sideNote">Live account · after charges</div>
         <div class="kv"><span>Min. Capital</span><span>${esc(M.minCapital)}</span></div>
+        <div class="kv"><span>Avg. Capital (live)</span><span class="mono" data-k="avgCapital">—</span></div>
         <div class="kv"><span>Win Rate</span><span class="mono" data-k="winRate">—</span></div>
         <div class="kv"><span>Sharpe</span><span class="mono" data-k="sharpe">—</span></div>
         <div class="kv"><span>Max DD</span><span class="mono" data-k="maxDD">—</span></div>
@@ -296,6 +297,8 @@
       winRate: s.winRate == null ? "—" : `${Number(s.winRate).toFixed(1)}%`,
       avgRR: s.avgRR == null ? "—" : Number(s.avgRR).toFixed(2),
       maxDD: pct(s.maxDD), avgProfit: inrFull(s.avgProfit),
+      avgCapital: inr(s.avgCapital != null ? s.avgCapital : d.capital),
+      returnNote: (s.avgCapital || d.capital) ? `on avg capital ${inr(s.avgCapital || d.capital)} · after charges` : "since 1 Jan · after charges",
       niftySigned: signed(s.niftyReturn), alphaSigned: signed(s.alpha),
       capitalNote: s.tradingDays ? `net of charges · ${s.tradingDays} trading days` : "net of charges",
       rrNote: s.avgRR == null ? "" : `avg RR ${Number(s.avgRR).toFixed(2)}`,

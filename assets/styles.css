@@ -149,7 +149,7 @@ img, svg { display: block; }
 .chart-tip .d { color: var(--muted); }
 .chart-empty { display: grid; place-items: center; height: 100%; color: var(--muted); font-size: 14px; }
 
-.tiles { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; margin-top: 26px; }
+.tiles { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; margin-top: 26px; }
 .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
 .tile .k-label { font-size: 11px; }
 .tile .tv { font-family: var(--mono); font-weight: 600; font-size: 16px; margin-top: 6px; }
@@ -573,15 +573,11 @@ body { background: var(--bg); }
 /* the banner is its own box, so it doesn't need a full section gap above it */
 #cta { padding-top: 16px; }
 
-@media (max-width: 1080px) {
-  .tiles .tile:last-child { grid-column: span 2; }
-}
 @media (max-width: 900px) {
   .hero-art { margin-top: 0; }
   .strip-in > div:nth-child(odd) { padding-left: 0; }
 }
 @media (max-width: 720px) {
-  .tiles .tile:last-child { grid-column: 1 / -1; }
   #cta { padding-top: 8px; }
 }
 /* option chain: rows fill the panel evenly */
