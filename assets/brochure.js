@@ -158,8 +158,53 @@
       const X = M + w1 - 2, hh = L_.length * 37 - 12; box(X, y0 + 14, 126, hh, C.white, 5, C.blue); t(one(AB, ".ab-watch strong"), X + 12, y0 + 33, { f: "b", z: 9, c: C.ink }); [...AB.querySelectorAll(".ab-watch span")].forEach((e, i) => t(tx(e), X + 12, y0 + 54 + i * 22, { z: 8.5 })); y += 24; }
     blocks(many(AB, "#technology .sys-notes > div", "h4", "p"), 2);
 
-    // ─── 4. Team ───────────────────────────────────────────────────────────
-    page("About us"); h1(one(AB, "#team h2"), one(AB, "#team .sub"));
+    // ─── 4. Research: pricing model ────────────────────────────────────────
+    page("Research"); h1(one(RS, "#model h2"), one(RS, "#model .sub"));
+    { const F = Y_.flow || [], w = CW / 3; F.forEach(([a, b], i) => { const X = M + (i % 3) * w, Y = y + Math.floor(i / 3) * 62; doc.setFillColor(C.blue); doc.circle(X + 8, Y + 1, 8, "F"); t(i + 1, X + 8, Y + 4, { f: "b", z: 8.5, c: C.white, a: "center" }); t(a, X + 23, Y + 4, { f: "b", z: 10, c: C.ink }); p(b, X + 23, Y + 18, w - 36, { z: 8.6, c: C.mute, lh: 12 }); }); y += Math.ceil(F.length / 3) * 62 + 8; }
+    h2("Probability of each close, and what the options pay"); y += 10; y += p(`${E.title}, at-the-money strike. India VIX ${E.vix}%, ${E.days} days left.`, M, y, CW, { z: 8.8, c: C.mute }) + 2;
+    { const Sx = E.spot, K = Math.round(Sx / 100) * 100, z = sdp(Sx, E.vix, E.days), R = 3.2 * z, n = 41, h = 165, gx = (v) => M + ((v - Sx + R) / (2 * R)) * CW, b = y + h; for (let i = 0; i < n; i++) { const a = Sx - R + (2 * R * i) / n, m = a + R / n; bar(gx(a) + 0.8, CW / n - 1.6, b, b - (phi((m - Sx) / z) / phi(0)) * h * 0.94, C.soft); }
+      const ym = R + Math.abs(Sx - K), f = (v) => b - (v / ym) * h; poly([[gx(Sx - R), f(K - Sx + R)], [gx(K), b]], { line: "#0b8a63", w: 1.7 }); poly([[gx(K), b], [gx(Sx + R), f(Sx + R - K)]], { line: C.orange, w: 1.7 }); ln(M, b, W - M, b, C.axis); ln(gx(Sx), y, gx(Sx), b, C.axis, 0.7, [3, 3]); [-2, -1, 0, 1, 2].forEach((q) => t(num(Sx + q * z), gx(Sx + q * z), b + 12, { z: 8, c: C.mute, a: "center" })); y = b + 30; legend([[C.soft, "Probability of each close"], [C.orange, "Call payoff"], ["#0b8a63", "Put payoff"]], M, y); y += 34; }
+    h2("The formulas");
+    { const rows = [...RS.querySelectorAll("#model .tbl tbody tr")], w = [112, 212]; y += 18; rows.forEach((r, i) => { const c = r.children; t(tx(c[0]), M, y, { f: "b", z: 9, c: C.ink }); let X = M + w[0]; c[1].childNodes.forEach((q) => { const sb = q.nodeName === "SUB", str = q.textContent, z = sb ? 6.4 : 9.2; t(str, X, y + (sb ? 2 : 0), { z, c: C.ink }); X += wide(str, "r", z); }); const hh = p(tx(c[2]), M + w[0] + w[1], y, CW - w[0] - w[1], { z: 9, lh: 12.6 }); y += hh - 12.6 + 7; if (i < rows.length - 1) ln(M, y, W - M, y); y += 13; }); y += 4; }
+    { const f = [...RS.querySelectorAll("#model .fine")].at(-1); if (f) fine(tx(f)); }
+
+    // ─── 5. Research: prices, position ─────────────────────────────────────
+    page("Research"); h1("From price to position", one(RS, "#position .sub"));
+    h2("Market price against model price"); y += 10; y += p(`${E.title}. Call and put combined, in index points, with the gap above each pair.`, M, y, CW, { z: 8.8, c: C.mute }) + 4;
+    { const R = E.rows.map(([K, c, q]) => [K, c + q, both(K, E.days)]), all = R.flatMap((r) => [r[1], r[2]]), lo = Math.floor(Math.min(...all) / 25 - 0.4) * 25, hi = Math.ceil(Math.max(...all) / 25) * 25, h = 150, pl = 28, f = (v) => y + 12 + (1 - (v - lo) / (hi - lo)) * h, sp = (CW - pl) / R.length;
+      ticks(lo, hi, 4).forEach((v) => { ln(M + pl, f(v), W - M, f(v), C.grid); t(num(v), M + pl - 6, f(v) + 3, { z: 8, c: C.mute, a: "right" }); }); R.forEach(([K, a, m], i) => { const cx = M + pl + sp * i + sp / 2; ln(cx, f(a), cx, f(m), C.axis, 2); [[m, C.blue], [a, C.orange]].forEach(([v, c]) => { doc.setFillColor(c); doc.circle(cx, f(v), 4, "F"); }); t(`${a > m ? "+" : ""}${num(a - m)}`, cx, Math.min(f(a), f(m)) - 8, { f: "b", z: 8.5, c: C.ink, a: "center" }); t(num(K), cx, y + h + 27, { z: 8, c: C.mute, a: "center" }); }); y += h + 48; legend([[C.orange, "Market"], [C.blue, "Model"]], M, y); y += 16; }
+    { const f = RS.querySelector("#model figure .fine"); if (f) fine(tx(f)); y += 22; }
+    { const Sx = E.spot, z = sdp(Sx, E.vix, E.days), r = (v) => Math.round(v / 100) * 100, c1 = r(Sx + 0.3 * z), p1 = r(Sx - 0.3 * z), c2 = r(c1 + 2 * z), p2 = r(p1 - 2 * z), pr = (K, k) => price(Sx, K, E.vix, E.days, k), cr = pr(c1, 1) + pr(p1, -1) - pr(c2, 1) - pr(p2, -1), pay = (v) => cr - Math.max(v - c1, 0) + Math.max(v - c2, 0) - Math.max(p1 - v, 0) + Math.max(p2 - v, 0), mxL = Math.max(c2 - c1, p1 - p2) - cr, bu = c1 + cr, bl = p1 - cr;
+      h2("Shape of a hedged position"); y += 10; y += p(`Example priced by the model: sell the ${num(p1)} put and ${num(c1)} call, buy the ${num(p2)} put and ${num(c2)} call.`, M, y, CW, { z: 8.8, c: C.mute }) + 12;
+      const h = 150, lo = p2 - 0.5 * z, hi = c2 + 0.5 * z, gx = (v) => M + ((v - lo) / (hi - lo)) * CW, f = (v) => y + ((cr - v) / (cr + mxL)) * h, o = f(0), pts = [lo, p2, p1, c1, c2, hi].map((v) => [gx(v), f(pay(v))]);
+      alpha(0.16, () => { poly([[gx(bl), o], pts[2], pts[3], [gx(bu), o]], { fill: C.blue }); poly([pts[0], pts[1], [gx(bl), o], [pts[0][0], o]], { fill: C.orange }); poly([[gx(bu), o], pts[4], pts[5], [pts[5][0], o]], { fill: C.orange }); });
+      ln(M, o, W - M, o, C.axis); ln(gx(Sx), y, gx(Sx), y + h, C.axis, 0.7, [3, 3]); poly(pts, { line: C.ink, w: 1.7 }); t(`Maximum profit ${num(cr)}`, gx((p1 + c1) / 2), y - 5, { f: "b", z: 8.5, c: C.ink, a: "center" }); t(`Loss capped at ${num(mxL)}`, gx(p2) + 30, y + h - 6, { f: "b", z: 8.5, c: C.ink }); t(num(bl), gx(bl) - 5, o - 5, { z: 8, c: C.mute, a: "right" }); t(num(bu), gx(bu) + 5, o - 5, { z: 8, c: C.mute }); [[p2, num(p2)], [Sx, `Index ${num(Sx)}`], [c2, num(c2)]].forEach(([v, n]) => t(n, gx(v), y + h + 14, { z: 8, c: C.mute, a: "center" })); y += h + 32; }
+    fine("Index points. The model shows what the premium is worth on these assumptions. It is an illustration, not a trade recommendation.");
+
+    // ─── 6. Research: risk limits ──────────────────────────────────────────
+    page("Research"); h1(one(RS, "#risk h2"), one(RS, "#risk .sub")); y -= 8;
+    table(["Limit", "Rule", "What it protects against"], Y_.risk, [{ w: 105 }, { w: 225 }, { w: CW - 330 }], M, 9.4); y += 14;
+    RS.querySelectorAll("#risk .sys-note").forEach((n) => { const a = one(n, "h3"), b = one(n, "p"), hh = p(b, 0, 0, CW - 36, { z: 9.4, dry: true }); box(M, y, CW, hh + 44, C.pale, 8); t(a, M + 18, y + 24, { f: "b", z: 11, c: C.ink }); p(b, M + 18, y + 41, CW - 36, { z: 9.4 }); y += hh + 60; });
+
+    // ─── 7. Performance ────────────────────────────────────────────────────
+    const N = window.ProptionRecord.noteList(d);
+    page("Performance"); h1("Live performance", `Net results from 1 January ${yr} to ${nice(d.period.to)}, after all charges, including every losing day.`);
+    { const w = CW / 4, K = [["Net return", `${s.returnPct.toFixed(2)}%`], ["Net profit", inr(s.netPnl)], ["Maximum drawdown", `${s.maxDD.toFixed(2)}%`], ["Sharpe ratio", Number(s.sharpe).toFixed(2)], ["Winning days", `${Number(s.winRate).toFixed(1)}%`], ["Average win to loss", Number(s.avgRR).toFixed(2)], ["Trading days", s.tradingDays], ["Average capital", inr(s.avgCapital)]]; box(M, y - 4, CW, 106, C.pale, 10); K.forEach(([k, v], i) => { const X = M + 16 + (i % 4) * w, Y = y + 24 + Math.floor(i / 4) * 47; t(v, X, Y, { f: "h", z: 15, c: C.ink }); t(k, X, Y + 13, { z: 8.4, c: C.mute }); }); y += 134; }
+    h2("Growth and drawdown"); y += 12; legend([[C.blue, `Our system ${sg(s.returnPct)}`]].concat(bm ? [[C.grey, `Nifty 50 ${sg(bm.at(-1).pct)}`]] : [], [[C.orange, "Drawdown"]]), M, y); y += 14; equity(M, y, CW, 180, 58); y += 180 + 22 + 58 + 46;
+    h2("Month by month"); y += 10; t("Net return on that month’s capital, in percent.", M, y, { z: 8.8, c: C.mute }); y += 8; months(M, y, CW, 122);
+
+    // ─── 8. Performance detail ─────────────────────────────────────────────
+    page("Performance"); h1("The record in detail"); h2("Every day of the year"); y += 10; t("One square for each trading day, as a percentage of the capital in place that day.", M, y, { z: 8.8, c: C.mute }); y += 14; y += calendar(M, y, CW) + 26;
+    { const g = 24, w = (CW - 2 * g) / 3, X2 = M + w + g, X3 = X2 + w + g, y0 = y; h2("Spread of daily results", M, y0); h2("By day of the week", X2, y0); h2("Gross to net, ₹ lakh", X3, y0); y += 20; const note = hist(M, y, w, 112); week(X2, y - 6, w, 118); bridge(X3, y - 6, w, 118); y += 138; p(note, M, y, w, { z: 8, c: C.mute, lh: 11 }); p("Average result per trading day, on that day’s capital.", X2, y, w, { z: 8, c: C.mute, lh: 11 }); p("Net profit is split by index in the light bars.", X3, y, w, { z: 8, c: C.mute, lh: 11 }); y += 44; }
+    h2("Monthly results"); table(["Month", "Capital, ₹", "Gross, ₹", "Charges, ₹", "Net, ₹", "Return"], x.months.map((m) => [MN[+m.month.slice(5) - 1], m.capital ? num(m.capital) : "—", num(m.gross), num(m.charges), num(m.net), m.pct == null ? "—" : sg(m.pct)]), [{ w: 72 }].concat(Array(5).fill({ w: (CW - 72) / 5, a: "right" })), M, 8.4);
+
+    // ─── 9. Years ─────────────────────────────────────────────────────────
+    page("Performance"); h1("Year by year"); legend([[C.blue, "Our system"], [C.grey, "Nifty 50 price index"]], M, y - 4); y += 8; years(M, y, CW, 135); y += 164;
+    table(["Year", "System", "Nifty 50", "Max drawdown", "Note"], hy.map((q) => [q.year, sg(q.ret, 1), q.nifty == null ? "—" : sg(q.nifty, 1), `${q.dd.toFixed(1)}%`, q.note || ""]), [{ w: 56 }, { w: 66, a: "right" }, { w: 72, a: "right" }, { w: 92, a: "right" }, { w: CW - 286 }].map((c, i) => (i === 4 ? { w: c.w } : c)), M, 8.8);
+    y += 12; h2("How these numbers are calculated"); y += 14; blocks(N, 2, 26, 8.6);
+
+    // ─── 10. Team ───────────────────────────────────────────────────────────
+    page("Team"); h1(one(AB, "#team h2"), one(AB, "#team .sub"));
     const ini = (n) => n.replace(/^CA\s+/, "").split(/\s+/).map((q) => q[0]).slice(0, 2).join("").toUpperCase();
     // Photo from assets/team, cropped to a square with rounded corners; initials if there is no photo yet
     const pic = (u) => new Promise((ok) => { const m = new Image(); m.onload = () => ok(m); m.onerror = () => ok(null); m.src = root + u; });
@@ -177,51 +222,6 @@
     const person = async (q, X, w, z, dry) => { const tw = w - z - 14, Xt = X + z + 14; let k = y + 11; if (!dry) { await face(q, X, y, z); t(q.name, Xt, k, { f: "b", z: 12, c: C.ink }); } k += 5; k += p(q.role, Xt, k + 9, tw, { f: "b", z: 8.6, c: C.blue, lh: 12, dry }); if (!dry) t(q.exp, Xt, k + 9, { z: 8.6, c: C.mute }); k += 17; k += p(q.bio, Xt, k + 9, tw, { z: 9.4, lh: 14, dry }) + 8; for (let i = 0; i < q.points.length; i += 2) { const hs = q.points.slice(i, i + 2).map((v, n) => { const cx = Xt + n * (tw / 2), cy = k + 9; if (!dry) { doc.setFillColor(C.blue); doc.circle(cx + 2.5, cy - 3, 1.7, "F"); } return p(v, cx + 11, cy, tw / 2 - 16, { z: 9, c: C.ink, lh: 12.5, dry }); }); k += Math.max(...hs) + 4.5; } return Math.max(k - y, z); };
     for (const q of S.about.team.filter((q) => q.featured || q.lead)) { const z = q.featured ? 96 : 72; need(await person(q, M, CW, z, true)); y += await person(q, M, CW, z); y += 16; ln(M, y, W - M, y); y += 24; }
     { const r = S.about.team.filter((q) => !q.featured && !q.lead), n = 3, w = (CW - 24 * (n - 1)) / n; for (let i = 0; i < r.length; i += n) { need(170); const hs = r.slice(i, i + n).map((q, j) => { const X = M + j * (w + 24); t(q.name, X, y + 6, { f: "b", z: 11, c: C.ink }); let k = p(q.role, X, y + 20, w, { f: "b", z: 8.4, c: C.blue, lh: 11.5 }); t(q.exp, X, y + 20 + k, { z: 8.4, c: C.mute }); k += p(q.bio, X, y + 37 + k, w, { z: 8.6, lh: 12.3 }); return k + 37; }); y += Math.max(...hs) + 12; } }
-
-    // ─── 5. Research: pricing model ────────────────────────────────────────
-    page("Research"); h1(one(RS, "#model h2"), one(RS, "#model .sub"));
-    { const F = Y_.flow || [], w = CW / 3; F.forEach(([a, b], i) => { const X = M + (i % 3) * w, Y = y + Math.floor(i / 3) * 62; doc.setFillColor(C.blue); doc.circle(X + 8, Y + 1, 8, "F"); t(i + 1, X + 8, Y + 4, { f: "b", z: 8.5, c: C.white, a: "center" }); t(a, X + 23, Y + 4, { f: "b", z: 10, c: C.ink }); p(b, X + 23, Y + 18, w - 36, { z: 8.6, c: C.mute, lh: 12 }); }); y += Math.ceil(F.length / 3) * 62 + 8; }
-    h2("Probability of each close, and what the options pay"); y += 10; y += p(`${E.title}, at-the-money strike. India VIX ${E.vix}%, ${E.days} days left.`, M, y, CW, { z: 8.8, c: C.mute }) + 2;
-    { const Sx = E.spot, K = Math.round(Sx / 100) * 100, z = sdp(Sx, E.vix, E.days), R = 3.2 * z, n = 41, h = 165, gx = (v) => M + ((v - Sx + R) / (2 * R)) * CW, b = y + h; for (let i = 0; i < n; i++) { const a = Sx - R + (2 * R * i) / n, m = a + R / n; bar(gx(a) + 0.8, CW / n - 1.6, b, b - (phi((m - Sx) / z) / phi(0)) * h * 0.94, C.soft); }
-      const ym = R + Math.abs(Sx - K), f = (v) => b - (v / ym) * h; poly([[gx(Sx - R), f(K - Sx + R)], [gx(K), b]], { line: "#0b8a63", w: 1.7 }); poly([[gx(K), b], [gx(Sx + R), f(Sx + R - K)]], { line: C.orange, w: 1.7 }); ln(M, b, W - M, b, C.axis); ln(gx(Sx), y, gx(Sx), b, C.axis, 0.7, [3, 3]); [-2, -1, 0, 1, 2].forEach((q) => t(num(Sx + q * z), gx(Sx + q * z), b + 12, { z: 8, c: C.mute, a: "center" })); y = b + 30; legend([[C.soft, "Probability of each close"], [C.orange, "Call payoff"], ["#0b8a63", "Put payoff"]], M, y); y += 34; }
-    h2("The formulas");
-    { const rows = [...RS.querySelectorAll("#model .tbl tbody tr")], w = [112, 212]; y += 18; rows.forEach((r, i) => { const c = r.children; t(tx(c[0]), M, y, { f: "b", z: 9, c: C.ink }); let X = M + w[0]; c[1].childNodes.forEach((q) => { const sb = q.nodeName === "SUB", str = q.textContent, z = sb ? 6.4 : 9.2; t(str, X, y + (sb ? 2 : 0), { z, c: C.ink }); X += wide(str, "r", z); }); const hh = p(tx(c[2]), M + w[0] + w[1], y, CW - w[0] - w[1], { z: 9, lh: 12.6 }); y += hh - 12.6 + 7; if (i < rows.length - 1) ln(M, y, W - M, y); y += 13; }); y += 4; }
-    { const f = [...RS.querySelectorAll("#model .fine")].at(-1); if (f) fine(tx(f)); }
-
-    // ─── 6. Research: prices, position ─────────────────────────────────────
-    page("Research"); h1("From price to position", one(RS, "#position .sub"));
-    h2("Market price against model price"); y += 10; y += p(`${E.title}. Call and put combined, in index points, with the gap above each pair.`, M, y, CW, { z: 8.8, c: C.mute }) + 4;
-    { const R = E.rows.map(([K, c, q]) => [K, c + q, both(K, E.days)]), all = R.flatMap((r) => [r[1], r[2]]), lo = Math.floor(Math.min(...all) / 25 - 0.4) * 25, hi = Math.ceil(Math.max(...all) / 25) * 25, h = 150, pl = 28, f = (v) => y + 12 + (1 - (v - lo) / (hi - lo)) * h, sp = (CW - pl) / R.length;
-      ticks(lo, hi, 4).forEach((v) => { ln(M + pl, f(v), W - M, f(v), C.grid); t(num(v), M + pl - 6, f(v) + 3, { z: 8, c: C.mute, a: "right" }); }); R.forEach(([K, a, m], i) => { const cx = M + pl + sp * i + sp / 2; ln(cx, f(a), cx, f(m), C.axis, 2); [[m, C.blue], [a, C.orange]].forEach(([v, c]) => { doc.setFillColor(c); doc.circle(cx, f(v), 4, "F"); }); t(`${a > m ? "+" : ""}${num(a - m)}`, cx, Math.min(f(a), f(m)) - 8, { f: "b", z: 8.5, c: C.ink, a: "center" }); t(num(K), cx, y + h + 27, { z: 8, c: C.mute, a: "center" }); }); y += h + 48; legend([[C.orange, "Market"], [C.blue, "Model"]], M, y); y += 16; }
-    { const f = RS.querySelector("#model figure .fine"); if (f) fine(tx(f)); y += 22; }
-    { const Sx = E.spot, z = sdp(Sx, E.vix, E.days), r = (v) => Math.round(v / 100) * 100, c1 = r(Sx + 0.3 * z), p1 = r(Sx - 0.3 * z), c2 = r(c1 + 2 * z), p2 = r(p1 - 2 * z), pr = (K, k) => price(Sx, K, E.vix, E.days, k), cr = pr(c1, 1) + pr(p1, -1) - pr(c2, 1) - pr(p2, -1), pay = (v) => cr - Math.max(v - c1, 0) + Math.max(v - c2, 0) - Math.max(p1 - v, 0) + Math.max(p2 - v, 0), mxL = Math.max(c2 - c1, p1 - p2) - cr, bu = c1 + cr, bl = p1 - cr;
-      h2("Shape of a hedged position"); y += 10; y += p(`Example priced by the model: sell the ${num(p1)} put and ${num(c1)} call, buy the ${num(p2)} put and ${num(c2)} call.`, M, y, CW, { z: 8.8, c: C.mute }) + 12;
-      const h = 150, lo = p2 - 0.5 * z, hi = c2 + 0.5 * z, gx = (v) => M + ((v - lo) / (hi - lo)) * CW, f = (v) => y + ((cr - v) / (cr + mxL)) * h, o = f(0), pts = [lo, p2, p1, c1, c2, hi].map((v) => [gx(v), f(pay(v))]);
-      alpha(0.16, () => { poly([[gx(bl), o], pts[2], pts[3], [gx(bu), o]], { fill: C.blue }); poly([pts[0], pts[1], [gx(bl), o], [pts[0][0], o]], { fill: C.orange }); poly([[gx(bu), o], pts[4], pts[5], [pts[5][0], o]], { fill: C.orange }); });
-      ln(M, o, W - M, o, C.axis); ln(gx(Sx), y, gx(Sx), y + h, C.axis, 0.7, [3, 3]); poly(pts, { line: C.ink, w: 1.7 }); t(`Maximum profit ${num(cr)}`, gx((p1 + c1) / 2), y - 5, { f: "b", z: 8.5, c: C.ink, a: "center" }); t(`Loss capped at ${num(mxL)}`, gx(p2) + 30, y + h - 6, { f: "b", z: 8.5, c: C.ink }); t(num(bl), gx(bl) - 5, o - 5, { z: 8, c: C.mute, a: "right" }); t(num(bu), gx(bu) + 5, o - 5, { z: 8, c: C.mute }); [[p2, num(p2)], [Sx, `Index ${num(Sx)}`], [c2, num(c2)]].forEach(([v, n]) => t(n, gx(v), y + h + 14, { z: 8, c: C.mute, a: "center" })); y += h + 32; }
-    fine("Index points. The model shows what the premium is worth on these assumptions. It is an illustration, not a trade recommendation.");
-
-    // ─── 7. Research: risk limits ──────────────────────────────────────────
-    page("Research"); h1(one(RS, "#risk h2"), one(RS, "#risk .sub")); y -= 8;
-    table(["Limit", "Rule", "What it protects against"], Y_.risk, [{ w: 105 }, { w: 225 }, { w: CW - 330 }], M, 9.4); y += 14;
-    RS.querySelectorAll("#risk .sys-note").forEach((n) => { const a = one(n, "h3"), b = one(n, "p"), hh = p(b, 0, 0, CW - 36, { z: 9.4, dry: true }); box(M, y, CW, hh + 44, C.pale, 8); t(a, M + 18, y + 24, { f: "b", z: 11, c: C.ink }); p(b, M + 18, y + 41, CW - 36, { z: 9.4 }); y += hh + 60; });
-
-    // ─── 8. Performance ────────────────────────────────────────────────────
-    const N = window.ProptionRecord.noteList(d);
-    page("Performance"); h1("Live performance", `Net results from 1 January ${yr} to ${nice(d.period.to)}, after all charges, including every losing day.`);
-    { const w = CW / 4, K = [["Net return", `${s.returnPct.toFixed(2)}%`], ["Net profit", inr(s.netPnl)], ["Maximum drawdown", `${s.maxDD.toFixed(2)}%`], ["Sharpe ratio", Number(s.sharpe).toFixed(2)], ["Winning days", `${Number(s.winRate).toFixed(1)}%`], ["Average win to loss", Number(s.avgRR).toFixed(2)], ["Trading days", s.tradingDays], ["Average capital", inr(s.avgCapital)]]; box(M, y - 4, CW, 106, C.pale, 10); K.forEach(([k, v], i) => { const X = M + 16 + (i % 4) * w, Y = y + 24 + Math.floor(i / 4) * 47; t(v, X, Y, { f: "h", z: 15, c: C.ink }); t(k, X, Y + 13, { z: 8.4, c: C.mute }); }); y += 134; }
-    h2("Growth and drawdown"); y += 12; legend([[C.blue, `Our system ${sg(s.returnPct)}`]].concat(bm ? [[C.grey, `Nifty 50 ${sg(bm.at(-1).pct)}`]] : [], [[C.orange, "Drawdown"]]), M, y); y += 14; equity(M, y, CW, 180, 58); y += 180 + 22 + 58 + 46;
-    h2("Month by month"); y += 10; t("Net return on that month’s capital, in percent.", M, y, { z: 8.8, c: C.mute }); y += 8; months(M, y, CW, 122);
-
-    // ─── 9. Performance detail ─────────────────────────────────────────────
-    page("Performance"); h1("The record in detail"); h2("Every day of the year"); y += 10; t("One square for each trading day, as a percentage of the capital in place that day.", M, y, { z: 8.8, c: C.mute }); y += 14; y += calendar(M, y, CW) + 26;
-    { const g = 24, w = (CW - 2 * g) / 3, X2 = M + w + g, X3 = X2 + w + g, y0 = y; h2("Spread of daily results", M, y0); h2("By day of the week", X2, y0); h2("Gross to net, ₹ lakh", X3, y0); y += 20; const note = hist(M, y, w, 112); week(X2, y - 6, w, 118); bridge(X3, y - 6, w, 118); y += 138; p(note, M, y, w, { z: 8, c: C.mute, lh: 11 }); p("Average result per trading day, on that day’s capital.", X2, y, w, { z: 8, c: C.mute, lh: 11 }); p("Net profit is split by index in the light bars.", X3, y, w, { z: 8, c: C.mute, lh: 11 }); y += 44; }
-    h2("Monthly results"); table(["Month", "Capital, ₹", "Gross, ₹", "Charges, ₹", "Net, ₹", "Return"], x.months.map((m) => [MN[+m.month.slice(5) - 1], m.capital ? num(m.capital) : "—", num(m.gross), num(m.charges), num(m.net), m.pct == null ? "—" : sg(m.pct)]), [{ w: 72 }].concat(Array(5).fill({ w: (CW - 72) / 5, a: "right" })), M, 8.4);
-
-    // ─── 10. Years ─────────────────────────────────────────────────────────
-    page("Performance"); h1("Year by year"); legend([[C.blue, "Our system"], [C.grey, "Nifty 50 price index"]], M, y - 4); y += 8; years(M, y, CW, 135); y += 164;
-    table(["Year", "System", "Nifty 50", "Max drawdown", "Note"], hy.map((q) => [q.year, sg(q.ret, 1), q.nifty == null ? "—" : sg(q.nifty, 1), `${q.dd.toFixed(1)}%`, q.note || ""]), [{ w: 56 }, { w: 66, a: "right" }, { w: 72, a: "right" }, { w: 92, a: "right" }, { w: CW - 286 }].map((c, i) => (i === 4 ? { w: c.w } : c)), M, 8.8);
-    y += 12; h2("How these numbers are calculated"); y += 14; blocks(N, 2, 26, 8.6);
 
     // ─── 11. Registration and contact ──────────────────────────────────────
     page("Important information"); h1("Registration, risk and contact"); h2("Registration status"); y += 12; y += p(tx(parse(S.footer.regulatory).body), M, y, CW) + 18;
