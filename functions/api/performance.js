@@ -33,7 +33,7 @@ export async function onRequestGet(context) {
   const fresh = url.searchParams.has("fresh");
 
   const cache = caches.default;
-  const cacheKey = new Request(url.origin + "/api/performance", { method: "GET" });
+  const cacheKey = new Request(url.origin + "/api/performance?v=avgcap", { method: "GET" });
   if (!fresh) {
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
@@ -51,7 +51,8 @@ export async function onRequestGet(context) {
 
 export async function buildPerformance(env, fetchImpl = fetch) {
   const { rows, source } = await readTab(env, env.PERF_TAB, env.PERF_GID, fetchImpl);
-  const metrics = computeMetrics(rows, averageCapital(rows, Number(env.CAPITAL)));
+  const avgCap = averageCapital(rows, Number(env.CAPITAL));
+  const metrics = computeMetrics(rows, avgCap.value);
 
   // Zerodha "verified P&L" link, if one is typed anywhere in the tab
   const flat = rows.map(r => r.join(" ")).join("\n");
@@ -73,6 +74,7 @@ export async function buildPerformance(env, fetchImpl = fetch) {
     updatedAt: new Date().toISOString(),
     verifiedUrl,
     capital: metrics.capital,
+    capitalSource: avgCap.source,
     period: { from: metrics.series[0]?.date ?? null, to: metrics.series.at(-1)?.date ?? null },
     stats: {
       returnPct: metrics.returnPct,
@@ -105,19 +107,22 @@ export async function buildPerformance(env, fetchImpl = fetch) {
 }
 
 // ─── Metric maths ────────────────────────────────────────────────────────────
-// Average capital: the "Average Capital" cell in the tab (P22, label in column O).
-// If that label is missing, the average of the monthly "Capital" row; last resort CAPITAL.
+// Average capital: the number next to the "Average Capital" label in the tab
+// (P22, label in O22). The label is searched anywhere in the tab, so a shifted
+// column in the public CSV does not break it. If the label is missing, the
+// average of the monthly "Capital" row; last resort the CAPITAL setting.
 export function averageCapital(rows, fallback) {
-  const label = (r) => String(r[14] ?? "").trim().toLowerCase();
-  const avgRow = rows.find((r) => label(r) === "average capital");
-  const v = avgRow ? toNum(avgRow[15]) : null;
-  if (v > 0) return v;
-  const capRow = rows.find((r) => label(r) === "capital");
-  if (capRow) {
-    const caps = capRow.slice(15, 27).map(toNum).filter((x) => x > 0);
-    if (caps.length) return sum(caps) / caps.length;
+  const norm = (x) => String(x ?? "").trim().toLowerCase();
+  const rightOf = (r, i) => r.slice(i + 1).map(toNum).filter((x) => x > 0);
+  for (const r of rows) {
+    const i = r.findIndex((c) => norm(c) === "average capital");
+    if (i >= 0) { const v = rightOf(r, i)[0]; if (v) return { value: v, source: "Average Capital cell" }; }
   }
-  return fallback;
+  for (const r of rows) {
+    const i = r.findIndex((c) => norm(c) === "capital");
+    if (i >= 0) { const caps = rightOf(r, i).slice(0, 12); if (caps.length) return { value: sum(caps) / caps.length, source: "Capital row average" }; }
+  }
+  return { value: fallback, source: "CAPITAL setting" };
 }
 
 // Return and drawdown are measured on average capital, the same way as the
