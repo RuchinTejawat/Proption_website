@@ -56,7 +56,7 @@
     const logo = (X, Y, z) => { box(X, Y, z, z, C.blue, z / 4); const k = z / 36, q = (a) => a.map(([m, n]) => [X + m * k, Y + n * k]); doc.setLineCap("round"); poly(q([[9, 23], [15, 17], [19, 21], [27, 13]]), { line: C.white, w: 2.6 * k }); poly(q([[22, 13], [27, 13], [27, 18]]), { line: C.white, w: 2.6 * k }); doc.setLineCap("butt"); };
     let part_ = "";
     const page = (part) => { part_ = part; doc.addPage(); logo(M, 30, 18); t(S.brand.name, M + 25, 43, { f: "b", z: 9.5, c: C.ink }); t(part, W - M, 43, { z: 9, c: C.mute, a: "right" }); ln(M, 58, W - M, 58); y = 98; };
-    const need = (h) => { if (y + h > H - 52) page(part_); };   // start a new page when the next piece does not fit
+    const need = (h) => { if (y + h > H - 50) page(part_); };   // start a new page when the next piece does not fit
     const h1 = (str, sub) => { y += p(str, M, y, CW, { f: "h", z: 23, c: C.ink, lh: 28 }) - 10; if (sub) y += p(sub, M, y + 3, CW * 0.88, { z: 10, c: C.mute, lh: 15 }) + 3; y += 14; };
     const h2 = (str, X = M, Y) => { t(str, X, Y == null ? y : Y, { f: "b", z: 12, c: C.ink }); if (Y == null) y += 8; };
     const legend = (items, X, Y) => items.forEach(([c, n]) => { box(X, Y - 6.5, 7.5, 7.5, c, 2); t(n, X + 11.5, Y, { z: 8.5 }); X += wide(n, "r", 8.5) + 28; });
@@ -151,11 +151,11 @@
       many(AB, ".ab-ask li", "strong", "span").forEach(([a, b], i) => { const X = M + w + 28; t(i + 1, X, y, { f: "b", z: 9.5, c: C.blue }); t(a, X + 15, y, { f: "b", z: 9.5, c: C.ink }); y += p(b, X + 15, y + 13, w - 15, { z: 9, c: C.mute, lh: 12.5 }) + 21; }); y = Math.max(y, yl) + 2; }
     fine(one(AB, "#research .fine")); y += 17;
     y += p(one(AB, "#technology h2"), M, y, CW, { f: "h", z: 18, c: C.ink }) - 11; y += p(one(AB, "#technology .sub"), M, y + 2, CW * 0.9, { z: 9.5, c: C.mute }) + 4;
-    { const w1 = CW - 136, L_ = [...AB.querySelectorAll(".ab-stack > *")], y0 = y - 6; y = y0; box(M, y, CW, L_.length * 40 + 18, C.pale, 10); y += 14;
+    { const w1 = CW - 136, L_ = [...AB.querySelectorAll(".ab-stack > *")], y0 = y - 6; y = y0; box(M, y, CW, L_.length * 37 + 18, C.pale, 10); y += 14;
       L_.forEach((e, i) => { if (e.classList.contains("ab-row")) { const k = [...e.children], w = (w1 - 24 - 8 * (k.length - 1)) / k.length; k.forEach((c, j) => { box(M + 12 + j * (w + 8), y, w, 28, C.white, 5, C.line); t(tx(c), M + 12 + j * (w + 8) + w / 2, y + 17.5, { f: "b", z: 8.5, c: C.ink, a: "center" }); }); }
         else { const key = e.classList.contains("key"); box(M + 12, y, w1 - 24, 28, key ? C.blue : C.white, 5, key ? C.blue : C.line); t(one(e, "strong"), M + 22, y + 17.5, { f: "b", z: 9, c: key ? C.white : C.ink }); p(one(e, "span"), M + 112, y + 12, w1 - 146, { z: 7.6, c: key ? C.white : C.mute, lh: 9.6 }); }
-        if (i < L_.length - 1) { const cx = M + w1 / 2; poly([[cx - 3, y + 32], [cx, y + 35.5], [cx + 3, y + 32]], { line: C.blue, w: 1.2 }); } y += 40; });
-      const X = M + w1 - 2, hh = L_.length * 40 - 12; box(X, y0 + 14, 126, hh, C.white, 5, C.blue); t(one(AB, ".ab-watch strong"), X + 12, y0 + 33, { f: "b", z: 9, c: C.ink }); [...AB.querySelectorAll(".ab-watch span")].forEach((e, i) => t(tx(e), X + 12, y0 + 54 + i * 24, { z: 8.5 })); y += 27; }
+        if (i < L_.length - 1) { const cx = M + w1 / 2; poly([[cx - 3, y + 31], [cx, y + 34], [cx + 3, y + 31]], { line: C.blue, w: 1.2 }); } y += 37; });
+      const X = M + w1 - 2, hh = L_.length * 37 - 12; box(X, y0 + 14, 126, hh, C.white, 5, C.blue); t(one(AB, ".ab-watch strong"), X + 12, y0 + 33, { f: "b", z: 9, c: C.ink }); [...AB.querySelectorAll(".ab-watch span")].forEach((e, i) => t(tx(e), X + 12, y0 + 54 + i * 22, { z: 8.5 })); y += 24; }
     blocks(many(AB, "#technology .sys-notes > div", "h4", "p"), 2);
 
     // ─── 4. Team ───────────────────────────────────────────────────────────
