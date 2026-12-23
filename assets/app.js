@@ -91,7 +91,7 @@
         <div><div class="v" data-k="maxDD">—</div><div class="l">Max drawdown</div></div>
         <div><div class="v" data-k="tradingDays">—</div><div class="l">Trading days</div></div>
       </div>
-    ${H.founder ? `<a class="founder" href="#about"><img src="${esc(H.founder.photo)}" alt="${esc(H.founder.name)}" width="48" height="48"><span><strong>${esc(H.founder.name)}</strong><small>${esc(H.founder.line)}</small></span></a>` : ""}
+    ${H.founder ? `<a class="founder" href="about"><img src="${esc(H.founder.photo)}" alt="${esc(H.founder.name)}" width="48" height="48"><span><strong>${esc(H.founder.name)}</strong><small>${esc(H.founder.line)}</small></span></a>` : ""}
     </div>
     <div class="hero-art">${H.visual ? `<div id="viz-hero"></div>` : `<div class="screen">${candleArt()}</div>`}</div>`;
   if (H.visual) window.ProptionVisuals.mount($("viz-hero"), H.visual);
@@ -175,7 +175,7 @@
         <h3>${esc(MT.name)}</h3>
         <p>${esc(MT.text)}</p>
         <ul class="ticks">${MT.points.map((x) => `<li>${I.shield}<span>${esc(x)}</span></li>`).join("")}</ul>
-        <a class="btn btn-ghost btn-sm" href="#about">${esc(MT.cta)} ${I.arrow}</a>
+        <a class="btn btn-ghost btn-sm" href="about">${esc(MT.cta)} ${I.arrow}</a>
       </div></div>`);
   }
   if (A.visual) window.ProptionVisuals.mount($("viz-acad"), A.visual);
@@ -207,65 +207,8 @@
   }
   });
 
-  // ─── About (pop-up with team; each card opens a profile pop-up) ─────────
-  safe("About", () => {
-  const B = S.about;
-  const initials = (n) => n.replace(/^CA\s+/, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
-  const avatar = (p, cls = "avatar") => p.photo
-    ? `<img class="${cls} ph" src="${esc(p.photo)}" alt="${esc(p.name)}">`
-    : `<div class="${cls}">${esc(initials(p.name))}</div>`;
-  const about = modal("about", "modal-wide", `
-    <span class="badge">${esc(B.badge)}</span>
-    <h3 style="margin-top:14px">${esc(B.titleA)} <span class="g">${esc(B.titleB)}</span></h3>
-    <p class="modal-lead">${esc(B.text)}</p>
-    ${B.facts ? `<div class="ab-facts">${B.facts.map(([v, k]) => `<div><strong>${esc(v)}</strong><span>${esc(k)}</span></div>`).join("")}</div>` : ""}
-    ${B.work ? `<h4 class="ab-h">${esc(B.workTitle)}</h4>
-    <div class="ab-work">${B.work.map((w) => `<div><h5>${I[w.icon] || I.chart}${esc(w.title)}</h5><p>${esc(w.text)}</p></div>`).join("")}</div>` : ""}
-    ${B.flow ? `<h4 class="ab-h">${esc(B.flowTitle)}</h4>
-    <ol class="ab-flow">${B.flow.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join("")}</ol>` : ""}
-    <h4 class="ab-h">${esc(B.teamTitle || "The team")}</h4>
-    ${B.team.map((p, i) => p.featured ? `<div class="tfeat">
-      ${avatar(p, "avatar avatar-xl")}
-      <div class="tfeat-body">
-        <div class="tfeat-head"><div><h4>${esc(p.name)}</h4><div class="trole">${esc(p.role)}</div></div><div class="texp">${esc(p.exp)}</div></div>
-        <p>${esc(p.bio)}</p>
-        <ul class="ticks">${p.points.map((x) => `<li>${I.shield}<span>${esc(x)}</span></li>`).join("")}</ul>
-      </div></div>` : "").join("")}
-    <div class="team-grid">${B.team.map((p, i) => p.featured ? "" : `<div class="tcard${p.lead ? " lead" : ""}">
-      <div class="thead">${avatar(p)}<div><h4>${esc(p.name)}</h4><div class="texp">${esc(p.exp)}</div></div></div>
-      <div class="trole">${esc(p.role)}</div>
-      <ul class="tpts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <button class="btn btn-ghost btn-sm tbtn" data-i="${i}">View profile ${I.arrow}</button></div>`).join("")}</div>`);
-  const prof = modal("profile", "", "");
-  about.el.addEventListener("click", (e) => {
-    const b = e.target.closest(".tbtn"); if (!b) return;
-    const p = B.team[+b.dataset.i];
-    prof.body.innerHTML = `
-      <div class="phead">${avatar(p, "avatar avatar-lg")}<div><h3>${esc(p.name)}</h3><div class="trole">${esc(p.role)}</div><div class="texp">${esc(p.exp)}</div></div></div>
-      <p class="pbio">${esc(p.bio)}</p>
-      <h4>Key Highlights</h4>
-      <ul class="ticks">${p.points.map((x) => `<li>${I.shield}<span>${esc(x)}</span></li>`).join("")}</ul>
-      <button class="btn btn-ghost btn-sm" style="margin-top:22px" data-close>← Back to team</button>`;
-    prof.open();
-  });
-  hashOpeners["#about"] = about.open;
-  });
-
-  // ─── Pop-up helper + links like "#about" / "#curriculum" open pop-ups ───
-  function modal(id, cls, html) {
-    const d = document.createElement("dialog");
-    d.className = "modal " + cls; d.id = id;
-    d.innerHTML = `<div class="modal-in"><button class="modal-x" aria-label="Close">✕</button><div class="modal-body">${html}</div></div>`;
-    document.body.appendChild(d);
-    const open = () => { if (!d.open) d.showModal(); document.body.style.overflow = "hidden"; d.querySelector(".modal-in").scrollTop = 0; };
-    const close = () => d.close();
-    d.addEventListener("close", () => {
-      if (!document.querySelector("dialog[open]")) document.body.style.overflow = "";
-      if (location.hash === "#" + id) history.replaceState(null, "", location.pathname);
-    });
-    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest(".modal-x,[data-close]")) close(); });
-    return { el: d, body: d.querySelector(".modal-body"), open, close };
-  }
+  // About Us is its own page now; old "#about" links still work.
+  hashOpeners["#about"] = () => { location.href = "about"; };
 
   // ─── CTA ─────────────────────────────────────────────────────────────────
   safe("CTA", () => {

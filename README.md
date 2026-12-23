@@ -95,3 +95,6 @@ In Cloudflare: **Pages → your project → Settings → Variables and secrets**
 npx wrangler pages dev .
 ```
 Opens http://localhost:8788 with the live sheet data.
+
+## About Us page
+Text is in `about.html`. The facts row and the team come from `site.config.js` → `about`. Styles: `assets/about.css`.

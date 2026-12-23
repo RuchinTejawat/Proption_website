@@ -29,7 +29,7 @@ window.SITE = {
     { label: "Quant Strategies", href: "#strategies" },
     { label: "Methodology", href: "methodology" },
     { label: "Academy", href: "#academy" },
-    { label: "About", href: "#about" },
+    { label: "About", href: "about" },
   ],
 
   // ─── Homepage hero ───────────────────────────────────────────────────
@@ -45,7 +45,7 @@ window.SITE = {
     secondaryCta: "Watch Demo",
     visual: "curve",
     // Founder line under the hero numbers (click opens the About pop-up). Set to null to hide.
-    founder: { name: "Ruchin Tejawat", photo: "assets/team/ruchin.jpg", line: "Founder · Alumnus, IIT Kanpur · Research Associate, IIM Udaipur" },
+    founder: { name: "Ruchin Tejawat", photo: "assets/team/ruchin.jpg", line: "Founder · Alumnus, IIT Kanpur · Former Research Associate, IIM Udaipur" },
   },
 
   performance: {
@@ -98,7 +98,7 @@ window.SITE = {
       label: "Your mentor",
       name: "Learn directly from Ruchin Tejawat",
       text: "Every session is taught by the person who designed and trades the flagship strategy. You learn the same statistical framework, with real trades from live accounts as examples.",
-      points: ["Alumnus — IIT Kanpur", "Research Associate — IIM Udaipur", "12+ years in live markets"],
+      points: ["Alumnus — IIT Kanpur", "Former Research Associate — IIM Udaipur", "15 years in live markets"],
       cta: "Meet the team",
     },
     visualCaption: "Every trade is one draw from a distribution. Watch the law of large numbers build the bell curve: about 68% of outcomes land within ±1σ and 95% within ±2σ.",
@@ -165,40 +165,22 @@ window.SITE = {
 
   // ─── "About" pop-up (opens from the About link in the menu and footer) ──
   // To add a photo: put the image in assets/team/ and set photo: "assets/team/name.jpg"
+  // About Us page: the text is in about.html; the facts and team are here.
   about: {
-    badge: "About",
-    titleA: "Built by",
-    titleB: "quants, for traders.",
-    text: "Proption Fintech is a quantitative research and trading technology firm from Udaipur. We research systematic options strategies, build the software that runs them, and teach the statistics behind them. Our focus is Indian index derivatives.",
     facts: [
       ["30,000+", "backtest runs in one research programme"],
+      ["43", "strike and exit combinations compared in it"],
       ["8 years", "of options data used in our research"],
       ["NIFTY + SENSEX", "index options, traded by rules"],
     ],
-    workTitle: "What we do",
-    work: [
-      { icon: "chart", title: "Quantitative research", text: "We test strike selection, days to expiry, volatility, stops and profit locks on historical data, with charges and slippage included. We study drawdowns, losing streaks and worst months as closely as profits." },
-      { icon: "bars", title: "Automated execution", text: "Software picks the expiry and strike, places and modifies orders, and tracks every position until it is closed. Strategy logic is kept separate from order handling." },
-      { icon: "users", title: "Many accounts, many strategies", text: "Several strategies can run side by side across accounts and brokers. Each account has its own settings, limits and records, so a fault in one is less likely to affect the others." },
-      { icon: "shield", title: "Risk control", text: "Position size, stops, exposure and daily loss limits are set before the first order. New orders stop when market data looks unreliable." },
-    ],
-    flowTitle: "How the system fits together",
-    flow: [
-      ["Market data", "Live prices and option chains"],
-      ["Strategy", "Signals, strikes and exits"],
-      ["Risk checks", "Size, exposure and loss limits"],
-      ["Execution", "Orders placed and tracked"],
-      ["Monitoring", "Health, trades and daily P&L"],
-    ],
-    teamTitle: "The team",
     // Order here = order on the site. featured: one large card on top; lead: two-card row; the rest: three-card row.
     team: [
       {
         featured: true,   // shown large at the top
-        name: "Ruchin Tejawat", exp: "12+ years of experience",
+        name: "Ruchin Tejawat", exp: "15 years of experience",
         role: "Real-Time Trading Strategist | Quant Research", photo: "assets/team/ruchin.jpg",
-        points: ["Alumnus — IIT Kanpur", "Research Associate — IIM Udaipur", "Statistical Designing of Options Trading Systems", "Managing Different Risk Profiles"],
-        bio: "An IIT Kanpur alumnus and Research Associate at IIM Udaipur, Ruchin combines academic rigor with 12+ years of live-market experience. His expertise lies in the statistical design of options trading systems, dynamic risk profiling, and translating quantitative research into profitable, real-time execution strategies.",
+        points: ["Alumnus — IIT Kanpur", "Former Research Associate — IIM Udaipur", "Statistical Designing of Options Trading Systems", "Managing Different Risk Profiles"],
+        bio: "An IIT Kanpur alumnus and former Research Associate at IIM Udaipur, Ruchin combines academic rigor with 15 years of live-market experience. His expertise lies in the statistical design of options trading systems, dynamic risk profiling, and translating quantitative research into real-time execution.",
       },
       {
         lead: true,       // shown in the two-card row
@@ -285,7 +267,7 @@ window.SITE = {
 
   footer: {
     company: [
-      ["About Us", "#about"], ["Performance", "#performance"], ["Quant Strategies", "#strategies"], ["Methodology", "methodology"],
+      ["About Us", "about"], ["Performance", "#performance"], ["Quant Strategies", "#strategies"], ["Methodology", "methodology"],
       ["Academy", "#academy"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us | Proption Fintech</title>
+  <meta name="description" content="Proption Fintech is a quantitative research and trading technology firm from Udaipur, focused on NIFTY and SENSEX index options. How we work, and the team." />
+  <link rel="icon" href="assets/logo-light.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=32" />
+  <link rel="stylesheet" href="assets/system.css?v=2" />
+  <link rel="stylesheet" href="assets/about.css?v=1" />
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+
+  <main class="sys ab">
+    <section class="container sys-top">
+      <span class="badge">About Us</span>
+      <h1>We research options, build the software and trade by rules</h1>
+      <p>Proption Fintech is a quantitative research and trading technology firm from Udaipur. We work on one thing: systematic trading in Indian index options.</p>
+      <nav class="sys-jump" aria-label="On this page"><a href="#research">Research</a><a href="#technology">Technology</a><a href="#risk-control">Risk control</a><a href="#team">Team</a><a href="#registration">Registration</a></nav>
+      <div class="ab-facts" id="ab-facts"></div>
+    </section>
+
+    <section class="container sys-sec" id="work">
+      <h2>What we do</h2>
+      <p class="sub">Research, technology and education, each one checking the others: research has to survive real execution, and what we teach has to match what we trade.</p>
+      <div class="ab-three">
+        <div><h3>Research</h3><p>We design options strategies and test them on historical data. The work covers which strike to sell, how close to expiry, when to exit, and how much capital to put behind each entry.</p><a href="methodology">Read the methodology</a></div>
+        <div><h3>Technology</h3><p>We write our own trading software. It reads the market, chooses strikes, places orders, manages exits and records every trade, without anyone placing orders by hand.</p><a href="#technology">See how it is built</a></div>
+        <div><h3>Education</h3><p>Proption Academy teaches the statistics behind options: probability, volatility, Greeks and position sizing. We also explain personal finance and markets on YouTube.</p><a href="./#academy">Visit the Academy</a></div>
+      </div>
+    </section>
+
+    <section class="container sys-sec" id="research">
+      <h2>How we research</h2>
+      <p class="sub">A backtest that shows a profit is only a starting point. We want to know what could break it.</p>
+      <div class="ab-split">
+        <div class="card sys-card"><h3>What we test</h3><div class="tbl"><table><tbody>
+          <tr><th>Strike</th><td>At the money, out of the money and in the money</td></tr>
+          <tr><th>Time</th><td>Days to expiry, expiry day itself, and time of entry</td></tr>
+          <tr><th>Volatility</th><td>India VIX, implied volatility and the expected move</td></tr>
+          <tr><th>Exits</th><td>Fixed stops, trailing stops and profit locks</td></tr>
+          <tr><th>Size</th><td>Lots per entry and use of capital</td></tr>
+          <tr><th>Costs</th><td>Brokerage, statutory charges and slippage</td></tr>
+        </tbody></table></div></div>
+        <div class="card sys-card"><h3>What we ask before trusting a result</h3><ol class="ab-ask">
+          <li><strong>How deep was the worst fall?</strong><span>Maximum drawdown and the time taken to recover.</span></li>
+          <li><strong>How long did losing runs last?</strong><span>Consecutive losses decide whether a system can be followed.</span></li>
+          <li><strong>What did the worst month look like?</strong><span>Averages hide the periods that hurt.</span></li>
+          <li><strong>Does it depend on a few big days?</strong><span>We look at how profits are spread across trades.</span></li>
+          <li><strong>Does it survive higher costs?</strong><span>A small rise in slippage can remove a thin edge.</span></li>
+        </ol></div>
+      </div>
+      <p class="fine">Backtests are simulations on past data. They are not live results and do not predict future returns.</p>
+    </section>
+
+    <section class="container sys-sec" id="technology">
+      <h2>How the system is built</h2>
+      <p class="sub">Each part has one job. Strategies share the same market data, but run separately, so a fault in one is less likely to stop the others.</p>
+      <div class="ab-arch" role="img" aria-label="Market data feeds separate strategies, which pass through risk checks to order execution and then to each account. Monitoring watches every layer.">
+        <div class="ab-stack">
+          <div class="ab-layer"><strong>Market data</strong><span>Live index levels, option chains and contract details, shared by every strategy</span></div>
+          <div class="ab-row"><div>Strategy A</div><div>Strategy B</div><div>Strategy C</div></div>
+          <div class="ab-layer key"><strong>Risk checks</strong><span>Position size, exposure and loss limits, checked before an order leaves</span></div>
+          <div class="ab-layer"><strong>Order execution</strong><span>Places, modifies and cancels orders, and follows each one until it is filled or rejected</span></div>
+          <div class="ab-row"><div>Account 1</div><div>Account 2</div><div>Account 3</div></div>
+        </div>
+        <div class="ab-watch"><strong>Monitoring</strong><span>Strategy health</span><span>Order status</span><span>Errors and rejections</span><span>Server load</span><span>Daily profit and loss</span></div>
+      </div>
+      <div class="sys-notes">
+        <div><h4>Works with more than one broker</h4><p>Strategy logic is separate from the broker connection, so the same rules can run on different broker platforms.</p></div>
+        <div><h4>Settings for each account</h4><p>Capital, lots, limits and active strategies are set account by account, with separate trade records.</p></div>
+        <div><h4>Built to recover</h4><p>If a strategy stops, it can restart and pick up its open positions. Rejected orders and connection errors are logged.</p></div>
+        <div><h4>A record of every day</h4><p>Trades, charges and results are recorded daily. Our <a href="./#performance">live performance</a> includes every losing day.</p></div>
+      </div>
+    </section>
+
+    <section class="container sys-sec" id="risk-control">
+      <h2>How we control risk</h2>
+      <p class="sub">Limits are decided before the market opens, when nobody is under pressure.</p>
+      <div class="card sys-card"><div class="tbl"><table>
+        <thead><tr><th>Level</th><th>What we control</th></tr></thead>
+        <tbody>
+          <tr><th>Each order</th><td>Quantity limits, and a protective option bought before each short option is sold</td></tr>
+          <tr><th>Each position</th><td>A stop loss set in advance and placed automatically</td></tr>
+          <tr><th>Each day</th><td>A daily loss limit, and all short positions closed before the market closes</td></tr>
+          <tr><th>Each account</th><td>Its own capital, exposure limits and active strategies</td></tr>
+          <tr><th>The system</th><td>No new orders if the NIFTY or SENSEX price feed stops</td></tr>
+        </tbody></table></div></div>
+      <p class="fine">Limits reduce risk; they do not remove it. In a fast market, a stop can fill at a worse price than planned. See all the <a href="methodology#risk">risk limits and what they cannot do</a>.</p>
+    </section>
+
+    <section class="container sys-sec" id="principles">
+      <h2>Our principles</h2>
+      <div class="sys-notes">
+        <div><h4>Rules before opinions</h4><p>Strategies are written down in full, so they can be repeated and checked by someone else.</p></div>
+        <div><h4>Losses are shown too</h4><p>We publish drawdowns and losing days next to the returns.</p></div>
+        <div><h4>Results after costs</h4><p>Performance is reported after brokerage, exchange fees and other trading charges.</p></div>
+        <div><h4>No promised returns</h4><p>Options trading carries real risk. We do not guarantee profits, and nobody honestly can.</p></div>
+      </div>
+    </section>
+
+    <section class="container sys-sec" id="team">
+      <h2>The team</h2>
+      <p class="sub">Research, compliance and engineering, working on the same system.</p>
+      <div id="ab-team"></div>
+    </section>
+
+    <section class="container sys-sec" id="registration">
+      <div class="sys-note"><h3>Our registration status</h3><p id="ab-reg"></p></div>
+      <div class="ab-talk"><div><h2>Talk to us</h2><p>Ask about the strategy, the technology or the Academy.</p></div><a class="btn btn-primary" id="ab-call" target="_blank" rel="noopener">Book a Call</a></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="site.config.js?v=31"></script>
+  <script src="assets/app.js?v=32"></script>
+  <script src="assets/about.js?v=1"></script>
+</body>
+</html>
