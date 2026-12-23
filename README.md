@@ -79,6 +79,13 @@ Those cells can be formulas, so you control the maths in the sheet.
 In Cloudflare: **Pages → your project → Settings → Variables and secrets** add
 `SHEET_ID`, `PERF_GID`, `OVERRIDE_TAB`, `CAPITAL` or `CACHE_SECONDS`. Redeploy.
 
+## Research page: end-of-day model vs market table
+
+`research.html` shows "Expected payoff | LTP | Strike | LTP | Expected payoff" for NIFTY and SENSEX, from
+`/api/snapshot` (`functions/api/snapshot.js`). It reads the **Research_Snapshot** tab of the Account Automation
+sheet. A script in the LiveOptions sheet (Proption_Research_Snapshot.gs) copies the values there once each weekday
+at about 3:40 PM IST. The LiveOptions sheet is never read by the website.
+
 ## First-time deploy (GitHub → Cloudflare Pages)
 
 1. Push this folder to a GitHub repo (e.g. `proption-site`).

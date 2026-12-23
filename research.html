@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css?v=33" />
-  <link rel="stylesheet" href="assets/system.css?v=2" />
+  <link rel="stylesheet" href="assets/system.css?v=4" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
@@ -47,6 +47,10 @@
           <div class="plot" id="c-gap"></div>
           <p class="fine">A gap in the seller’s favour is not a guaranteed profit. The model can be wrong, and the market may be pricing a risk it does not see. Illustration only, not a trade recommendation.</p></figure>
       </div>
+
+      <figure class="card sys-card" id="eod"><figcaption><h3>Model price against market price, end of day</h3><p id="eod-asof">Loading the latest end-of-day snapshot…</p></figcaption>
+        <div class="eod-grid" id="eod-tables"></div>
+        <p class="fine">Prices at the close of the date shown, updated once each trading day after the market closes. "Expected payoff" is the model's theoretical price for each strike. Educational illustration only, not a recommendation to buy or sell any option.</p></figure>
 
       <div class="card sys-card"><h3>The formulas</h3><div class="tbl"><table>
         <thead><tr><th>Step</th><th>Formula</th><th>What it gives</th></tr></thead>
@@ -93,6 +97,7 @@
 
   <script src="site.config.js?v=38"></script>
   <script src="assets/app.js?v=39"></script>
+  <script src="assets/snapshot.js?v=1" defer></script>
   <script src="assets/charts.js?v=3"></script>
   <script src="assets/system.js?v=5"></script>
 </body>

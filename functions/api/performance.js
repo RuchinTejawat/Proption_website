@@ -247,7 +247,7 @@ async function readOverrides(env, fetchImpl) {
 }
 
 // ─── Reading a tab ───────────────────────────────────────────────────────────
-async function readTab(env, tab, gid, fetchImpl) {
+export async function readTab(env, tab, gid, fetchImpl) {
   const errors = [];
   const range = encodeURIComponent(`'${tab.replace(/'/g, "''")}'!A1:AF`);
   const api = `https://sheets.googleapis.com/v4/spreadsheets/${env.SHEET_ID}/values/${range}?valueRenderOption=FORMATTED_VALUE`;
