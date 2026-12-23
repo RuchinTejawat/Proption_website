@@ -27,7 +27,7 @@
 .ab-watch { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; border-style: dashed; border-color: var(--accent); }
 .ab-watch span { color: var(--text-2); font-size: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); } .ab-watch span:last-child { border: 0; }
 .ab .sys-notes { margin-top: 32px; } #principles .sys-notes { margin-top: 24px; }
-#ab-team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+#ab-team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .ab-person { border: 1px solid var(--line-2); border-radius: var(--radius); padding: 24px; background: var(--card); }
 .ab-face { width: 150px; height: 150px; border-radius: 16px; object-fit: cover; display: grid; place-items: center; background: var(--bg-2); color: var(--accent); font-weight: 600; font-size: 40px; margin-bottom: 18px; }
 .ab-person h3 { font-size: 19px; font-weight: 600; margin: 0; }
@@ -44,7 +44,7 @@
   .ab-arch { padding: 16px; } .ab-layer { grid-template-columns: 1fr; gap: 3px; padding: 14px 16px; } .ab-row { gap: 8px; } .ab-row > div { padding: 11px 4px; font-size: 13px; }
 }
 .ab img.ab-face { object-position: 50% 12%; }
-/* Team: three equal cards; on tablets and phones, one below the other */
+/* Team: two equal cards; on tablets and phones, one below the other */
 .ab-person { display: flex; flex-direction: column; } .ab-person > div:last-child { flex: 1; display: flex; flex-direction: column; } .ab-person ul { margin-top: auto; } .ab-person ul::before { content: none; }
 .ab-person .ab-role { min-height: 2.9em; } .ab-person p:last-of-type { margin-bottom: 16px; }
 @media (max-width: 1000px) { #ab-team { grid-template-columns: 1fr; } .ab-person { flex-direction: row; gap: 24px; } .ab-face { flex: none; } .ab-person .ab-role { min-height: 0; } }
