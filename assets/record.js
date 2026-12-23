@@ -140,19 +140,21 @@
     $("t-years").innerHTML = `<table><thead><tr><th>Year</th><th class="n">System</th><th class="n">Nifty 50</th><th class="n">Difference, points</th><th class="n">Max drawdown</th><th>Note</th></tr></thead><tbody>${h.map((q) => `<tr><th>${q.year}</th><td class="n">${sg(q.ret, 1)}</td><td class="n">${q.nifty == null ? "—" : sg(q.nifty, 1)}</td><td class="n">${q.nifty == null ? "—" : sg(q.ret - q.nifty, 1).replace("%", "")}</td><td class="n">${q.dd.toFixed(1)}%</td><td>${esc(q.note || "")}</td></tr>`).join("")}</tbody></table>`;
   }
 
-  function notes(d) {
+  function noteList(d) {
     const s = d && d.stats, x = d && d.detail;
-    const n = [
+    return [
       ["Net return", s ? `Net profit of ${lakh(s.netPnl)} divided by average capital of ${lakh(s.avgCapital)}. Adding up the monthly returns instead gives ${x.sumMonthlyPct.toFixed(1)}%. The two differ because capital changed during the year.` : "Net profit divided by average capital for the year."],
       ["Maximum drawdown", s ? `The largest fall from an earlier high was ${lakh(s.maxDDRs)}, or ${s.maxDD.toFixed(1)}% of average capital. Measured on the capital in place on each day, the largest fall was ${(Math.round(x.maxDDOnCapital * 10) / 10).toFixed(1)}%.` : "The largest fall in profit from an earlier high, divided by average capital."],
       ["Daily and monthly returns", "Net profit for the day or month, divided by the capital in place at that time. Days without a trade are left out."],
       ["Charges and tax", "Results are after brokerage, exchange fees and other trading charges, and before income tax."],
       ["Nifty 50 comparison", "The change in the price index, without dividends. It is shown for context. Selling options carries different risks from owning shares."],
-      ["Earlier years", "Results for 2019 to 2025 come from our own records and are not recalculated by this page."],
+      ["Earlier years", "Results for 2019 to 2025 come from our own records and are not recalculated here."],
       ["Your results may differ", "Figures relate to specific accounts. Capital, timing, charges and taxes vary. Past performance does not guarantee future returns."],
     ];
-    $("notes").innerHTML = n.map(([h, p]) => `<div><h4>${h}</h4><p>${esc(p)}</p></div>`).join("");
+  }
+  function notes(d) {
+    $("notes").innerHTML = noteList(d).map(([h, p]) => `<div><h4>${h}</h4><p>${esc(p)}</p></div>`).join("");
   }
 
-  window.ProptionRecord = { html, fill, fail };
+  window.ProptionRecord = { html, fill, fail, noteList };
 })();

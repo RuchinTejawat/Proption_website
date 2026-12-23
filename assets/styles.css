@@ -591,3 +591,8 @@ body { background: var(--bg); }
   .viz-chain { aspect-ratio: 1 / 1; }
   .hv-chain td { height: 24px; }
 }
+
+/* ─── Brochure download ──────────────────────────────────────────────── */
+.bro { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin: 24px 0; }
+.bro small { color: var(--muted); font-size: 14px; line-height: 1.45; max-width: 380px; }
+.bro .btn:disabled { opacity: .7; cursor: progress; }

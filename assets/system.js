@@ -21,19 +21,19 @@
   const price = (S, K, vix, days, cp) => { const s = sdPts(S, vix, days), d = (cp * (S - K)) / s; return cp * (S - K) * cdf(d) + s * phi(d); };
 
   // ─── Top of page ─────────────────────────────────────────────────────────
-  $("sys-top").innerHTML = `<span class="badge">${esc(Y.badge)}</span><h1>${esc(Y.title)}</h1><p>${esc(Y.text)}</p>
+  $("sys-top").innerHTML = `<span class="badge">${esc(Y.badge)}</span><h1>${esc(Y.title)}</h1><p>${esc(Y.text)}</p>${window.ProptionBrochureButton || ""}
     <nav class="sys-jump" aria-label="On this page">${[["#model", "Pricing model"], ["#position", "Position"], ["#risk", "Risk limits"], ["./#performance", "See the live performance"]].map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>`;
 
   // ─── Flow of the model ───────────────────────────────────────────────────
   const bell = "M4,46C28,46 34,8 50,8S72,46 96,46", ic = (b) => `<svg viewBox="0 0 100 52" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
   $("flow").innerHTML = [
-    ["Read the market", "Index, synthetic future, VIX, time left and the option chain", '<path d="M12,14V48M32,20V44M52,8V38M72,14V34M92,2V26"/><path d="M8,22h8v18h-8zM28,26h8v12h-8zM48,14h8v16h-8zM68,18h8v10h-8zM88,8h8v12h-8z" fill="var(--card)"/>'],
-    ["Scale volatility", "VIX adjusted to the time left until expiry", '<path d="M6,44C30,40 50,30 94,8M6,44C30,46 50,48 94,50"/>'],
-    ["Build the curve", "A probability for every closing level", `<path d="${bell}"/><path d="M4,48H96" stroke="var(--axis)"/>`],
-    ["Price each strike", "Probability times payoff, added up", `<path d="${bell}" stroke="var(--c1-soft)"/><path d="M4,46H50L92,10" stroke="var(--c2)"/>`],
-    ["Measure the gap", "Market price against model price", '<path d="M8,16H92"/><path d="M8,36H92" stroke="var(--c2)"/><path d="M50,20V32M46,24l4,-4 4,4M46,28l4,4 4,-4" stroke="var(--c0)"/>'],
-    ["Check the risk", "Hedges, stops and the worst case", '<path d="M6,44H24L42,12H58L76,44H94"/><path d="M4,28H96" stroke="var(--axis)"/>'],
-  ].map(([t, p, s]) => `<li>${ic(s)}<strong>${t}</strong><span>${p}</span></li>`).join("");
+    ['<path d="M12,14V48M32,20V44M52,8V38M72,14V34M92,2V26"/><path d="M8,22h8v18h-8zM28,26h8v12h-8zM48,14h8v16h-8zM68,18h8v10h-8zM88,8h8v12h-8z" fill="var(--card)"/>'],
+    ['<path d="M6,44C30,40 50,30 94,8M6,44C30,46 50,48 94,50"/>'],
+    [`<path d="${bell}"/><path d="M4,48H96" stroke="var(--axis)"/>`],
+    [`<path d="${bell}" stroke="var(--c1-soft)"/><path d="M4,46H50L92,10" stroke="var(--c2)"/>`],
+    ['<path d="M8,16H92"/><path d="M8,36H92" stroke="var(--c2)"/><path d="M50,20V32M46,24l4,-4 4,4M46,28l4,4 4,-4" stroke="var(--c0)"/>'],
+    ['<path d="M6,44H24L42,12H58L76,44H94"/><path d="M4,28H96" stroke="var(--axis)"/>'],
+  ].map(([s], i) => `<li>${ic(s)}<strong>${esc(Y.flow[i][0])}</strong><span>${esc(Y.flow[i][1])}</span></li>`).join("");
 
   // ─── Pricing lab ─────────────────────────────────────────────────────────
   const st = { ix: "SENSEX" }, inp = ["spot", "strike", "vix", "days", "short", "wing"].reduce((o, k) => { o[k] = $("i-" + k); return o; }, {});

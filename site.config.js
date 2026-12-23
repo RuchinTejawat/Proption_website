@@ -223,6 +223,15 @@ window.SITE = {
     badge: "Research",
     title: "Inside the Proption Quant Intraday System",
     text: "How we price an option, how a position is built, and the limits that control risk.",
+    // The six steps of the model
+    flow: [
+      ["Read the market", "Index, synthetic future, VIX, time left and the option chain"],
+      ["Scale volatility", "VIX adjusted to the time left until expiry"],
+      ["Build the curve", "A probability for every closing level"],
+      ["Price each strike", "Probability times payoff, added up"],
+      ["Measure the gap", "Market price against model price"],
+      ["Check the risk", "Hedges, stops and the worst case"],
+    ],
     // Starting values in the pricing lab
     lab: {
       NIFTY: { spot: 25465, vix: 13.38, days: 7, step: 50 },

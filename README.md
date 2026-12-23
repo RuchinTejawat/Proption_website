@@ -98,3 +98,6 @@ Opens http://localhost:8788 with the live sheet data.
 
 ## About Us page
 Text is in `about.html`. The facts row and the team come from `site.config.js` → `about`. Styles: `assets/about.css`.
+
+## Brochure (PDF)
+The "Download brochure (PDF)" buttons (Performance, Research, About Us) run `assets/brochure.js`. It builds a new PDF in the visitor's browser on every click: numbers from `/api/performance`, text from `about.html`, `research.html` and `site.config.js`. There is no stored PDF to update. Fonts and the PDF library are in `assets/brochure/`.
