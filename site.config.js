@@ -27,7 +27,7 @@ window.SITE = {
   nav: [
     { label: "Performance", href: "#performance" },
     { label: "Quant Strategies", href: "#strategies" },
-    { label: "How It Works", href: "system" },
+    { label: "Methodology", href: "methodology" },
     { label: "Academy", href: "#academy" },
     { label: "About", href: "#about" },
   ],
@@ -203,7 +203,7 @@ window.SITE = {
     ],
   },
 
-  // ─── "How It Works" page (system.html → proption.in/system) ─────────
+  // ─── "Methodology" page (methodology.html → proption.in/methodology) ─────────
   // Performance on that page is live from the Google Sheet. Edit the rest here.
   system: {
     badge: "Live record and methodology",
@@ -264,7 +264,7 @@ window.SITE = {
 
   footer: {
     company: [
-      ["About Us", "#about"], ["Performance", "#performance"], ["Quant Strategies", "#strategies"], ["How It Works", "system"],
+      ["About Us", "#about"], ["Performance", "#performance"], ["Quant Strategies", "#strategies"], ["Methodology", "methodology"],
       ["Academy", "#academy"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [

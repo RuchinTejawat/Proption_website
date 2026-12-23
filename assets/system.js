@@ -1,4 +1,4 @@
-// Draws the "How It Works" page (system.html): live record, pricing lab, position and risk.
+// Draws the "Methodology" page (methodology.html): live record, pricing lab, position and risk.
 // Text, earlier years, risk table and lab start values live in site.config.js → system.
 (function () {
   const Y = window.SITE.system, $ = (id) => document.getElementById(id);

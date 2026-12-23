@@ -93,7 +93,7 @@ export async function buildPerformance(env, fetchImpl = fetch) {
     },
     series: metrics.series,          // [{date, pct}] cumulative %
     benchmark,                       // [{date, pct}] cumulative % or null
-    detail: buildDetail(rows, metrics.days), // daily, monthly and index split for system.html
+    detail: buildDetail(rows, metrics.days), // daily, monthly and index split for methodology.html
   };
 
   for (const [k, v] of Object.entries(overrides)) {
@@ -175,7 +175,7 @@ export function computeMetrics(rows, capital) {
   };
 }
 
-// Extra numbers for the "How it works" page (system.html).
+// Extra numbers for the "Methodology" page (methodology.html).
 export function buildDetail(rows, days) {
   const norm = (x) => String(x ?? "").trim().toLowerCase();
   // First row with this label followed by a run of monthly numbers
