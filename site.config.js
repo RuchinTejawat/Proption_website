@@ -169,7 +169,28 @@ window.SITE = {
     badge: "About",
     titleA: "Built by",
     titleB: "quants, for traders.",
-    text: "Proption Fintech is a quant-led research and education firm from Udaipur. We combine statistics, data and disciplined execution to help traders make better decisions.",
+    text: "Proption Fintech is a quantitative research and trading technology firm from Udaipur. We research systematic options strategies, build the software that runs them, and teach the statistics behind them. Our focus is Indian index derivatives.",
+    facts: [
+      ["30,000+", "backtest runs in one research programme"],
+      ["5 years", "of option data behind that research"],
+      ["NIFTY + SENSEX", "index options, traded by rules"],
+    ],
+    workTitle: "What we do",
+    work: [
+      { icon: "chart", title: "Quantitative research", text: "We test strike selection, days to expiry, volatility, stops and profit locks on historical data, with charges and slippage included. We study drawdowns, losing streaks and worst months as closely as profits." },
+      { icon: "bars", title: "Automated execution", text: "Software picks the expiry and strike, places and modifies orders, and tracks every position until it is closed. Strategy logic is kept separate from order handling." },
+      { icon: "users", title: "Many accounts, many strategies", text: "Several strategies can run side by side across accounts and brokers. Each account has its own settings, limits and records, so a fault in one is less likely to affect the others." },
+      { icon: "shield", title: "Risk control", text: "Position size, stops, exposure and daily loss limits are set before the first order. New orders stop when market data looks unreliable." },
+    ],
+    flowTitle: "How the system fits together",
+    flow: [
+      ["Market data", "Live prices and option chains"],
+      ["Strategy", "Signals, strikes and exits"],
+      ["Risk checks", "Size, exposure and loss limits"],
+      ["Execution", "Orders placed and tracked"],
+      ["Monitoring", "Health, trades and daily P&L"],
+    ],
+    teamTitle: "The team",
     // Order here = order on the site. featured: one large card on top; lead: two-card row; the rest: three-card row.
     team: [
       {

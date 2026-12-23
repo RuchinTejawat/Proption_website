@@ -218,6 +218,12 @@
     <span class="badge">${esc(B.badge)}</span>
     <h3 style="margin-top:14px">${esc(B.titleA)} <span class="g">${esc(B.titleB)}</span></h3>
     <p class="modal-lead">${esc(B.text)}</p>
+    ${B.facts ? `<div class="ab-facts">${B.facts.map(([v, k]) => `<div><strong>${esc(v)}</strong><span>${esc(k)}</span></div>`).join("")}</div>` : ""}
+    ${B.work ? `<h4 class="ab-h">${esc(B.workTitle)}</h4>
+    <div class="ab-work">${B.work.map((w) => `<div><h5>${I[w.icon] || I.chart}${esc(w.title)}</h5><p>${esc(w.text)}</p></div>`).join("")}</div>` : ""}
+    ${B.flow ? `<h4 class="ab-h">${esc(B.flowTitle)}</h4>
+    <ol class="ab-flow">${B.flow.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join("")}</ol>` : ""}
+    <h4 class="ab-h">${esc(B.teamTitle || "The team")}</h4>
     ${B.team.map((p, i) => p.featured ? `<div class="tfeat">
       ${avatar(p, "avatar avatar-xl")}
       <div class="tfeat-body">
