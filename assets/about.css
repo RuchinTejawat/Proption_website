@@ -55,3 +55,6 @@
   .ab-arch { padding: 16px; } .ab-layer { grid-template-columns: 1fr; gap: 3px; padding: 14px 16px; } .ab-row { gap: 8px; } .ab-row > div { padding: 11px 4px; font-size: 13px; }
   .ab-person, .ab-person.lead { grid-column: 1 / -1; } .ab-person.big { grid-template-columns: 1fr; gap: 18px; } .big .ab-face { width: 132px; height: 132px; } .big ul { columns: 1; }
 }
+.ab img.ab-face { object-position: 50% 12%; }
+.ab-person.lead .ab-face { width: 92px; height: 92px; font-size: 26px; }
+@media (max-width: 760px) { .ab-person.lead .ab-face { width: 80px; height: 80px; } }

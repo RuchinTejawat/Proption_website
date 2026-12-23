@@ -173,6 +173,8 @@ window.SITE = {
       ["8 years", "of options data used in our research"],
       ["NIFTY + SENSEX", "index options, traded by rules"],
     ],
+    // Photos: add prachi.jpg and kishore.jpg (or .jpeg, .png, .webp; small letters) to assets/team.
+    // The website and the brochure then use them by themselves. Until then, initials are shown.
     // Order here = order on the site. featured: one large card on top; lead: two-card row; the rest: three-card row.
     team: [
       {
@@ -185,14 +187,14 @@ window.SITE = {
       {
         lead: true,       // shown in the two-card row
         name: "CA Prachi Mehta", exp: "8+ years of experience",
-        role: "Chartered Accountant | SEBI Registered Research Analyst", photo: "",
+        role: "Chartered Accountant | SEBI Registered Research Analyst", photo: "assets/team/prachi",
         points: ["SEBI RA — INH000017879", "Ex. Hedge Fund Admin (Citco, Morgan Stanley)", "Expertise in Cash Market Portfolios", "Designing Swing & Long-Term Investing Systems"],
         bio: "A Chartered Accountant and SEBI Registered Research Analyst (INH000017879), Prachi has spent over 8 years at the intersection of finance, compliance, and fund administration. Her prior roles at Citco and Morgan Stanley gave her an insider's view into hedge fund operations, cash-market portfolio construction, and the design of disciplined swing and long-term investing frameworks.",
       },
       {
         lead: true,
         name: "Kishore Kumar", exp: "15+ years of experience",
-        role: "Senior Software Engineer | Trading Systems & Infrastructure", photo: "",
+        role: "Senior Software Engineer | Trading Systems & Infrastructure", photo: "assets/team/kishore",
         points: ["Ex — Wipro / Honeywell", "Deep experience with broker APIs", "Designed distributed algo execution", "Strong DevOps exposure"],
         bio: "Kishore brings over 15 years of deep hands-on experience in designing, building, and maintaining automated trading infrastructure. Having worked at global technology leaders like Wipro and Honeywell, he specializes in broker API integrations, distributed algorithmic execution engines, and robust DevOps practices that keep mission-critical trading systems running 24/7.",
       },

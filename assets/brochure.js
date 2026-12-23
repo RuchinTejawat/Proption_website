@@ -161,9 +161,21 @@
     // ─── 4. Team ───────────────────────────────────────────────────────────
     page("About us"); h1(one(AB, "#team h2"), one(AB, "#team .sub"));
     const ini = (n) => n.replace(/^CA\s+/, "").split(/\s+/).map((q) => q[0]).slice(0, 2).join("").toUpperCase();
-    const face = async (q, X, Y, z) => { try { if (q.photo) { const u = "data:image/jpeg;base64," + b64(await get(q.photo, "arrayBuffer")); doc.addImage(u, "JPEG", X, Y, z, z, undefined, "FAST"); return; } } catch (e) { /* use initials */ } box(X, Y, z, z, C.pale, 8); t(ini(q.name), X + z / 2, Y + z / 2 + z * 0.12, { f: "b", z: z * 0.33, c: C.blue, a: "center" }); };
-    const person = async (q, X, w, z, dry) => { const tw = w - z - 14, Xt = X + z + 14; let k = y + 11; if (!dry) { await face(q, X, y, z); t(q.name, Xt, k, { f: "b", z: 12, c: C.ink }); } k += 5; k += p(q.role, Xt, k + 9, tw, { f: "b", z: 8.6, c: C.blue, lh: 12, dry }); if (!dry) t(q.exp, Xt, k + 9, { z: 8.6, c: C.mute }); k += 17; k += p(q.bio, Xt, k + 9, tw, { z: 9.4, lh: 14, dry }) + 8; q.points.forEach((v, i) => { const cx = Xt + (i % 2) * (tw / 2), cy = k + 9 + Math.floor(i / 2) * 17; if (!dry) { doc.setFillColor(C.blue); doc.circle(cx + 2.5, cy - 3, 1.7, "F"); } p(v, cx + 11, cy, tw / 2 - 18, { z: 9, c: C.ink, dry }); }); k += Math.ceil(q.points.length / 2) * 17; return Math.max(k - y, z); };
-    for (const q of S.about.team.filter((q) => q.featured || q.lead)) { const z = q.featured ? 96 : 54; need(await person(q, M, CW, z, true)); y += await person(q, M, CW, z); y += 16; ln(M, y, W - M, y); y += 24; }
+    // Photo from assets/team, cropped to a square with rounded corners; initials if there is no photo yet
+    const pic = (u) => new Promise((ok) => { const m = new Image(); m.onload = () => ok(m); m.onerror = () => ok(null); m.src = root + u; });
+    const face = async (q, X, Y, z) => {
+      const list = !q.photo ? [] : /\.\w+$/.test(q.photo) ? [q.photo] : ["jpg", "jpeg", "png", "webp"].map((e) => `${q.photo}.${e}`);
+      for (const u of list) {
+        const m = await pic(u); if (!m) continue;
+        const N_ = 480, k = Math.min(m.naturalWidth, m.naturalHeight), cv = document.createElement("canvas"), g = cv.getContext("2d"), r = N_ * 0.08; cv.width = cv.height = N_;
+        g.fillStyle = "#fff"; g.fillRect(0, 0, N_, N_); g.beginPath(); g.moveTo(r, 0); g.arcTo(N_, 0, N_, N_, r); g.arcTo(N_, N_, 0, N_, r); g.arcTo(0, N_, 0, 0, r); g.arcTo(0, 0, N_, 0, r); g.clip();
+        g.drawImage(m, (m.naturalWidth - k) / 2, (m.naturalHeight - k) * 0.12, k, k, 0, 0, N_, N_);   // keeps a little more of the top, where faces are
+        doc.addImage(cv.toDataURL("image/jpeg", 0.88), "JPEG", X, Y, z, z, u, "FAST"); return;
+      }
+      box(X, Y, z, z, C.pale, 8); t(ini(q.name), X + z / 2, Y + z / 2 + z * 0.12, { f: "b", z: z * 0.33, c: C.blue, a: "center" });
+    };
+    const person = async (q, X, w, z, dry) => { const tw = w - z - 14, Xt = X + z + 14; let k = y + 11; if (!dry) { await face(q, X, y, z); t(q.name, Xt, k, { f: "b", z: 12, c: C.ink }); } k += 5; k += p(q.role, Xt, k + 9, tw, { f: "b", z: 8.6, c: C.blue, lh: 12, dry }); if (!dry) t(q.exp, Xt, k + 9, { z: 8.6, c: C.mute }); k += 17; k += p(q.bio, Xt, k + 9, tw, { z: 9.4, lh: 14, dry }) + 8; for (let i = 0; i < q.points.length; i += 2) { const hs = q.points.slice(i, i + 2).map((v, n) => { const cx = Xt + n * (tw / 2), cy = k + 9; if (!dry) { doc.setFillColor(C.blue); doc.circle(cx + 2.5, cy - 3, 1.7, "F"); } return p(v, cx + 11, cy, tw / 2 - 16, { z: 9, c: C.ink, lh: 12.5, dry }); }); k += Math.max(...hs) + 4.5; } return Math.max(k - y, z); };
+    for (const q of S.about.team.filter((q) => q.featured || q.lead)) { const z = q.featured ? 96 : 72; need(await person(q, M, CW, z, true)); y += await person(q, M, CW, z); y += 16; ln(M, y, W - M, y); y += 24; }
     { const r = S.about.team.filter((q) => !q.featured && !q.lead), n = 3, w = (CW - 24 * (n - 1)) / n; for (let i = 0; i < r.length; i += n) { need(170); const hs = r.slice(i, i + n).map((q, j) => { const X = M + j * (w + 24); t(q.name, X, y + 6, { f: "b", z: 11, c: C.ink }); let k = p(q.role, X, y + 20, w, { f: "b", z: 8.4, c: C.blue, lh: 11.5 }); t(q.exp, X, y + 20 + k, { z: 8.4, c: C.mute }); k += p(q.bio, X, y + 37 + k, w, { z: 8.6, lh: 12.3 }); return k + 37; }); y += Math.max(...hs) + 12; } }
 
     // ─── 5. Research: pricing model ────────────────────────────────────────
