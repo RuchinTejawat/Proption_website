@@ -67,7 +67,9 @@
       <line class="hx" y1="10" y2="${top + H2}" stroke="var(--axis)" opacity="0"/><circle class="hd" r="5" fill="var(--c1)" stroke="var(--card)" stroke-width="2" opacity="0"/>`, "Cumulative net return with drawdown below");
   }
 
-  const mix = (v, mx) => { const p = Math.round(18 + 82 * Math.min(1, Math.abs(v) / mx)); return `color-mix(in srgb, var(${v >= 0 ? "--c1" : "--neg"}) ${p}%, var(--cell))`; };
+  // Colour for a day: blend from the empty-cell colour to blue (gain) or orange (loss)
+  const rgb = (name) => { const h = getComputedStyle(document.documentElement).getPropertyValue(name).trim().replace("#", ""); return [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16)); };
+  const mix = (v, mx) => { const p = 0.18 + 0.82 * Math.min(1, Math.abs(v) / mx), a = rgb("--cell"), b = rgb(v >= 0 ? "--c1" : "--neg"); return `rgb(${a.map((c, k) => Math.round(c + (b[k] - c) * p)).join(",")})`; };
   function calendar(w, days) {
     const y = +days[0].date.slice(0, 4), m = new Map(days.map((d) => [d.date, d])), j1 = Date.UTC(y, 0, 1), off = (new Date(j1).getUTCDay() + 6) % 7;
     const last = Date.parse(days.at(-1).date), pl = 38, wk = 53, c = Math.max(13, Math.min(20, (w - pl) / wk)), W = pl + wk * c, H = 22 + 5 * c + 34, mx = 2;

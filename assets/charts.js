@@ -24,7 +24,7 @@
 
   // Redraws a chart when its box changes width
   const draws = [];
-  const plot = (id, fn) => { const el = $(id); const go = () => { const w = Math.floor(el.clientWidth); if (w > 0) { el._w = w; el.innerHTML = fn(w, el) || ""; if (el._after) el._after(); } }; draws.push([el, go]); go(); return go; };
+  const plot = (id, fn) => { const el = $(id); const go = () => { const w = Math.floor(el.clientWidth); if (w > 0) { el._w = w; el.innerHTML = fn(w, el) || ""; if (el._after) el._after(); } }; const i = draws.findIndex((d) => d[0] === el); if (i >= 0) draws[i][1] = go; else draws.push([el, go]); go(); return go; };
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => draws.forEach(([el, go]) => { if (Math.floor(el.clientWidth) !== el._w) go(); }), 150); });
 
   // ─── Tooltip: any mark with data-tip ─────────────────────────────────────

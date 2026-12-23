@@ -2,6 +2,12 @@
 // Text, risk table and lab start values live in site.config.js → system. The live record is in record.js.
 (function () {
   const Y = window.SITE.system;
+  // An old saved copy of this page does not load the chart file: fetch the current page once.
+  if (!window.ProptionCharts) {
+    const u = new URL(location.href);
+    if (!u.searchParams.has("v")) { u.searchParams.set("v", "2"); location.replace(u); }
+    return;
+  }
   const { $, esc, MN, minus, sg, num, lakh, nice, sum, T, L, svg, bar, ticks, plot, showTip, hideTip, phi } = window.ProptionCharts;
 
   // ─── Normal model ────────────────────────────────────────────────────────
@@ -63,7 +69,7 @@
     const v = D.map((d) => Array.from({ length: n }, (_, i) => { const K = m + (i - 5) * q; return [K, price(S, K, vix, d, 1) + price(S, K, vix, d, -1)]; })), f = v.flat().map((a) => a[1]), lo = Math.min(...f), hi = Math.max(...f); let g = "";
     v[0].forEach(([K], i) => { g += T(pl + cw * i + cw / 2, 14, num(K)); });
     v.forEach((r, j) => { g += T(0, 24 + j * rh + rh / 2 + 4, `${D[j]} ${D[j] === 1 ? "day" : "days"}`, "start"); r.forEach(([K, z], i) => { const p = 10 + 90 * ((z - lo) / (hi - lo || 1));
-      g += `<rect x="${pl + cw * i + 1}" y="${24 + j * rh + 1}" width="${cw - 2}" height="${rh - 2}" rx="4" fill="color-mix(in srgb, var(--c1) ${p.toFixed(0)}%, var(--card))" data-tip="Strike ${num(K)}, ${D[j]} ${D[j] === 1 ? "day" : "days"} left\nCall and put combined ${num(z, 1)}"/><text x="${pl + cw * i + cw / 2}" y="${24 + j * rh + rh / 2 + 4}" text-anchor="middle" pointer-events="none" style="fill:${p > 78 ? "#fff" : "var(--text)"}">${num(z)}</text>`; }); });
+      g += `<rect x="${pl + cw * i + 1}" y="${24 + j * rh + 1}" width="${cw - 2}" height="${rh - 2}" rx="4" fill="var(--c1)" fill-opacity="${(p / 100).toFixed(2)}" data-tip="Strike ${num(K)}, ${D[j]} ${D[j] === 1 ? "day" : "days"} left\nCall and put combined ${num(z, 1)}"/><text x="${pl + cw * i + cw / 2}" y="${24 + j * rh + rh / 2 + 4}" text-anchor="middle" pointer-events="none" style="fill:${p > 78 ? "#fff" : "var(--text)"}">${num(z)}</text>`; }); });
     return svg(W, H, g, "Combined theoretical price by strike and days to expiry");
   }
   function payoff(w) {

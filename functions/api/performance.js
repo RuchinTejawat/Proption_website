@@ -39,17 +39,31 @@ export async function onRequestGet(context) {
     if (hit) return hit;
   }
 
+  // Build the numbers and store them twice: for a few minutes (normal use) and
+  // for a day (backup, shown only if Google is slow or down).
+  const backupKey = new Request(url.origin + "/api/performance?v=backup1", { method: "GET" });
+  const refresh = buildPerformance(env).then(async (data) => {
+    await Promise.all([
+      cache.put(cacheKey, json(data, 200, Number(env.CACHE_SECONDS))),
+      cache.put(backupKey, json(data, 200, 86400)),
+    ]);
+    return data;
+  });
+  context.waitUntil(refresh.catch(() => {}));
+
   try {
-    const data = await buildPerformance(env);
-    const res = json(data, 200, Number(env.CACHE_SECONDS));
-    context.waitUntil(cache.put(cacheKey, res.clone()));
-    return res;
+    const backup = fresh ? null : await cache.match(backupKey);
+    const wait = backup ? new Promise((ok) => setTimeout(() => ok(null), 1500)) : new Promise(() => {});
+    const data = await Promise.race([refresh.catch((e) => { if (backup) return null; throw e; }), wait]);
+    if (data) return json(data, 200, Number(env.CACHE_SECONDS));
+    return json({ ...(await backup.json()), stale: true }, 200, 0);
   } catch (err) {
     return json({ ok: false, error: String(err && err.message || err) }, 502, 0);
   }
 }
 
 export async function buildPerformance(env, fetchImpl = fetch) {
+  const overridesP = readOverrides(env, fetchImpl);   // read both tabs at the same time
   const { rows, source } = await readTab(env, env.PERF_TAB, env.PERF_GID, fetchImpl);
   const avgCap = averageCapital(rows, Number(env.CAPITAL));
   const metrics = computeMetrics(rows, avgCap.value);
@@ -59,7 +73,7 @@ export async function buildPerformance(env, fetchImpl = fetch) {
   const verifiedUrl = (flat.match(/https:\/\/console\.zerodha\.com\/verified\/[A-Za-z0-9]+/) || [null])[0];
 
   // Optional overrides tab: lets you type an exact value for any metric
-  const overrides = await readOverrides(env, fetchImpl);
+  const overrides = await overridesP;
 
   // Nifty 50 benchmark over the same dates (best effort)
   let benchmark = null;
@@ -299,7 +313,7 @@ async function niftySeries(fromISO, toISO, fetchImpl) {
   const p1 = Math.floor(Date.parse(fromISO + "T00:00:00Z") / 1000) - 7 * 86400;
   const p2 = Math.floor(Date.parse(toISO + "T23:59:59Z") / 1000) + 86400;
   const u = `https://query1.finance.yahoo.com/v8/finance/chart/%5ENSEI?period1=${p1}&period2=${p2}&interval=1d`;
-  const r = await fetchImpl(u, { headers: { "User-Agent": "Mozilla/5.0 (compatible; proption-site)" } });
+  const r = await fetchImpl(u, { headers: { "User-Agent": "Mozilla/5.0 (compatible; proption-site)" }, signal: AbortSignal.timeout(4000) });
   if (!r.ok) return null;
   const j = await r.json();
   const res = j?.chart?.result?.[0];

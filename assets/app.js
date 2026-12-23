@@ -1,6 +1,11 @@
 // Renders the site from site.config.js and fills live numbers from /api/performance.
 // You normally don't need to edit this file — change text in site.config.js.
 (function () {
+  // An old saved copy of the home page does not know about the chart files: fetch the current page once.
+  if (document.getElementById("hero") && !window.ProptionRecord) {
+    const u = new URL(location.href);
+    if (!u.searchParams.has("v")) { u.searchParams.set("v", "2"); location.replace(u); return; }
+  }
   const S = window.SITE;
   if (S.theme === "dark") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.setAttribute("data-theme", S.theme || "light");
@@ -272,9 +277,19 @@
   if (hashOpeners[location.hash]) hashOpeners[location.hash]();
 
   // ─── Live data ───────────────────────────────────────────────────────────
-  fetch("/api/performance").then((r) => r.json()).then(fill).catch(() => {
-    window.ProptionRecord.fail();
-  });
+  // Tries up to three times. If the server sent its backup copy, fetch once more for the latest.
+  function load(tries, again) {
+    fetch("/api/performance").then((r) => r.json()).then((d) => {
+      if (!d || !d.ok) throw new Error((d && d.error) || "no data");
+      fill(d);
+      if (d.stale && !again) setTimeout(() => load(1, true), 6000);
+    }).catch((e) => {
+      console.error("[site] performance:", e);
+      if (tries > 1) setTimeout(() => load(tries - 1, again), 2000);
+      else if (!again) window.ProptionRecord.fail();
+    });
+  }
+  load(3, false);
 
   function fill(d) {
     if (!d || !d.ok) { window.ProptionRecord.fail(); return; }
