@@ -196,24 +196,6 @@ window.SITE = {
         points: ["Ex — Wipro / Honeywell", "Deep experience with broker APIs", "Designed distributed algo execution", "Strong DevOps exposure"],
         bio: "Kishore brings over 15 years of deep hands-on experience in designing, building, and maintaining automated trading infrastructure. Having worked at global technology leaders like Wipro and Honeywell, he specializes in broker API integrations, distributed algorithmic execution engines, and robust DevOps practices that keep mission-critical trading systems running 24/7.",
       },
-      {
-        name: "Aviroop", exp: "2 years of experience",
-        role: "Developer | Front End & Backend", photo: "",
-        points: ["MongoDB, Express, Redis, Node.js", "Experience in AI/ML Projects"],
-        bio: "Aviroop is a full-stack developer who builds the dashboards, data pipelines and client-facing tools behind Proption's research and execution systems. Working across MongoDB, Express, Redis and Node.js, he turns trading logic into fast, reliable software, and brings hands-on experience from AI/ML projects to the team's analytics work.",
-      },
-      {
-        name: "SoumyaDeep", exp: "2 years of experience",
-        role: "Developer | Front End & Backend", photo: "",
-        points: ["MongoDB, Express, Redis, Node.js"],
-        bio: "SoumyaDeep is a full-stack developer focused on building clean, responsive interfaces and dependable back-end services. Using MongoDB, Express, Redis and Node.js, he helps ship and maintain the platforms that clients and the research team rely on every trading day.",
-      },
-      {
-        name: "Anurag", exp: "4–5 years of experience",
-        role: "Developer | Front End & Backend", photo: "",
-        points: ["MongoDB, Express, Redis, Node.js"],
-        bio: "With 4–5 years of full-stack development experience, Anurag designs and builds scalable web applications and APIs on MongoDB, Express, Redis and Node.js. He focuses on performance, stability and clean architecture, keeping Proption's systems fast and dependable as they grow.",
-      },
     ],
   },
 
