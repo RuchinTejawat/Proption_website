@@ -4,7 +4,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
 // You normally don't need to edit this file — change text in site.config.js.
 (function () {
   // An old saved copy of the home page does not know about the chart files: fetch the current page once.
-  if (document.getElementById("hero") && !window.ProptionRecord) {
+  if (document.getElementById("performance") && !window.ProptionRecord) {
     const u = new URL(location.href);
     if (!u.searchParams.has("v")) { u.searchParams.set("v", "2"); location.replace(u); return; }
   }
@@ -15,6 +15,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   { const fav = document.querySelector('link[rel="icon"]'); if (fav) fav.href = (document.body.dataset.base || "") + LOGO; }
   const BASE = document.body.dataset.base || "";          // "../" on legal pages
   const isHome = !!document.getElementById("hero");   // only the home page has the hero
+  const SECTIONS = ["hero", "strip", "explore", "performance", "strategies", "academy", "cta"];
   const $ = (id) => document.getElementById(id);
   const link = (h) => (/^(https?:|mailto:|tel:)/.test(h) ? h : h.startsWith("#") ? (isHome ? h : (BASE || "./") + h) : BASE + h);
   const ext = (h) => (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : "");
@@ -89,12 +90,12 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     label.textContent = "Download brochure (PDF)"; b.disabled = false;
   });
 
-  if (!isHome) return; // legal pages stop here
+  if (!SECTIONS.some((id) => document.getElementById(id))) return; // legal pages stop here
   const hashOpeners = {};
 
   // Each section is drawn separately, so a typo in one part of site.config.js
   // can't stop the rest of the page (or the live numbers) from loading.
-  const safe = (name, fn) => { try { fn(); } catch (e) { console.error(`[site] "${name}" section failed:`, e); } };
+  const safe = (name, fn, id) => { if (id && !$(id)) return; try { fn(); } catch (e) { console.error(`[site] "${name}" section failed:`, e); } };
 
   // ─── Hero ────────────────────────────────────────────────────────────────
   safe("Hero", () => {
@@ -104,7 +105,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
       <span class="badge">${I.shield}${esc(H.badge)}</span>
       <h1><span>${esc(H.line1)}</span><span class="g">${esc(H.line2)}</span><span>${esc(H.line3)}</span><span class="o">${esc(H.line4)}</span></h1>
       <p class="lead">${esc(H.text)}</p>
-      <div class="hero-ctas">${btn("#strategies", H.primaryCta)}<a class="btn btn-ghost" href="${esc(S.links.watchDemo)}"${ext(S.links.watchDemo)}>${I.play}${esc(H.secondaryCta)}</a></div>
+      <div class="hero-ctas">${btn("strategies", H.primaryCta)}<a class="btn btn-ghost" href="${esc(S.links.watchDemo)}"${ext(S.links.watchDemo)}>${I.play}${esc(H.secondaryCta)}</a></div>
       <div class="hero-stats">
         <div><div class="v" data-k="returnPct">—</div><div class="l" data-k="yearRet">Net return</div></div>
         <div><div class="v" data-k="maxDD">—</div><div class="l">Max drawdown</div></div>
@@ -114,14 +115,16 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     </div>
     <div class="hero-art">${H.visual ? `<div id="viz-hero"></div>` : `<div class="screen">${candleArt()}</div>`}</div>`;
   if (H.visual) window.ProptionVisuals.mount($("viz-hero"), H.visual);
+  }, "hero");
 
+  safe("Strip", () => {
   $("strip").innerHTML = `<div class="container strip-in">
     <div><div class="k-label" data-k="yearRetUp">Net Return</div><div class="k-val" data-k="returnPct">—</div><div class="k-sub" data-k="returnNote">since 1 Jan · after charges</div></div>
     <div><div class="k-label">Net PnL</div><div class="k-val" data-k="netPnl">—</div><div class="k-sub" data-k="capitalNote">&nbsp;</div></div>
     <div><div class="k-label">Sharpe Ratio</div><div class="k-val white" data-k="sharpe">—</div><div class="k-sub">risk-adjusted</div></div>
     <div><div class="k-label">Win Rate</div><div class="k-val" data-k="winRate">—</div><div class="k-sub" data-k="rrNote">&nbsp;</div></div>
   </div>`;
-  });
+  }, "strip");
 
   // ─── Performance ─────────────────────────────────────────────────────────
   safe("Performance", () => {
@@ -136,9 +139,9 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
         .map(([l, k]) => `<div class="tile"><div class="k-label">${l}</div><div class="tv" data-k="${k}">—</div></div>`).join("")}
     </div>
     <div class="live-note"><i class="live-dot"></i><span id="updated">Updated from our trading records</span></div>
-    ${window.ProptionRecord.html()}
+    ${window.ProptionRecord ? window.ProptionRecord.html() : ""}
     <div class="rec-link"><a class="badge" id="verified-link" href="${esc(S.links.performanceLink || "#")}" target="_blank" rel="noopener">${I.chart}${esc(S.links.performanceLabel || "View Performance")}</a></div>`;
-  });
+  }, "performance");
 
   // ─── Quant Strategies ─────────────────────────────────────────────────────────────────
   safe("Quant Strategies", () => {
@@ -162,7 +165,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
       </div>
     </div>`;
   (M.visuals || []).forEach((v, i) => window.ProptionVisuals.mount($("viz-s" + i), v.type));
-  });
+  }, "strategies");
 
   // ─── Academy ─────────────────────────────────────────────────────────────
   safe("Academy", () => {
@@ -225,10 +228,27 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     if (S.links.curriculum === "#curriculum") $("curr-btn").addEventListener("click", (e) => { e.preventDefault(); open(); });
     hashOpeners["#curriculum"] = open;                                          // shareable link
   }
-  });
+  }, "academy");
 
   // About Us is its own page now; old "#about" links still work.
   hashOpeners["#about"] = () => { location.href = "about"; };
+  // Performance, Quant Strategies and Academy have their own pages; old "#…" links still work.
+  [["#performance", "performance"], ["#strategies", "strategies"], ["#academy", "academy"], ["#curriculum", "academy#curriculum"]].forEach(([h, url]) => {
+    const id = h === "#curriculum" ? "academy" : h.slice(1);
+    if (!$(id)) hashOpeners[h] = () => { location.href = url; };
+  });
+
+  // ─── Explore (home page): one card per page ──────────────────────────────
+  safe("Explore", () => {
+  const cards = S.explore || [
+    { icon: "chart", title: "Performance", text: "Every trading day since 1 January, after charges: growth, drawdown, month by month and year by year.", href: "performance", cta: "See performance" },
+    { icon: "trend", title: "Quant Strategies", text: "Our systematic index-options strategy: how it trades, the capital it needs and its live numbers.", href: "strategies", cta: "View strategies" },
+    { icon: "bars", title: "Research", text: "The pricing model behind each trade, position sizing and the risk limits we work to.", href: "research", cta: "Read the research" },
+    { icon: "book", title: "Academy", text: "Learn the statistics behind options: probability, volatility, Greeks and position sizing.", href: "academy", cta: "Explore the Academy" },
+  ];
+  $("explore").innerHTML = `<div class="explore-grid">${cards.map((c) => `<a class="card explore-card" href="${esc(link(c.href))}">
+      <span class="ex-ic">${I[c.icon] || I.chart}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="ex-cta">${esc(c.cta)} ${I.arrow}</span></a>`).join("")}</div>`;
+  }, "explore");
 
   // ─── CTA ─────────────────────────────────────────────────────────────────
   safe("CTA", () => {
@@ -236,7 +256,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   $("cta").innerHTML = `<div class="cta-panel">
     <h2>${esc(C.titleA)}<br><span class="g">${esc(C.titleB)}</span><br>${esc(C.titleC)}</h2>
     <p>${esc(C.text)}</p>${btn(S.links.bookCall, C.button)}</div>`;
-  });
+  }, "cta");
 
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -255,13 +275,13 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     }).catch((e) => {
       console.error("[site] performance:", e);
       if (tries > 1) setTimeout(() => load(tries - 1, again), 2000);
-      else if (!again) window.ProptionRecord.fail();
+      else if (!again && window.ProptionRecord && $("performance")) window.ProptionRecord.fail();
     });
   }
-  load(3, false);
+  if (document.querySelector("[data-k]")) load(3, false);
 
   function fill(d) {
-    if (!d || !d.ok) { window.ProptionRecord.fail(); return; }
+    if (!d || !d.ok) { if (window.ProptionRecord && $("performance")) window.ProptionRecord.fail(); return; }
     const s = d.stats;
     const pct = (v) => (v == null ? "—" : `${Number(v).toFixed(2)}%`);
     const signed = (v) => (v == null ? "—" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}%`);
@@ -297,9 +317,9 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
       el.classList.toggle("is-neg", t != null && t < 0);
     });
     const vl = $("verified-link");
-    const vu = S.links.performanceLink || d.verifiedUrl; if (vu) vl.href = vu; else vl.removeAttribute("href");
-    $("updated").textContent = `Updated from our trading records · Last updated ${new Date(d.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}`;
-    window.ProptionRecord.fill(d);
+    const vu = S.links.performanceLink || d.verifiedUrl; if (vl) { if (vu) vl.href = vu; else vl.removeAttribute("href"); }
+    if ($("updated")) $("updated").textContent = `Updated from our trading records · Last updated ${new Date(d.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}`;
+    if (window.ProptionRecord && $("performance")) window.ProptionRecord.fill(d);
     if (window.ProptionVisuals) window.ProptionVisuals.setData(d);
   }
 
