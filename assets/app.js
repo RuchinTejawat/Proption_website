@@ -279,7 +279,21 @@
       yearRet: `${yr} net return`, yearRetUp: `${yr} Net Return`, sideLabel: `Net return in ${yr}`,
       sideNote: s.tradingDays ? `Live account · ${s.tradingDays} trading days · after charges` : "Live account · after charges",
     };
-    document.querySelectorAll("[data-k]").forEach((el) => { const k = el.dataset.k; if (k in vals) el.textContent = vals[k]; });
+    // green for gains / good, red for losses; capital and day counts stay neutral
+    const tone = {
+      returnPct: s.returnPct, returnPctSigned: s.returnPct, netPnl: s.netPnl, niftySigned: s.niftyReturn, alphaSigned: s.alpha,
+      sharpe: s.sharpe, winRate: s.winRate == null ? null : s.winRate - 50, avgRR: s.avgRR == null ? null : s.avgRR - 1,
+      avgProfit: 1, maxDD: s.maxDD == null ? null : -1,
+    };
+    const isValue = (el) => el.matches(".k-val, .v, .tv, .big, .mono");
+    document.querySelectorAll("[data-k]").forEach((el) => {
+      const k = el.dataset.k; if (!(k in vals)) return;
+      el.textContent = vals[k];
+      if (!isValue(el)) return;
+      const t = tone[k];
+      el.classList.toggle("is-pos", t != null && t >= 0 && k in tone);
+      el.classList.toggle("is-neg", t != null && t < 0);
+    });
     const vl = $("verified-link");
     const vu = S.links.performanceLink || d.verifiedUrl; if (vu) vl.href = vu; else vl.removeAttribute("href");
     $("updated").textContent = `Updated from our trading records · Last updated ${new Date(d.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}`;

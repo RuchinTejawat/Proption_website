@@ -596,3 +596,9 @@ body { background: var(--bg); }
 .bro { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin: 24px 0; }
 .bro small { color: var(--muted); font-size: 14px; line-height: 1.45; max-width: 380px; }
 .bro .btn:disabled { opacity: .7; cursor: progress; }
+
+/* Performance figures coloured by sign (set in app.js fill) */
+.is-pos.is-pos { color: #22c58b !important; }
+.is-neg.is-neg { color: #f0616d !important; }
+[data-theme="light"] .is-pos.is-pos { color: #0b8a5a !important; }
+[data-theme="light"] .is-neg.is-neg { color: #d92d3a !important; }

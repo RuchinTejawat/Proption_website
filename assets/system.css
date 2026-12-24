@@ -113,3 +113,7 @@
   .eod th, .eod td { padding: 6px 2px; }
   .eod .eod-top th, .eod .eod-head th { font-size: 11px; }
 }
+
+/* Performance section (home page): gains in green, losses in red */
+#performance { --c1: #22c58b; --c1-soft: rgba(34,197,139,.45); --neg: #f0616d; }
+[data-theme="light"] #performance { --c1: #0b8a5a; --c1-soft: #a8dcc5; --neg: #d92d3a; }

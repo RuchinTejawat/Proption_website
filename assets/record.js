@@ -68,7 +68,7 @@
   }
 
   // Colour for a day: blend from the empty-cell colour to blue (gain) or orange (loss)
-  const rgb = (name) => { const h = getComputedStyle(document.documentElement).getPropertyValue(name).trim().replace("#", ""); return [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16)); };
+  const rgb = (name) => { const h = getComputedStyle(document.getElementById("performance") || document.documentElement).getPropertyValue(name).trim().replace("#", ""); return [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16)); };
   const mix = (v, mx) => { const p = 0.18 + 0.82 * Math.min(1, Math.abs(v) / mx), a = rgb("--cell"), b = rgb(v >= 0 ? "--c1" : "--neg"); return `rgb(${a.map((c, k) => Math.round(c + (b[k] - c) * p)).join(",")})`; };
   function calendar(w, days) {
     const y = +days[0].date.slice(0, 4), m = new Map(days.map((d) => [d.date, d])), j1 = Date.UTC(y, 0, 1), off = (new Date(j1).getUTCDay() + 6) % 7;
