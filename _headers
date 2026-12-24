@@ -8,3 +8,12 @@
 
 /site.config.js
   Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: no-cache
+
+/*.html
+  Cache-Control: no-cache
+
+/legal/*
+  Cache-Control: no-cache

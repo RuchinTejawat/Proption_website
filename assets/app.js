@@ -1,3 +1,5 @@
+// Remove any service worker left over from the old site, so browsers stop showing saved copies.
+if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
 // Renders the site from site.config.js and fills live numbers from /api/performance.
 // You normally don't need to edit this file — change text in site.config.js.
 (function () {
