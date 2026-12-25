@@ -9,25 +9,30 @@ const FROM_NAME = 'Proption Academy';
 const REPLY_TO = 'proptionfintech@gmail.com';
 const TZ = 'Asia/Kolkata';
 
-const S_TAB = 'Sessions', R_TAB = 'Registrations';
+const S_TAB = 'Sessions', R_TAB = 'Registrations', D_TAB = 'Class days';
 const S_COLS = ['ID', 'Status', 'Type', 'Title', 'Summary', 'What you will learn (one per line)', 'Date', 'Start time (IST)',
   'Minutes', 'Platform', 'Meeting link', 'Price', 'Seats', 'Recording link', 'Notes link', 'Registered'];
 const R_COLS = ['Registered at', 'Session ID', 'Session', 'Name', 'Email', 'WhatsApp', 'Wants updates', 'Reg ID', 'Status',
-  'Confirmation sent', '1-day reminder', '1-hour reminder', 'Clicked Join'];
-const R = { at: 0, sid: 1, session: 2, name: 3, email: 4, phone: 5, updates: 6, id: 7, status: 8, confirm: 9, day: 10, hour: 11, joined: 12 };
+  'Confirmation sent', '1-day reminder', '1-hour reminder', 'Clicked Join', 'Amount paid', 'Payment ID', 'Order ID', 'Later class reminders'];
+// One row for every class of a batch AFTER the first one. Add rows whenever a date is decided.
+const D_COLS = ['Session ID', 'Date', 'Start time (IST)', 'Minutes', 'Topic', 'Recording link'];
+const HOLD = 15 * 60000;   // a seat is kept this long while someone is paying
+const R = { at: 0, sid: 1, session: 2, name: 3, email: 4, phone: 5, updates: 6, id: 7, status: 8, confirm: 9, day: 10, hour: 11, joined: 12, amount: 13, pay: 14, order: 15, log: 16 };
 
 // ─── Run once ──────────────────────────────────────────────────────────────
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   ss.setSpreadsheetTimeZone(TZ);
-  const s = tab_(ss, S_TAB, S_COLS), r = tab_(ss, R_TAB, R_COLS);
+  const s = tab_(ss, S_TAB, S_COLS), r = tab_(ss, R_TAB, R_COLS), d = tab_(ss, D_TAB, D_COLS);
   const list = (col, items) => s.getRange(2, col, 500, 1).setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(items, true).setAllowInvalid(false).build());
-  list(2, ['Draft', 'Open', 'Closed', 'Cancelled']);
+  list(2, ['Draft', 'Open', 'Closed', 'Completed', 'Cancelled']);   // Completed ends a paid batch
   list(3, ['Webinar', 'Live class']);
   list(10, ['Google Meet', 'Zoom']);
   s.getRange(2, 7, 500, 1).setNumberFormat('dd mmm yyyy');
   s.getRange(2, 8, 500, 1).setNumberFormat('h:mm am/pm');
+  d.getRange(2, 2, 500, 1).setNumberFormat('dd mmm yyyy');
+  d.getRange(2, 3, 500, 1).setNumberFormat('h:mm am/pm');
   r.getRange(2, 2, r.getMaxRows() - 1, 7).setNumberFormat('@');
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('LEARN_SECRET')) props.setProperty('LEARN_SECRET', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''));
@@ -53,6 +58,7 @@ function doPost(e) {
     if (!secret || body.secret !== secret) out = { ok: false, error: 'denied' };
     else if (body.action === 'sessions') out = listSessions_();
     else if (body.action === 'register') out = register_(body);
+    else if (body.action === 'paid') out = paid_(body);
     else if (body.action === 'joined') out = joined_(body);
     else out = { ok: false, error: 'unknown' };
   } catch (err) {
@@ -64,7 +70,7 @@ function doPost(e) {
 
 function sheet_(name) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name); }
 function rows_(name, n) {
-  const sh = sheet_(name), last = sh.getLastRow();
+  const sh = sheet_(name), last = sh ? sh.getLastRow() : 0;
   return last < 2 ? [] : sh.getRange(2, 1, last - 1, n).getValues();
 }
 
@@ -86,18 +92,33 @@ function readSessions_() {
       sh.getRange(i + 2, 1).setValue(id);
     }
     const start = startOf_(v[6], shown[i][7]);
-    const minutes = Number(v[8]) || 60;
+    const minutes = Number(v[8]) || 60, price = Number(String(v[11]).replace(/[^\d.]/g, '')) || 0;
     out.push({
       row: i + 2, id: id, status: String(v[1]).trim() || 'Draft', type: String(v[2]).trim() || 'Webinar',
       title: String(v[3]).trim(), summary: String(v[4]).trim(),
       learn: String(v[5]).split('\n').map((x) => x.trim()).filter(String),
       start: start, end: start ? start + minutes * 60000 : null, minutes: minutes,
       platform: String(v[9]).trim() || 'Google Meet', link: String(v[10]).trim(),
-      price: Number(String(v[11]).replace(/[^\d.]/g, '')) || 0, seats: Number(v[12]) || 100,
+      price: price, seats: Number(v[12]) || (price ? 25 : 100),
       recording: String(v[13]).trim(), notes: String(v[14]).trim(),
     });
   });
+  const days = classDays_();
+  out.forEach((s) => {
+    const first = s.start ? [{ start: s.start, end: s.end, minutes: s.minutes, topic: '', recording: s.recording, main: true }] : [];
+    s.classes = first.concat(days.filter((d) => d.sid === s.id && d.start !== s.start)).sort((a, b) => a.start - b.start);
+  });
   return out;
+}
+
+function classDays_() {
+  const sh = sheet_(D_TAB), last = sh ? sh.getLastRow() : 0;
+  if (last < 2) return [];
+  const range = sh.getRange(2, 1, last - 1, D_COLS.length), vals = range.getValues(), shown = range.getDisplayValues();
+  return vals.map((v, i) => {
+    const start = startOf_(v[1], shown[i][2]), minutes = Number(v[3]) || 60;
+    return { sid: String(v[0]).trim(), start: start, end: start + minutes * 60000, minutes: minutes, topic: String(v[4]).trim(), recording: String(v[5]).trim() };
+  }).filter((d) => d.sid && d.start);
 }
 
 // Date cell + "7:00 PM" or "19:00" → milliseconds, always Indian time. Null if either is unclear.
@@ -115,12 +136,18 @@ function startOf_(date, time) {
 function listSessions_() {
   const regs = rows_(R_TAB, R_COLS.length), count = {}, blocked = [];
   regs.forEach((r) => {
-    if (String(r[R.status]) === 'Cancelled') blocked.push(String(r[R.id]));
-    else count[r[R.sid]] = (count[r[R.sid]] || 0) + 1;
+    if (String(r[R.status]) !== 'Registered') blocked.push(String(r[R.id]));
+    if (holdsSeat_(r)) count[r[R.sid]] = (count[r[R.sid]] || 0) + 1;
   });
   const sessions = readSessions_().filter((s) => s.status !== 'Draft' && s.start);
   sessions.forEach((s) => { s.registered = count[s.id] || 0; delete s.row; });
-  return { ok: true, sessions: sessions, blocked: blocked };
+  return { ok: true, version: 2, sessions: sessions, blocked: blocked };
+}
+
+// Registered students hold a seat; someone who has started paying holds one for 15 minutes.
+function holdsSeat_(r) {
+  const st = String(r[R.status]);
+  return st === 'Registered' || (st === 'Pending payment' && Date.now() - new Date(r[R.at]).getTime() < HOLD);
 }
 
 function register_(b) {
@@ -130,23 +157,30 @@ function register_(b) {
   try {
     session = readSessions_().filter((s) => s.id === String(b.sessionId))[0];
     if (!session || session.status !== 'Open' || !session.start || session.end < Date.now()) return { ok: false, error: 'closed' };
-    if (session.price > 0) return { ok: false, error: 'paid' };
+    const paid = session.price > 0;
+    if (paid && !b.canPay) return { ok: false, error: 'paid' };
     const all = rows_(R_TAB, R_COLS.length);
     const mine = all.map((r, i) => ({ r: r, row: i + 2 })).filter((x) => String(x.r[R.sid]) === session.id && String(x.r[R.status]) !== 'Cancelled');
     const email = String(b.email).trim().toLowerCase();
     const old = mine.filter((x) => String(x.r[R.email]).toLowerCase() === email)[0];
-    if (old) { again = true; reg = old.r; row = old.row; }
-    else {
-      if (mine.length >= session.seats) return { ok: false, error: 'full' };
+    const taken = mine.filter((x) => x !== old && holdsSeat_(x.r)).length;
+    if (old && String(old.r[R.status]) === 'Registered') { again = true; reg = old.r; row = old.row; }
+    else if (taken >= session.seats) return { ok: false, error: 'full' };
+    else if (old) {                                   // started paying earlier: use the same row again
+      reg = old.r; row = old.row;
+      reg[R.at] = new Date(); reg[R.name] = safe_(b.name); reg[R.phone] = safe_(b.phone); reg[R.updates] = b.updates ? 'Yes' : 'No';
+      sheet_(R_TAB).getRange(row, 1, 1, R.updates + 1).setValues([reg.slice(0, R.updates + 1)]);
+    } else {
       reg = [new Date(), session.id, safe_(session.title), safe_(b.name), safe_(email), safe_(b.phone), b.updates ? 'Yes' : 'No',
-        Utilities.getUuid().replace(/-/g, '').slice(0, 16), 'Registered', '', '', '', ''];
+        Utilities.getUuid().replace(/-/g, '').slice(0, 16), paid ? 'Pending payment' : 'Registered', '', '', '', '', '', '', '', ''];
       const sh = sheet_(R_TAB);
       row = sh.getLastRow() + 1;
       if (row > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 200);
       sh.getRange(row, 1, 1, reg.length).setValues([reg]);
-      sheet_(S_TAB).getRange(session.row, S_COLS.length).setValue(mine.length + 1);
-      SpreadsheetApp.flush();
+      sheet_(S_TAB).getRange(session.row, S_COLS.length).setValue(mine.filter((x) => String(x.r[R.status]) === 'Registered').length + (paid ? 0 : 1));
     }
+    SpreadsheetApp.flush();
+    if (paid && !again) return { ok: true, pay: { regId: reg[R.id], sessionId: session.id, amount: session.price, title: session.title } };
   } finally { lock.releaseLock(); }
 
   if (again) {
@@ -156,6 +190,37 @@ function register_(b) {
     return { ok: true, already: true };
   }
   return { ok: true, token: token_(session.id, reg[R.id]), emailed: send_(session, reg, row, 'confirm') };
+}
+
+// Called only after the website has checked the payment with Razorpay. Safe to call twice for the same payment.
+function paid_(b) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, error: 'busy' };
+  let session, reg, row;
+  try {
+    const all = rows_(R_TAB, R_COLS.length);
+    for (let i = 0; i < all.length; i++) if (String(all[i][R.id]) === String(b.regId)) { reg = all[i]; row = i + 2; break; }
+    if (!reg) return { ok: false, error: 'unknown registration' };
+    session = readSessions_().filter((s) => s.id === String(reg[R.sid]))[0];
+    const pid = (b.test ? 'TEST ' : '') + String(b.paymentId), had = String(reg[R.pay]);
+    if (had.indexOf(String(b.paymentId)) < 0) {
+      const status = String(reg[R.status]), sh = sheet_(R_TAB);
+      if (status === 'Pending payment') {
+        reg[R.status] = 'Registered'; reg[R.pay] = pid;
+        sh.getRange(row, R.status + 1).setValue('Registered');
+        sh.getRange(row, R.amount + 1, 1, 3).setValues([[Number(b.amount), pid, String(b.orderId)]]);
+        const n = all.filter((r) => String(r[R.sid]) === String(reg[R.sid]) && String(r[R.status]) === 'Registered').length;
+        if (session) sheet_(S_TAB).getRange(session.row, S_COLS.length).setValue(n);
+      } else sh.getRange(row, R.pay + 1).setValue((had ? had + ', ' : '') + pid + ' (' + status + ' already: CHECK AND REFUND)');
+      SpreadsheetApp.flush();
+    }
+  } finally { lock.releaseLock(); }
+  if (String(reg[R.status]) !== 'Registered' || !session) return { ok: false, error: 'check' };
+  if (!reg[R.confirm]) {
+    const cache = CacheService.getScriptCache(), key = 'paid-' + reg[R.id];   // the browser and Razorpay both report the payment
+    if (!cache.get(key)) { cache.put(key, '1', 120); send_(session, reg, row, 'confirm'); }
+  }
+  return { ok: true, token: token_(session.id, reg[R.id]) };
 }
 
 function joined_(b) {
@@ -188,39 +253,55 @@ function sendReminders() {
     const now = Date.now(), byId = {};
     readSessions_().forEach((s) => { if ((s.status === 'Open' || s.status === 'Closed') && s.start) byId[s.id] = s; });
     const regs = rows_(R_TAB, R_COLS.length).map((r, i) => ({ r: r, row: i + 2, s: byId[r[R.sid]] }))
-      .filter((x) => x.s && String(x.r[R.status]) !== 'Cancelled');
+      .filter((x) => x.s && String(x.r[R.status]) === 'Registered');
     const h = 3600000, left = (x) => x.s.start - now;
     const run = (kind, test) => regs.filter((x) => !x.r[R[kind]] && test(x)).forEach((x) => { if (Date.now() - now < 240000) send_(x.s, x.r, x.row, kind); });
     run('hour', (x) => left(x) > 0 && left(x) <= 65 * 60000 && now - new Date(x.r[R.at]).getTime() > h);
-    run('confirm', (x) => x.s.end > now && now - new Date(x.r[R.at]).getTime() > 5 * 60000);
+    later_(regs, now, 'hour', (ms) => ms > 0 && ms <= 65 * 60000);
+    run('confirm', (x) => (x.s.price || x.s.end > now) && now - new Date(x.r[R.at]).getTime() > 5 * 60000);
     run('day', (x) => left(x) > 3 * h && left(x) <= 24 * h && now - new Date(x.r[R.at]).getTime() > 6 * h);
+    later_(regs, now, 'day', (ms) => ms > 3 * h && ms <= 24 * h);
   } finally { cache.remove('reminders'); }
 }
 
-function send_(s, reg, row, kind) {
+// Reminders for the classes after the first one. What was sent is noted in the last column, so nobody gets one twice.
+function later_(regs, now, kind, due) {
+  regs.forEach((x) => x.s.classes.forEach((c) => {
+    const key = kind + ' ' + Utilities.formatDate(new Date(c.start), TZ, 'yyyy-MM-dd HH:mm');
+    if (c.main || !due(c.start - now) || String(x.r[R.log]).indexOf(key) >= 0 || Date.now() - now > 240000) return;
+    if (!send_(x.s, x.r, x.row, kind, c)) return;
+    x.r[R.log] = (x.r[R.log] ? x.r[R.log] + '; ' : '') + key;
+    sheet_(R_TAB).getRange(x.row, R.log + 1).setValue(x.r[R.log]);
+  }));
+}
+
+function send_(s, reg, row, kind, c) {
   try {
     if (MailApp.getRemainingDailyQuota() < 1) return false;
-    const when = Utilities.formatDate(new Date(s.start), TZ, "EEE, d MMM yyyy, h:mm a") + ' IST';
+    const cls = c || s;
+    const when = (s.price && kind === 'confirm' ? 'First class: ' : '') + Utilities.formatDate(new Date(cls.start), TZ, "EEE, d MMM yyyy, h:mm a") + ' IST';
     const url = SITE_URL + '/session#' + token_(s.id, reg[R.id]);
     const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(s.title) +
-      '&dates=' + stamp_(s.start) + '/' + stamp_(s.end) + '&details=' + encodeURIComponent('Join from your page: ' + url);
-    const subject = { confirm: 'You are registered: ', day: 'Tomorrow: ', hour: 'Starting soon: ' }[kind] + s.title;
+      '&dates=' + stamp_(cls.start) + '/' + stamp_(cls.end) + '&details=' + encodeURIComponent('Join from your page: ' + url);
+    const subject = { confirm: 'You are registered: ', day: 'Tomorrow: ', hour: 'Starting soon: ' }[kind] + s.title + (c && c.topic ? ' (' + c.topic + ')' : '');
     const lead = {
-      confirm: 'Your seat is confirmed. Keep this email, because it has your personal link.',
+      confirm: 'Your seat is confirmed. Keep this email, because it has your personal link.' +
+        (s.price ? ' Use the same link for every class of your batch. New class dates appear on that page, and we email you before each class.' +
+          (reg[R.pay] ? ' Payment reference: ' + String(reg[R.pay]) + '.' : '') : ''),
       day: 'A reminder that your session is coming up.',
       hour: 'Your session starts within the hour. The Join button opens 15 minutes before the start.',
     }[kind];
     const name = String(reg[R.name]).replace(/^'/, '');
-    const text = 'Hi ' + name + ',\n\n' + lead + '\n\n' + s.title + '\n' + when + ' (' + s.minutes + ' minutes, ' + s.platform + ')\n\nYour page: ' + url +
+    const text = 'Hi ' + name + ',\n\n' + lead + '\n\n' + s.title + '\n' + when + ' (' + cls.minutes + ' minutes, ' + s.platform + ')\n\nYour page: ' + url +
       '\n\nAdd to Google Calendar: ' + cal + '\n\nThis session is for education only and is not investment advice.\n' + FROM_NAME;
     const html = '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#0f1b3d;max-width:560px">' +
       '<p>Hi ' + h_(name) + ',</p><p>' + lead + '</p>' +
-      '<p style="border-left:3px solid #1f5ae6;padding-left:14px"><strong>' + h_(s.title) + '</strong><br>' + when + '<br>' + s.minutes + ' minutes on ' + h_(s.platform) + '</p>' +
+      '<p style="border-left:3px solid #1f5ae6;padding-left:14px"><strong>' + h_(s.title) + '</strong><br>' + when + '<br>' + cls.minutes + ' minutes on ' + h_(s.platform) + '</p>' +
       '<p><a href="' + url + '" style="display:inline-block;background:#1f5ae6;color:#fff;text-decoration:none;padding:12px 22px;border-radius:24px">Open your session page</a></p>' +
       '<p><a href="' + h_(cal) + '" style="color:#1f5ae6">Add to Google Calendar</a></p>' +
       '<p style="font-size:13px;color:#5a6585">This session is for education only and is not investment advice. To cancel your seat or have your details deleted, reply to this email.</p></div>';
     MailApp.sendEmail({ to: String(reg[R.email]).replace(/^'/, ''), subject: subject, body: text, htmlBody: html, name: FROM_NAME, replyTo: REPLY_TO });
-    sheet_(R_TAB).getRange(row, R[kind] + 1).setValue(new Date());
+    if (!c) sheet_(R_TAB).getRange(row, R[kind] + 1).setValue(new Date());
     return true;
   } catch (err) { console.error(err); return false; }
 }

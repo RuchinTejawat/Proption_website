@@ -179,7 +179,9 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
       </div>
       ${A.visual ? `<div id="viz-acad"></div>` : ""}
     </div>
-    <div class="product amber" style="margin-top:40px">
+    <div id="learn" class="ac-part"></div>
+    <div id="recorded" class="ac-part"><h2>${esc(A.recordedTitle)}</h2><p class="sub">${esc(A.recordedText)}</p></div>
+    <div class="product amber">
       <div><span class="chip">${esc(A.tag)}</span><h3>${esc(A.name)}</h3><p>${esc(A.text)}</p>${feats(A.features)}
       </div>
       <div class="side">
@@ -210,9 +212,10 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     dlg.innerHTML = `<div class="modal-in">
       <button class="modal-x" aria-label="Close">✕</button>
       <h3>${esc(CU.title)}</h3><div class="modal-sub">${esc(CU.subtitle)}</div>
-      <div class="facts">${CU.facts.map(([k, v]) => `<div><div class="k-label">${esc(k)}</div><div class="fv">${esc(v)}</div></div>`).join("")}</div>
-      <h4>What you'll get</h4>
-      <ul class="ticks">${CU.benefits.map((b) => `<li>${I.shield}<span>${esc(b)}</span></li>`).join("")}</ul>
+      <div class="facts cu-rec">${CU.facts.map(([k, v]) => `<div><div class="k-label">${esc(k)}</div><div class="fv">${esc(v)}</div></div>`).join("")}</div>
+      <p class="cu-live" hidden>${esc(CU.liveNote)}</p>
+      <h4 class="cu-rec">What you'll get</h4>
+      <ul class="ticks cu-rec">${CU.benefits.map((b) => `<li>${I.shield}<span>${esc(b)}</span></li>`).join("")}</ul>
       <h4>Curriculum</h4>
       <div class="mods">${CU.modules.map((m, i) => `<details${i === 0 ? " open" : ""}><summary><span class="mn">Module ${i + 1}</span>${esc(m.title)}</summary>
         <ol>${m.topics.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>`).join("")}</div>
@@ -220,7 +223,17 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
       <a class="btn btn-primary btn-block" href="${esc(CU.enrollLink)}" target="_blank" rel="noopener">${esc(CU.enrollLabel)} ${I.arrow}</a>
     </div>`;
     document.body.appendChild(dlg);
-    const open = () => { dlg.showModal(); document.body.style.overflow = "hidden"; };
+    // Opened from a paid live session, the last button is about that session instead of the recorded course.
+    const last = dlg.querySelector(".modal-in > .btn"), lastHtml = last.innerHTML;
+    window.ProptionCurriculum = (s) => {
+      dlg.querySelectorAll(".cu-rec").forEach((x) => { x.style.display = s ? "none" : ""; });
+      dlg.querySelector(".cu-live").hidden = !s; dlg.querySelector("h3").textContent = s ? s.title : CU.title;
+      dlg.querySelector(".modal-sub").textContent = s ? s.note : CU.subtitle;
+      last.href = s ? s.href : CU.enrollLink; last.innerHTML = s ? `${esc(s.label)} ${I.arrow}` : lastHtml;
+      last.onclick = s && s.act ? (e) => { e.preventDefault(); dlg.close(); s.act(); } : null;
+      dlg.showModal(); document.body.style.overflow = "hidden"; dlg.querySelector(".modal-in").scrollTop = 0;
+    };
+    const open = () => window.ProptionCurriculum();
     const close = () => dlg.close();
     dlg.addEventListener("close", () => { document.body.style.overflow = ""; if (location.hash === "#curriculum") history.replaceState(null, "", location.pathname); });
     dlg.querySelector(".modal-x").onclick = close;
@@ -244,7 +257,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     { icon: "chart", title: "Performance", text: "Every trading day since 1 January, after charges: growth, drawdown, month by month and year by year.", href: "performance", cta: "See performance" },
     { icon: "trend", title: "Quant Strategies", text: "Our systematic index-options strategy: how it trades, the capital it needs and its live numbers.", href: "strategies", cta: "View strategies" },
     { icon: "bars", title: "Research", text: "The pricing model behind each trade, position sizing and the risk limits we work to.", href: "research", cta: "Read the research" },
-    { icon: "book", title: "Academy", text: "Learn the statistics behind options: probability, volatility, Greeks and position sizing.", href: "academy", cta: "Explore the Academy" },
+    { icon: "book", title: "Academy", text: "Live webinars and classes, and a recorded course, on the statistics behind options trading.", href: "academy", cta: "Explore the Academy" },
   ];
   $("explore").innerHTML = `<div class="explore-grid">${cards.map((c) => `<a class="card explore-card" href="${esc(link(c.href))}">
       <span class="ex-ic">${I[c.icon] || I.chart}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="ex-cta">${esc(c.cta)} ${I.arrow}</span></a>`).join("")}</div>`;

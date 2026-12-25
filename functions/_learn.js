@@ -72,3 +72,29 @@ async function sha(s) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("cache:" + s));
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
+
+// ─── Razorpay ──────────────────────────────────────────────────────────────
+// Secrets: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET and RAZORPAY_WEBHOOK_SECRET.
+export const canPay = (env) => !!(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
+
+export async function razorpay(env, path, body) {
+  const r = await fetch((env.RAZORPAY_API || "https://api.razorpay.com/v1") + path, {
+    method: body ? "POST" : "GET",
+    headers: { authorization: "Basic " + btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`), "content-type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(20000),
+  });
+  if (!r.ok) throw new Error(`razorpay ${path.split("/")[1]} ${r.status}`);
+  return r.json();
+}
+
+// Razorpay signs with HMAC-SHA256, written in hex.
+export async function signedBy(secret, text, hex) {
+  if (!secret || !/^[a-f0-9]{64}$/.test(String(hex || ""))) return false;
+  const enc = new TextEncoder(), key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  return crypto.subtle.verify("HMAC", key, Uint8Array.from(hex.match(/../g), (x) => parseInt(x, 16)), enc.encode(text));
+}
+
+// Records a finished payment in the sheet. The order says who paid and for what: it was created by our own server.
+export const recordPayment = (env, order, paymentId) => callScript(env, {
+  action: "paid", regId: String(order.notes?.regId || ""), paymentId, orderId: order.id, amount: order.amount / 100, test: env.RAZORPAY_KEY_ID.startsWith("rzp_test_"),
+});

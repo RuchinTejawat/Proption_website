@@ -13,17 +13,21 @@ export async function onRequestPost(context) {
     const { sessions, blocked } = await getSessions(context, t.sessionId);
     const s = sessions.find((x) => x.id === t.sessionId);
     if (!s || blocked.includes(t.regId)) return json({ ok: false, error: "link" }, 404);
-    const now = Date.now(), url = meetingUrl(s.link);
-    const state = s.status === "Cancelled" ? "cancelled" : now < s.start - JOIN_EARLY ? "early" : now > s.end + JOIN_LATE ? "over" : url ? "open" : "nolink";
+    const now = Date.now(), url = meetingUrl(s.link), classes = s.classes || [{ start: s.start, end: s.end, minutes: s.minutes, topic: "", recording: s.recording }];
+    // The class that matters now: the first one that is not finished yet. A paid batch without one is waiting for its next date.
+    const c = classes.find((x) => now <= x.end + JOIN_LATE);
+    const state = s.status === "Cancelled" ? "cancelled" : !c ? (s.price && s.status !== "Completed" ? "waiting" : "over") : now < c.start - JOIN_EARLY ? "early" : url ? "open" : "nolink";
     if (b.join) {
       if (state !== "open") return json({ ok: false, error: state }, 409);
       context.waitUntil(callScript(env, { action: "joined", regId: t.regId }).catch((e) => console.error("learn joined", e)));
       return json({ ok: true, url });
     }
+    const at = c || classes[classes.length - 1];
     return json({
-      ok: true, state, now, opensAt: s.start - JOIN_EARLY,
-      session: { id: s.id, type: s.type, title: s.title, summary: s.summary, learn: s.learn, start: s.start, end: s.end, minutes: s.minutes, platform: s.platform },
-      recording: state === "over" ? webUrl(s.recording) : null, notes: webUrl(s.notes),
+      ok: true, state, now, opensAt: at.start - JOIN_EARLY, batch: s.price > 0,
+      session: { id: s.id, type: s.type, title: s.title, summary: s.summary, learn: s.learn, start: at.start, end: at.end, minutes: at.minutes, platform: s.platform },
+      classes: classes.map((x) => ({ start: x.start, end: x.end, topic: x.topic, recording: x.end < now ? webUrl(x.recording) : null })),
+      recording: state === "over" ? webUrl(at.recording) : null, notes: webUrl(s.notes),
     });
   } catch (e) {
     console.error("learn session", e);

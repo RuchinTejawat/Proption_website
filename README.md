@@ -113,7 +113,7 @@ The "Download brochure (PDF)" buttons (Performance, Research, About Us) run `ass
 Square pictures in `assets/team/`, named in `site.config.js` → `about.team`. About Us and the brochure both use them. To replace one, upload it under a new file name and change the name in `site.config.js`; reusing a name can leave visitors with the old picture.
 
 ## Webinars and live classes
-`learn.html` (proption.in/learn) lists sessions; `session.html` is each student's own page with the Join button.
+The Academy page (`academy.html`) lists sessions above the recorded course; proption.in/learn forwards there; `session.html` is each student's own page with the Join button.
 Sessions and registrations live in a **separate private Google Sheet**. Do not use the performance sheet, which is linked publicly.
 
 **One-time setup**
@@ -126,8 +126,15 @@ Sessions and registrations live in a **separate private Google Sheet**. Do not u
 **Adding a session**: fill one row in the `Sessions` tab and set Status to `Open`. Leave ID and Registered empty. The site updates in a minute or two.
 - `Draft` hides it, `Closed` stops registration, `Cancelled` shows it as cancelled (tell registered students yourself).
 - Meeting link accepts only meet.google.com and Zoom links. Students receive it only when they press Join, from 15 minutes before the start.
-- A session with a price shows "Enquire on WhatsApp" until online payment is added.
+- A session with a price is a **live batch**: Price 25000 (including GST), Seats 25, Date = first class, one Meeting link for the whole batch.
+  Add a row in `Class days` for every later class (Session ID, date, time). Students see it on their page and get reminders.
+  Set Status to `Closed` to stop sales early and `Completed` when the batch ends.
 - After the session, paste a Recording link; registered students see it on their page.
 - To cancel one student's seat, set Status to `Cancelled` in the `Registrations` tab.
 
 If you change Learn.gs later: Deploy → Manage deployments → Edit → Version: New version. This keeps the same URL.
+
+**Online payment (Razorpay)**: add three Cloudflare **Secrets**: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`.
+In Razorpay add a webhook to `https://proption.in/api/learn/razorpay` with the event `order.paid` and the same webhook secret.
+Until the first two are set, paid batches show "Enquire on WhatsApp". With test keys (`rzp_test_`) the sheet marks payments as TEST.
+A second payment by the same student is noted in the Payment ID column as CHECK AND REFUND. Refunds are made in the Razorpay dashboard; then set the student's Status to `Cancelled`.

@@ -29,7 +29,6 @@ window.SITE = {
     { label: "Quant Strategies", href: "strategies" },
     { label: "Research", href: "research" },
     { label: "Academy", href: "academy" },
-    { label: "Live Sessions", href: "learn" },
     { label: "About", href: "about" },
   ],
 
@@ -98,11 +97,13 @@ window.SITE = {
       photo: "assets/team/ruchin-academy.jpg",
       label: "Your mentor",
       name: "Learn directly from Ruchin Tejawat",
-      text: "Every session is taught by the person who designed and trades the flagship strategy. You learn the same statistical framework, with real trades from live accounts as examples.",
+      text: "Every session is taught by the person who designed and trades the flagship strategy. You learn the same statistical framework, with past trades as examples.",
       points: ["Alumnus — IIT Kanpur", "Former Research Associate — IIM Udaipur", "15 years in live markets"],
       cta: "Meet the team",
     },
     visualCaption: "Every trade is one draw from a distribution. Watch the law of large numbers build the bell curve: about 68% of outcomes land within ±1σ and 95% within ±2σ.",
+    recordedTitle: "Recorded course",
+    recordedText: "The full syllabus, to watch at your own pace.",
     badge: "Proption Academy",
     titleA: "Learn options from",
     titleB: "the people who trade them.",
@@ -110,30 +111,29 @@ window.SITE = {
     name: "Statistical Options Trading Program",
     text: "A structured, statistics-first program built for serious traders who want to move beyond guesswork. Learn the exact framework — probability, volatility, Greeks, position sizing and disciplined risk management — that runs our live flagship strategy.",
     features: [
-      { icon: "play", strong: "2 weeks", text: "· Live + Recorded" },
-      { icon: "users", strong: "", text: "Cohort + community" },
+      { icon: "play", strong: "Recorded", text: "· at your own pace" },
+      { icon: "users", strong: "", text: "Community for doubts" },
       { icon: "shield", strong: "", text: "Taught by the strategy's designer" },
     ],
     fee: "",            // leave empty to hide the fee; e.g. "₹20,000"
     feeNote: "",        // e.g. "+ GST · one-time"
     details: [
-      ["Duration", "2 weeks"],
       ["Modules", "6"],
       ["Level", "Basics → Advanced"],
-      ["Mode", "Online · Live"],
+      ["Mode", "Online · Recorded"],
     ],
     // ─── "View Curriculum" pop-up ───────────────────────────────────────
     curriculum: {
       title: "Statistical Options Trading Program",
-      subtitle: "Basics to Advanced · 6 Modules · 2 Weeks",
+      subtitle: "Basics to Advanced · 6 Modules",
       facts: [
-        ["Duration", "2 Weeks"],
+        ["Modules", "6"],
         ["Level", "Basics → Advanced"],
-        ["Format", "Live + Recorded"],
+        ["Format", "Recorded"],
       ],
       benefits: [
-        "Live + recorded sessions with Ruchin Tejawat",
-        "Real trade examples from our live strategy",
+        "Recorded sessions with Ruchin Tejawat",
+        "Past trade examples, at least 30 days old",
         "Statistical & probability-driven approach (not chart guessing)",
         "Hands-on with option chain, Greeks, IV and position sizing",
         "Lifetime access to recordings & curriculum updates",
@@ -158,23 +158,22 @@ window.SITE = {
           "Hedging", "Stop Loss & Trail SL Mechanics" ] },
       ],
       note: "Options trading involves market risk. The program teaches a statistical framework — past performance and educational examples do not guarantee future returns.",
+      // Shown when the curriculum is opened from a paid live session
+      liveNote: "This live class covers all 6 modules of our Statistical Options Trading Program.",
       enrollLabel: "Enroll Now",
       enrollLink: "https://superprofile.bio/course/a46d738e-80c2-464f-8db3-c65ad39a0d3c",
     },
     cta: "View Curriculum",
   },
 
-  // ─── Live Sessions page (learn.html → proption.in/learn) ────────────
+  // ─── Live sessions, shown on the Academy page (proption.in/academy) ──
   // The sessions themselves come from the private "Learn" Google Sheet (see README).
   learn: {
-    title: "Live sessions on statistical options trading",
-    text: "Webinars and small classes taught live by Ruchin Tejawat. Register here, and your personal page and email will take you into the session.",
+    title: "Live webinars and classes",
+    text: "Taught live by Ruchin Tejawat on Google Meet or Zoom. Register here, and your personal page and email will take you into the session.",
     empty: "No live session is scheduled right now. Message us on WhatsApp and we will tell you when the next one opens.",
-    course: {
-      title: "Prefer to learn at your own pace?",
-      text: "The Statistical Options Trading Program covers the full syllabus in six modules.",
-      cta: "View the course",
-    },
+    priceNote: "including GST",
+    batchText: "Class dates are shared as the batch goes on. One link works for every class.",
     note: "Sessions are for education only. Examples use market data that is at least 30 days old. We do not give buy or sell recommendations, and nothing taught here is investment advice. Options trading carries a high risk of loss.",
   },
 
@@ -261,7 +260,7 @@ window.SITE = {
   footer: {
     company: [
       ["About Us", "about"], ["Performance", "performance"], ["Quant Strategies", "strategies"], ["Research", "research"],
-      ["Academy", "academy"], ["Live Sessions", "learn"], ["Contact", "legal/contact.html"],
+      ["Academy", "academy"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [
       ["Investor Charter", "legal/investor-charter.html"],
