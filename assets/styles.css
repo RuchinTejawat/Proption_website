@@ -616,3 +616,11 @@ body { background: var(--bg); }
 .explore-card .ex-cta svg { width: 16px; height: 16px; }
 @media (max-width: 1020px) { .explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .explore-grid { grid-template-columns: 1fr; } .section.page-top { padding-top: 36px; } }
+
+/* Tablets: the menu has six links, so it folds into the menu button below this width */
+@media (max-width: 1060px) {
+  .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 14px 16px; border-top: 1px solid var(--line); }
+  .menu-btn { display: block; }
+}

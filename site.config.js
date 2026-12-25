@@ -29,6 +29,7 @@ window.SITE = {
     { label: "Quant Strategies", href: "strategies" },
     { label: "Research", href: "research" },
     { label: "Academy", href: "academy" },
+    { label: "Live Sessions", href: "learn" },
     { label: "About", href: "about" },
   ],
 
@@ -163,6 +164,20 @@ window.SITE = {
     cta: "View Curriculum",
   },
 
+  // ─── Live Sessions page (learn.html → proption.in/learn) ────────────
+  // The sessions themselves come from the private "Learn" Google Sheet (see README).
+  learn: {
+    title: "Live sessions on statistical options trading",
+    text: "Webinars and small classes taught live by Ruchin Tejawat. Register here, and your personal page and email will take you into the session.",
+    empty: "No live session is scheduled right now. Message us on WhatsApp and we will tell you when the next one opens.",
+    course: {
+      title: "Prefer to learn at your own pace?",
+      text: "The Statistical Options Trading Program covers the full syllabus in six modules.",
+      cta: "View the course",
+    },
+    note: "Sessions are for education only. Examples use market data that is at least 30 days old. We do not give buy or sell recommendations, and nothing taught here is investment advice. Options trading carries a high risk of loss.",
+  },
+
   // ─── "About" pop-up (opens from the About link in the menu and footer) ──
   // To add a photo: put the image in assets/team/ and set photo: "assets/team/name.jpg"
   // About Us page: the text is in about.html; the team is here.
@@ -246,7 +261,7 @@ window.SITE = {
   footer: {
     company: [
       ["About Us", "about"], ["Performance", "performance"], ["Quant Strategies", "strategies"], ["Research", "research"],
-      ["Academy", "academy"], ["Contact", "legal/contact.html"],
+      ["Academy", "academy"], ["Live Sessions", "learn"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [
       ["Investor Charter", "legal/investor-charter.html"],
