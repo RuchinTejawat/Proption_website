@@ -30,9 +30,12 @@
       : `<div class="ls-empty"><p>${esc(L.empty)}</p><a class="btn btn-primary" href="${esc(wa("Hi, please tell me when your next live session is scheduled."))}" target="_blank" rel="noopener">Tell me about the next one</a></div>`;
     if (past.length) $("ls-past").innerHTML = `<div class="ls-past"><h3>Past sessions</h3><ul>${past.map((s) => `<li>${esc(s.title)}<span>${f(s.start, { day: "numeric", month: "short", year: "numeric" })}</span></li>`).join("")}</ul></div>`;
     $("ls-list").addEventListener("click", (e) => { const b = e.target.closest("[data-reg]"); if (b) form(up.find((s) => s.id === b.dataset.reg));
+      const sh = e.target.closest("[data-share]"); if (sh) share(up.find((s) => s.id === sh.dataset.share));
       const c = e.target.closest("[data-curr]"), s = c && up.find((x) => x.id === c.dataset.curr);
       if (s) window.ProptionCurriculum({ title: s.title, note: full(s), label: payOnline ? "Join this batch" : "Enquire on WhatsApp", href: enquire(s), act: payOnline && s.seatsLeft ? () => form(s) : null }); });
-    if (location.hash === "#live") $("learn").scrollIntoView();
+    const c0 = location.hash.slice(1), mine = up.some((s) => s.id === c0) && document.getElementById(c0);   // came from a shared link
+    if (mine) { mine.classList.add("ls-mark"); mine.scrollIntoView({ block: "center" }); }
+    else if (c0 === "live" || /^S\d+$/.test(c0)) $("learn").scrollIntoView();
   }
 
   function row(s) {
@@ -46,11 +49,37 @@
     else act = `<button type="button" class="btn btn-primary" data-reg="${esc(s.id)}">Register</button>`;
     if (s.price && s.status === "Open" && window.ProptionCurriculum) act += `<button type="button" class="btn btn-ghost" data-curr="${esc(s.id)}">View curriculum</button>`;
     if (s.status === "Open" && s.seatsLeft) act += `<small>${s.seatsLeft} ${s.seatsLeft === 1 ? "seat" : "seats"} left</small>`;
-    return `<article class="ls-row"><div class="ls-date"><span>${f(s.start, { weekday: "short" })}</span><b>${f(s.start, { day: "numeric" })}</b><span>${f(s.start, { month: "short", year: "numeric" })}</span></div>
+    if (s.status === "Open") act += `<button type="button" class="ls-share" data-share="${esc(s.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Share</button>`;
+    return `<article class="ls-row" id="${esc(s.id)}"><div class="ls-date"><span>${f(s.start, { weekday: "short" })}</span><b>${f(s.start, { day: "numeric" })}</b><span>${f(s.start, { month: "short", year: "numeric" })}</span></div>
       <div><h3>${esc(s.title)}</h3><p class="ls-meta">${s.price ? `Live batch starting ${f(s.start, { day: "numeric", month: "long" })}, ${time(s.start)} IST` : `${esc(s.type)}, ${time(s.start)} to ${time(s.end)} IST`}, on ${esc(s.platform)}</p>
         ${s.price ? `<p class="ls-all">Covers all ${S.academy.curriculum.modules.length} modules of the program</p><p class="ls-sum">${esc(L.batchText)}</p>` : ""}
         ${s.summary ? `<p class="ls-sum">${esc(s.summary)}</p>` : ""}${learnList(s)}</div>
       <div class="ls-act"><div class="ls-price">${price}${s.price ? `<small>${esc(L.priceNote)}</small>` : ""}</div>${act}</div></article>`;
+  }
+
+  // Share pop-up. The link opens this session on the Academy page; it is never the meeting link.
+  function share(s) {
+    const url = `${location.origin}/live/${s.id}`, kind = s.price ? "Live batch" : s.type === "Webinar" ? "Free live webinar" : "Free live class";
+    const msg = `${kind}: ${s.title}\n${s.price ? "Starts " : ""}${f(s.start, { weekday: "long", day: "numeric", month: "long" })}, ${time(s.start)} IST, on ${s.platform}\n${s.price ? "Details and enrolment" : "Register free"}: `;
+    const e = encodeURIComponent, dlg = document.createElement("dialog");
+    const to = [["WhatsApp", `https://wa.me/?text=${e(msg + url)}`], ["Telegram", `https://t.me/share/url?url=${e(url)}&text=${e(msg.replace(/\n[^\n]*$/, ""))}`],
+      ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}`], ["X", `https://twitter.com/intent/tweet?text=${e(msg + url)}`],
+      ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`]];
+    dlg.className = "modal"; dlg.setAttribute("aria-labelledby", "ls-st");
+    dlg.innerHTML = `<div class="modal-in"><button class="modal-x" type="button" aria-label="Close">✕</button><h3 id="ls-st">Share this session</h3>
+      <div class="ls-to">${to.map(([n, h]) => `<a class="btn btn-ghost" href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join("")}${navigator.share ? `<button type="button" class="btn btn-ghost" data-more>More apps</button>` : ""}</div>
+      <label class="ls-msg">Message<textarea rows="6" readonly>${esc(msg + url)}</textarea></label>
+      <div class="ls-links"><button type="button" class="btn btn-primary" data-copy="link">Copy link</button><button type="button" class="btn btn-ghost" data-copy="msg">Copy message</button></div><p class="ls-meta" role="status"></p></div>`;
+    document.body.appendChild(dlg); dlg.showModal(); document.body.style.overflow = "hidden";
+    dlg.addEventListener("close", () => { document.body.style.overflow = ""; dlg.remove(); });
+    dlg.addEventListener("click", async (ev) => {
+      if (ev.target === dlg || ev.target.closest(".modal-x")) return dlg.close();
+      if (ev.target.closest("[data-more]")) return navigator.share({ title: s.title, text: msg.trim(), url }).catch(() => {});
+      const c = ev.target.closest("[data-copy]"); if (!c) return;
+      const text = c.dataset.copy === "link" ? url : msg + url, note = dlg.querySelector("[role=status]");
+      try { await navigator.clipboard.writeText(text); note.textContent = c.dataset.copy === "link" ? "Link copied." : "Message copied."; }
+      catch { dlg.querySelector("textarea").select(); note.textContent = "Copying is blocked here. The message is selected, so copy it from the box."; }
+    });
   }
 
   const ERR = {

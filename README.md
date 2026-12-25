@@ -138,3 +138,7 @@ If you change Learn.gs later: Deploy → Manage deployments → Edit → Version
 In Razorpay add a webhook to `https://proption.in/api/learn/razorpay` with the event `order.paid` and the same webhook secret.
 Until the first two are set, paid batches show "Enquire on WhatsApp". With test keys (`rzp_test_`) the sheet marks payments as TEST.
 A second payment by the same student is noted in the Payment ID column as CHECK AND REFUND. Refunds are made in the Razorpay dashboard; then set the student's Status to `Cancelled`.
+
+**Sharing**: every open session has a Share button. The link looks like `proption.in/live/S002`; it shows a preview card (picture: `assets/share-live.png`) and opens that session. It never contains the meeting link.
+
+**Adding a student by hand** (paid by UPI or bank transfer): in `Registrations` fill in Session ID, Name, Email, WhatsApp and, if you like, Amount paid and Payment ID. Leave Reg ID and Status empty. Within 10 minutes the script fills in the rest and emails the student their link. If something is wrong, the Status column says what to check.

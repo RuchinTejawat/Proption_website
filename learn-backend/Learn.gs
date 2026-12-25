@@ -81,6 +81,7 @@ function readSessions_() {
   const vals = range.getValues(), shown = range.getDisplayValues();
   const used = {};
   vals.forEach((v) => { used[String(v[0])] = true; });
+  if (vals.some((v) => String(v[3]).trim() && !String(v[0]).trim())) rows_(R_TAB, 2).forEach((x) => { used[String(x[R.sid])] = true; });   // never reuse an ID that has registrations
   let next = 1;
   const out = [];
   vals.forEach((v, i) => {
@@ -243,6 +244,36 @@ function token_(sid, rid) {
   return sid + '.' + rid + '.' + sig;
 }
 
+// Students typed into the Registrations tab by hand, for example after a UPI payment: Session ID, Name, Email, WhatsApp
+// and Amount paid are enough. Within 10 minutes this fills in the rest and emails the student their link.
+function addTyped_() {
+  const sh = sheet_(R_TAB), isNew = (r) => !String(r[R.id]).trim() && String(r[R.sid]).trim() && String(r[R.email]).trim();
+  if (!rows_(R_TAB, R_COLS.length).some(isNew)) return;
+  const lock = LockService.getScriptLock(), send = [];
+  if (!lock.tryLock(20000)) return;
+  try {
+    const all = rows_(R_TAB, R_COLS.length), sessions = readSessions_();
+    all.forEach((r, i) => {
+      if (!isNew(r)) return;
+      const row = i + 2, sid = String(r[R.sid]).trim().toUpperCase(), email = String(r[R.email]).trim().toLowerCase();
+      const s = sessions.filter((x) => x.id.toUpperCase() === sid)[0];
+      const say = (t) => sh.getRange(row, R.status + 1).setValue(t);
+      if (!s || !s.start) return say('CHECK SESSION ID');
+      if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(email)) return say('CHECK EMAIL');
+      if (all.some((x) => x !== r && String(x[R.sid]) === s.id && String(x[R.email]).toLowerCase() === email && String(x[R.status]) === 'Registered')) return say('ALREADY REGISTERED');
+      r[R.at] = new Date(); r[R.sid] = s.id; r[R.session] = safe_(s.title); r[R.email] = email;
+      r[R.id] = Utilities.getUuid().replace(/-/g, '').slice(0, 16); r[R.status] = 'Registered';
+      if (!r[R.updates]) r[R.updates] = 'No';
+      sh.getRange(row, 1, 1, R.status + 1).setValues([r.slice(0, R.status + 1).map((v) => (typeof v === 'string' ? safe_(v) : v))]);
+      const n = all.filter((x) => String(x[R.sid]) === s.id && String(x[R.status]) === 'Registered').length;
+      sheet_(S_TAB).getRange(s.row, S_COLS.length).setValue(n);
+      send.push([s, r, row]);
+    });
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  send.forEach((x) => send_(x[0], x[1], x[2], 'confirm'));
+}
+
 // ─── Emails ────────────────────────────────────────────────────────────────
 // Runs every 10 minutes: 1-hour reminders first, then confirmations that did not go out, then 1-day reminders.
 function sendReminders() {
@@ -250,6 +281,7 @@ function sendReminders() {
   if (cache.get('reminders')) return;
   cache.put('reminders', '1', 540);
   try {
+    addTyped_();
     const now = Date.now(), byId = {};
     readSessions_().forEach((s) => { if ((s.status === 'Open' || s.status === 'Closed') && s.start) byId[s.id] = s; });
     const regs = rows_(R_TAB, R_COLS.length).map((r, i) => ({ r: r, row: i + 2, s: byId[r[R.sid]] }))
