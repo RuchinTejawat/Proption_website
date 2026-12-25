@@ -74,3 +74,4 @@
   .ls-row, .ls-row:last-child { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; gap: 16px; } .ls-row h4 { font-size: 22px; } .ls-date { background: var(--bg-2); }
   .ls-facts { gap: 14px 28px; } #learn.ac-part { margin-top: 48px; padding: 52px 0; } #recorded.ac-part { margin-top: 56px; } #academy .ls-group { margin-top: 34px; }
 }
+.ls-act .btn { padding-inline: 14px; white-space: nowrap; } @media (min-width: 601px) and (max-width: 900px) { .ls-act .btn { padding-inline: 24px; } }
