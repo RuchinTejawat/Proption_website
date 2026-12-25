@@ -3,7 +3,9 @@
 // Cloudflare needs two secrets: LEARN_SCRIPT_URL and LEARN_SECRET.
 export const JOIN_EARLY = 15 * 60000;   // Join opens this long before the start
 export const JOIN_LATE = 30 * 60000;    // and stays open this long after the planned end
-const FRESH = 60000, USABLE = 3600000;  // refresh after 1 minute; keep a backup copy for 1 hour
+// Each Cloudflare location keeps its own copy. Under 1 minute old: use it. Up to 5 minutes: use it and refresh in the
+// background. Older: fetch first, and fall back to the copy (kept 1 hour) only if the sheet does not answer.
+const FRESH = 60000, STALE = 300000, USABLE = 3600000;
 
 export const json = (body, status = 200, cache = "no-store") =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache } });
@@ -20,7 +22,8 @@ export async function callScript(env, body, timeout = 25000) {
 }
 
 // Sessions, including private meeting links: only for use inside these functions.
-export async function getSessions(context) {
+// needId: a session the caller must find. If the saved copy does not have it, the sheet is read again at once.
+export async function getSessions(context, needId) {
   const { env } = context, cache = caches.default;
   // The copy is stored under an address outside proption.in that contains the hashed secret, so no visitor can request it.
   const key = new Request("https://learn-cache.invalid/" + (await sha(env.LEARN_SECRET)));
@@ -34,7 +37,11 @@ export async function getSessions(context) {
   const hit = await cache.match(key);
   if (!hit) return refresh();
   const d = await hit.json();
-  if (Date.now() - d.at > FRESH) context.waitUntil(refresh().catch((e) => console.error("learn refresh", e)));
+  const age = Date.now() - d.at, missing = needId && !d.sessions.some((x) => x.id === needId);
+  if (age > STALE || missing) {
+    try { return await refresh(); } catch (e) { console.error("learn refresh", e); return d; }
+  }
+  if (age > FRESH) context.waitUntil(refresh().catch((e) => console.error("learn refresh", e)));
   return d;
 }
 

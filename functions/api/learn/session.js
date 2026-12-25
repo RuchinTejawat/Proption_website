@@ -10,7 +10,7 @@ export async function onRequestPost(context) {
     const b = await request.json().catch(() => ({}));
     const t = await checkToken(env, b.token);
     if (!t) return json({ ok: false, error: "link" }, 404);
-    const { sessions, blocked } = await getSessions(context);
+    const { sessions, blocked } = await getSessions(context, t.sessionId);
     const s = sessions.find((x) => x.id === t.sessionId);
     if (!s || blocked.includes(t.regId)) return json({ ok: false, error: "link" }, 404);
     const now = Date.now(), url = meetingUrl(s.link);
