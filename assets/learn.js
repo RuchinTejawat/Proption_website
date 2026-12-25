@@ -11,7 +11,11 @@
     const r = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     return r.json();
   };
+  // One labelled block inside a session: a small sub-heading, then its content.
+  const block = (head, html) => `<div class="ls-block"><h5>${esc(head)}</h5>${html}</div>`;
+  const facts = (list) => `<dl class="ls-facts">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
   const learnList = (s) => (s.learn.length ? `<ul class="ls-learn">${s.learn.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
+  const about = (s) => (s.summary ? block("About this session", `<p>${esc(s.summary)}</p>`) : "") + (s.learn.length ? block("What you will learn", learnList(s)) : "");
 
   let payOnline = false;
   if ($("learn")) listPage();
@@ -21,12 +25,12 @@
   async function listPage() {
     $("learn").innerHTML = `<h2>${esc(L.title)}</h2><p class="sub">${esc(L.text)}</p><div id="ls-list" aria-live="polite"><p class="ls-meta">Loading sessions…</p></div>
       <div id="ls-past"></div>
-      <p class="ls-fine">${esc(L.note)}</p>`;
+      <div class="ls-note"><strong>Please note</strong><p>${esc(L.note)}</p></div>`;
     let d;
     try { d = await (await fetch("/api/learn")).json(); if (!d.ok) throw 0; payOnline = !!d.payOnline; }
     catch { $("ls-list").innerHTML = `<div class="ls-empty"><p>The schedule could not be loaded. Please refresh the page, or ask us on WhatsApp.</p><a class="btn btn-ghost" href="${esc(wa("Hi, when is your next live session?"))}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`; return; }
     const now = Date.now(), up = d.sessions.filter((s) => s.end > now), past = d.sessions.filter((s) => s.end <= now).reverse();
-    $("ls-list").innerHTML = up.length ? up.map(row).join("")
+    $("ls-list").innerHTML = up.length ? groups(up)
       : `<div class="ls-empty"><p>${esc(L.empty)}</p><a class="btn btn-primary" href="${esc(wa("Hi, please tell me when your next live session is scheduled."))}" target="_blank" rel="noopener">Tell me about the next one</a></div>`;
     if (past.length) $("ls-past").innerHTML = `<div class="ls-past"><h3>Past sessions</h3><ul>${past.map((s) => `<li>${esc(s.title)}<span>${f(s.start, { day: "numeric", month: "short", year: "numeric" })}</span></li>`).join("")}</ul></div>`;
     $("ls-list").addEventListener("click", (e) => { const b = e.target.closest("[data-reg]"); if (b) form(up.find((s) => s.id === b.dataset.reg));
@@ -36,6 +40,13 @@
     const c0 = location.hash.slice(1), mine = up.some((s) => s.id === c0) && document.getElementById(c0);   // came from a shared link
     if (mine) { mine.classList.add("ls-mark"); mine.scrollIntoView({ block: "center" }); }
     else if (c0 === "live" || /^S\d+$/.test(c0)) $("learn").scrollIntoView();
+  }
+
+  // Free sessions and paid batches are listed under their own headings.
+  function groups(up) {
+    const free = up.filter((s) => !s.price), paid = up.filter((s) => s.price);
+    const g = (head, list) => (list.length ? `<h3 class="ls-group">${head}</h3>${list.map(row).join("")}` : "");
+    return g(free.every((s) => s.type === "Webinar") ? "Free webinars" : "Free live sessions", free) + g("Paid live batches", paid);
   }
 
   function row(s) {
@@ -48,27 +59,30 @@
     else if (s.price) act = `<a class="btn btn-primary" href="${esc(enquire(s))}" target="_blank" rel="noopener">Enquire on WhatsApp</a>`;
     else act = `<button type="button" class="btn btn-primary" data-reg="${esc(s.id)}">Register</button>`;
     if (s.price && s.status === "Open" && window.ProptionCurriculum) act += `<button type="button" class="btn btn-ghost" data-curr="${esc(s.id)}">View curriculum</button>`;
-    if (s.status === "Open" && s.seatsLeft) act += `<small>${s.seatsLeft} ${s.seatsLeft === 1 ? "seat" : "seats"} left</small>`;
     if (s.status === "Open") act += `<button type="button" class="ls-share" data-share="${esc(s.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Share</button>`;
+    const n = S.academy.curriculum.modules.length;
     return `<article class="ls-row" id="${esc(s.id)}"><div class="ls-date"><span>${f(s.start, { weekday: "short" })}</span><b>${f(s.start, { day: "numeric" })}</b><span>${f(s.start, { month: "short", year: "numeric" })}</span></div>
-      <div><h3>${esc(s.title)}</h3><p class="ls-meta">${s.price ? `Live batch starting ${f(s.start, { day: "numeric", month: "long" })}, ${time(s.start)} IST` : `${esc(s.type)}, ${time(s.start)} to ${time(s.end)} IST`}, on ${esc(s.platform)}</p>
-        ${s.price ? `<p class="ls-all">Covers all ${S.academy.curriculum.modules.length} modules of the program</p><p class="ls-sum">${esc(L.batchText)}</p>` : ""}
-        ${s.summary ? `<p class="ls-sum">${esc(s.summary)}</p>` : ""}${learnList(s)}</div>
+      <div class="ls-main"><h4>${esc(s.title)}</h4>
+        ${facts([[s.price ? "First class" : "Time", s.price ? `${time(s.start)} IST` : `${time(s.start)} to ${time(s.end)} IST`], ["Where", s.platform], ...(s.status === "Open" ? [["Seats left", s.seatsLeft]] : [])])}
+        ${s.price ? block("What it covers", `<p>All ${n} modules of the ${esc(S.academy.name)}</p>`) + block("Class dates", `<p>${esc(L.batchText)}</p>`) : ""}${about(s)}</div>
       <div class="ls-act"><div class="ls-price">${price}${s.price ? `<small>${esc(L.priceNote)}</small>` : ""}</div>${act}</div></article>`;
   }
 
   // Share pop-up. The link opens this session on the Academy page; it is never the meeting link.
   function share(s) {
     const url = `${location.origin}/live/${s.id}`, kind = s.price ? "Live batch" : s.type === "Webinar" ? "Free live webinar" : "Free live class";
-    const msg = `${kind}: ${s.title}\n${s.price ? "Starts " : ""}${f(s.start, { weekday: "long", day: "numeric", month: "long" })}, ${time(s.start)} IST, on ${s.platform}\n${s.price ? "Details and enrolment" : "Register free"}: `;
+    const day = f(s.start, { weekday: "long", day: "numeric", month: "long" }), call = s.price ? "Details and enrolment" : "Register free";
+    // Title, details and link are separate paragraphs. WhatsApp shows *text* as bold.
+    const lines = (b) => `${b(s.title)}\n${kind} by ${S.academy.badge}\n\n${b(s.price ? "Starts:" : "Date:")} ${day}\n${b("Time:")} ${time(s.start)} IST\n${b("Where:")} ${s.platform}\n${b("Fee:")} ${s.price ? `₹${s.price.toLocaleString("en-IN")} ${L.priceNote}` : "Free"}\n\n${b(call + ":")}\n`;
+    const msg = lines((x) => x), bold = lines((x) => `*${x.replace(/\*/g, "")}*`);
     const e = encodeURIComponent, dlg = document.createElement("dialog");
-    const to = [["WhatsApp", `https://wa.me/?text=${e(msg + url)}`], ["Telegram", `https://t.me/share/url?url=${e(url)}&text=${e(msg.replace(/\n[^\n]*$/, ""))}`],
+    const to = [["WhatsApp", `https://wa.me/?text=${e(bold + url)}`], ["Telegram", `https://t.me/share/url?url=${e(url)}&text=${e(msg.replace(/\n\n[^\n]*\n$/, ""))}`],
       ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}`], ["X", `https://twitter.com/intent/tweet?text=${e(msg + url)}`],
       ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`]];
     dlg.className = "modal"; dlg.setAttribute("aria-labelledby", "ls-st");
     dlg.innerHTML = `<div class="modal-in"><button class="modal-x" type="button" aria-label="Close">✕</button><h3 id="ls-st">Share this session</h3>
       <div class="ls-to">${to.map(([n, h]) => `<a class="btn btn-ghost" href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join("")}${navigator.share ? `<button type="button" class="btn btn-ghost" data-more>More apps</button>` : ""}</div>
-      <label class="ls-msg">Message<textarea rows="6" readonly>${esc(msg + url)}</textarea></label>
+      <label class="ls-msg">Message<textarea rows="10" readonly>${esc(msg + url)}</textarea></label>
       <div class="ls-links"><button type="button" class="btn btn-primary" data-copy="link">Copy link</button><button type="button" class="btn btn-ghost" data-copy="msg">Copy message</button></div><p class="ls-meta" role="status"></p></div>`;
     document.body.appendChild(dlg); dlg.showModal(); document.body.style.overflow = "hidden";
     dlg.addEventListener("close", () => { document.body.style.overflow = ""; dlg.remove(); });
@@ -162,7 +176,7 @@
     document.title = `${s.title} — Proption Fintech`;
     box.innerHTML = `<span class="badge">You are registered</span><h1>${esc(s.title)}</h1><p class="ls-meta" id="ls-when"></p>
       <div class="ls-join" id="ls-join" aria-live="polite"></div>
-      ${s.summary ? `<p>${esc(s.summary)}</p>` : ""}${learnList(s)}<div id="ls-classes"></div><p class="ls-fine">${esc(L.note)}</p>`;
+      ${about(s)}<div id="ls-classes"></div><div class="ls-note"><strong>Please note</strong><p>${esc(L.note)}</p></div>`;
     draw();
     function draw() {
       clearTimeout(timer);

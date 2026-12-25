@@ -53,3 +53,24 @@
 .ls-msg + .ls-links + .ls-meta { margin: 12px 0 0; min-height: 1.6em; }
 .ls-row { scroll-margin: 90px 0; } .ls-mark .ls-date { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 900px) { .ls-share { padding-left: 0; } } @media (max-width: 600px) { .ls-share { padding: 10px; } }
+
+/* ─── Levels on the Academy page: section heading → group heading → session title → sub-heading → text ─── */
+#academy .ac-part h2 { font-size: clamp(30px, 3.6vw, 42px); margin-bottom: 12px; } .ac-part .sub { font-size: 17px; margin-bottom: 8px; }
+#learn.ac-part { position: relative; margin-top: 72px; padding: 72px 0; } #learn.ac-part::before { content: ""; position: absolute; inset: 0 -100vw; background: var(--bg-2); z-index: -1; }
+#recorded.ac-part { margin-top: 80px; } #recorded .sub { margin-bottom: 32px; }
+#academy .product h3, #academy .mentor-body h3 { font-size: 27px; line-height: 1.25; }
+#academy .ls-group { font: 600 20px/1.3 var(--display); color: var(--accent); margin: 44px 0 16px; }
+.ls-row, .ls-row:last-child { grid-template-columns: 104px minmax(0, 1fr) 226px; background: var(--card); border: 1px solid var(--line-2); border-radius: 18px; padding: 32px; margin: 0 0 16px; }
+.ls-row h4 { font: 600 25px/1.25 var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.ls-facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 18px 0 0; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
+.ls-facts dt { font-size: 14px; color: var(--muted); } .ls-facts dd { margin: 2px 0 0; font-weight: 600; font-size: 16px; }
+.ls-block { margin-top: 20px; } .ls-block h5 { font: 600 16px/1.4 var(--font); color: var(--text); margin: 0 0 4px; } .ls-block p, .ls-block .ls-learn { margin: 0; color: var(--text-2); font-size: 16px; max-width: 60ch; }
+.ls-act { align-self: stretch; align-content: start; border-left: 1px solid var(--line); padding-left: 32px; } .ls-price { font-size: 28px; margin-bottom: 8px; line-height: 1.25; }
+.ls-note { margin-top: 36px; font-size: 14px; color: var(--muted); max-width: 84ch; } .ls-note strong { color: var(--text-2); font-weight: 600; } .ls-note p { margin: 2px 0 0; }
+#learn .ls-empty { margin-top: 32px; } #learn .ls-past { margin-top: 44px; }
+.ls-page .ls-block { margin-top: 28px; } .ls-page .ls-block h5 { font-size: 18px; }
+@media (max-width: 900px) { .ls-row, .ls-row:last-child { grid-template-columns: 84px minmax(0, 1fr); padding: 26px; } .ls-act { border-left: 0; padding: 20px 0 0; border-top: 1px solid var(--line); } }
+@media (max-width: 600px) {
+  .ls-row, .ls-row:last-child { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; gap: 16px; } .ls-row h4 { font-size: 22px; } .ls-date { background: var(--bg-2); }
+  .ls-facts { gap: 14px 28px; } #learn.ac-part { margin-top: 48px; padding: 52px 0; } #recorded.ac-part { margin-top: 56px; } #academy .ls-group { margin-top: 34px; }
+}

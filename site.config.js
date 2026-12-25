@@ -103,7 +103,7 @@ window.SITE = {
     },
     visualCaption: "Every trade is one draw from a distribution. Watch the law of large numbers build the bell curve: about 68% of outcomes land within ±1σ and 95% within ±2σ.",
     recordedTitle: "Recorded course",
-    recordedText: "The full syllabus, to watch at your own pace.",
+    recordedText: "The full syllabus, recorded, to watch at your own pace.",
     badge: "Proption Academy",
     titleA: "Learn options from",
     titleB: "the people who trade them.",
@@ -173,7 +173,7 @@ window.SITE = {
     text: "Taught live by Ruchin Tejawat on Google Meet or Zoom. Register here, and your personal page and email will take you into the session.",
     empty: "No live session is scheduled right now. Message us on WhatsApp and we will tell you when the next one opens.",
     priceNote: "including GST",
-    batchText: "Class dates are shared as the batch goes on. One link works for every class.",
+    batchText: "Shared as the batch goes on. One link works for every class.",
     note: "Sessions are for education only. Examples use market data that is at least 30 days old. We do not give buy or sell recommendations, and nothing taught here is investment advice. Options trading carries a high risk of loss.",
   },
 
