@@ -130,6 +130,7 @@ Sessions and registrations live in a **separate private Google Sheet**. Do not u
   Add a row in `Class days` for every later class (Session ID, date, time). Students see it on their page and get reminders.
   Set Status to `Closed` to stop sales early and `Completed` when the batch ends.
 - **Teacher**: leave `Taught by` empty for the first person in `site.config.js` → `learn.teachers`. Type another listed name to use that person. For a guest, type the name and fill in `About the teacher`.
+- **Thumbnail**: leave empty and the website draws one. To use your own poster (16:9, for example 1280 × 720), paste an image link, or a Google Drive link shared as "Anyone with the link".
 - After the session, paste a Recording link; registered students see it on their page.
 - To cancel one student's seat, set Status to `Cancelled` in the `Registrations` tab.
 

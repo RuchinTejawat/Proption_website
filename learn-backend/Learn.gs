@@ -11,7 +11,7 @@ const TZ = 'Asia/Kolkata';
 
 const S_TAB = 'Sessions', R_TAB = 'Registrations', D_TAB = 'Class days';
 const S_COLS = ['ID', 'Status', 'Type', 'Title', 'Summary', 'What you will learn (one per line)', 'Date', 'Start time (IST)',
-  'Minutes', 'Platform', 'Meeting link', 'Price', 'Seats', 'Recording link', 'Notes link', 'Registered', 'Taught by', 'About the teacher'];
+  'Minutes', 'Platform', 'Meeting link', 'Price', 'Seats', 'Recording link', 'Notes link', 'Registered', 'Taught by', 'About the teacher', 'Thumbnail'];
 const S_REG = S_COLS.indexOf('Registered') + 1;
 const R_COLS = ['Registered at', 'Session ID', 'Session', 'Name', 'Email', 'WhatsApp', 'Wants updates', 'Reg ID', 'Status',
   'Confirmation sent', '1-day reminder', '1-hour reminder', 'Clicked Join', 'Amount paid', 'Payment ID', 'Order ID', 'Later class reminders'];
@@ -104,7 +104,7 @@ function readSessions_() {
       platform: String(v[9]).trim() || 'Google Meet', link: String(v[10]).trim(),
       price: price, seats: Number(v[12]) || (price ? 25 : 100),
       recording: String(v[13]).trim(), notes: String(v[14]).trim(),
-      teacher: String(v[16]).trim(), teacherIntro: String(v[17]).trim(),   // empty = the usual teacher, set on the website
+      teacher: String(v[16]).trim(), teacherIntro: String(v[17]).trim(), thumb: String(v[18]).trim(),   // empty = the usual teacher, set on the website
     });
   });
   const days = classDays_();

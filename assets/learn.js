@@ -13,7 +13,6 @@
   };
   // One labelled block inside a session: a small sub-heading, then its content.
   const block = (head, html) => `<div class="ls-block"><h5>${esc(head)}</h5>${html}</div>`;
-  const facts = (list) => `<dl class="ls-facts">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
   const learnList = (s) => (s.learn.length ? `<ul class="ls-learn">${s.learn.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
   const about = (s) => (s.summary ? block("About this session", `<p>${esc(s.summary)}</p>`) : "") + (s.learn.length ? block("What you will learn", learnList(s)) : "");
 
@@ -24,10 +23,11 @@
     if (s.teacherIntro) t.intro = s.teacherIntro;
     return t;
   };
-  const teacherCard = (s) => {
-    const t = teacher(s), pic = t.photo ? `<img src="${esc(t.photo)}" alt="" width="64" height="64" loading="lazy">` : `<span aria-hidden="true">${esc(t.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase())}</span>`;
-    return block("Your teacher", `<div class="ls-who">${pic}<div><strong>${esc(t.name)}</strong>${t.role ? `<em>${esc(t.role)}</em>` : ""}${t.intro ? `<p>${esc(t.intro)}</p>` : ""}</div></div>`);
+  const who = (s) => {
+    const t = teacher(s), pic = t.photo ? `<img src="${esc(t.photo)}" alt="" width="64" height="64">` : `<span aria-hidden="true">${esc(t.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase())}</span>`;
+    return `<div class="ls-who">${pic}<div><strong>${esc(t.name)}</strong>${t.role ? `<em>${esc(t.role)}</em>` : ""}${t.intro ? `<p>${esc(t.intro)}</p>` : ""}</div></div>`;
   };
+  const teacherCard = (s) => block("Your teacher", who(s));
   const day = (ms) => f(ms, { day: "numeric", month: "short" });
   // Closed at first, to keep the card short; the line shows how many classes there are and the dates they run between.
   const schedule = (s) => s.classes && s.classes.length > 1
@@ -40,49 +40,89 @@
 
   // ─── Live Sessions ───────────────────────────────────────────────────────
   async function listPage() {
-    $("learn").innerHTML = `<h2>${esc(L.title)}</h2><p class="sub">${esc(L.text)}</p><div id="ls-list" aria-live="polite"><p class="ls-meta">Loading sessions…</p></div>
+    const loading = `<p class="ls-meta">Loading sessions…</p>`;
+    $("learn").innerHTML = `<nav class="ls-tabs" aria-label="Academy sections"><a href="#webinars">${esc(L.webinars.title)}</a><a href="#classes">${esc(L.classes.title)}</a><a href="#recorded">${esc(S.academy.recordedTitle)}</a></nav>
+      <div id="ls-list"><section class="ls-sec" id="webinars">${loading}</section><section class="ls-sec" id="classes">${loading}</section></div>
       <div id="ls-past"></div>
       <div class="ls-note"><strong>Please note</strong><p>${esc(L.note)}</p></div>`;
     let d;
     try { d = await (await fetch("/api/learn")).json(); if (!d.ok) throw 0; payOnline = !!d.payOnline; }
-    catch { $("ls-list").innerHTML = `<div class="ls-empty"><p>The schedule could not be loaded. Please refresh the page, or ask us on WhatsApp.</p><a class="btn btn-ghost" href="${esc(wa("Hi, when is your next live session?"))}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`; return; }
+    catch { $("webinars").remove(); $("classes").innerHTML = `<div class="ls-empty"><p>The schedule could not be loaded. Please refresh the page, or ask us on WhatsApp.</p><a class="btn btn-ghost" href="${esc(wa("Hi, when is your next live session?"))}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`; return; }
     const now = Date.now(), up = d.sessions.filter((s) => s.end > now), past = d.sessions.filter((s) => s.end <= now).reverse();
-    $("ls-list").innerHTML = up.length ? groups(up)
-      : `<div class="ls-empty"><p>${esc(L.empty)}</p><a class="btn btn-primary" href="${esc(wa("Hi, please tell me when your next live session is scheduled."))}" target="_blank" rel="noopener">Tell me about the next one</a></div>`;
+    section("webinars", up.filter(isWebinar)); section("classes", up.filter((s) => !isWebinar(s)));
+    tick(); setInterval(tick, 1000);
     if (past.length) $("ls-past").innerHTML = `<div class="ls-past"><h3>Past sessions</h3><ul>${past.map((s) => `<li>${esc(s.title)}<span>${f(s.start, { day: "numeric", month: "short", year: "numeric" })}</span></li>`).join("")}</ul></div>`;
     $("ls-list").addEventListener("click", (e) => { const b = e.target.closest("[data-reg]"); if (b) form(up.find((s) => s.id === b.dataset.reg));
       const sh = e.target.closest("[data-share]"); if (sh) share(up.find((s) => s.id === sh.dataset.share));
       const c = e.target.closest("[data-curr]"), s = c && up.find((x) => x.id === c.dataset.curr);
       if (s) window.ProptionCurriculum({ title: s.title, note: full(s), label: payOnline ? "Join this batch" : "Enquire on WhatsApp", href: enquire(s), act: payOnline && s.seatsLeft ? () => form(s) : null }); });
     const c0 = location.hash.slice(1), mine = up.some((s) => s.id === c0) && document.getElementById(c0);   // came from a shared link
-    if (mine) { mine.classList.add("ls-mark"); mine.scrollIntoView({ block: "center" }); }
+    if (mine) { mine.classList.add("ls-mark"); mine.scrollIntoView({ block: "start" }); }
+    else if (c0 === "webinars" || c0 === "classes") $(c0).scrollIntoView();
     else if (c0 === "live" || /^S\d+$/.test(c0)) $("learn").scrollIntoView();
   }
 
-  // Free sessions and paid batches are listed under their own headings.
-  function groups(up) {
-    const free = up.filter((s) => !s.price), paid = up.filter((s) => s.price);
-    const g = (head, list) => (list.length ? `<h3 class="ls-group">${head}</h3>${list.map(row).join("")}` : "");
-    return g(free.every((s) => s.type === "Webinar") ? "Free webinars" : "Free live sessions", free) + g("Live Batch", paid);
+  // Two sections: free webinars, and live classes (paid batches and any other class).
+  const isWebinar = (s) => s.type === "Webinar" && !s.price;
+  function section(id, list) {
+    const T = L[id], main = list.find((s) => s.status === "Open" && s.seatsLeft) || list[0];   // the large one
+    $(id).innerHTML = `<h2>${esc(T.title)}</h2><p class="sub">${esc(T.text)}</p>` + (main ? feature(main) + (list.length > 1 ? `<h3 class="ls-more">${esc(T.more)}</h3><div class="ls-cards">${list.filter((s) => s !== main).map(card).join("")}</div>` : "")
+      : `<div class="ls-empty"><p>${esc(T.empty)}</p><a class="btn btn-primary" href="${esc(wa(T.ask))}" target="_blank" rel="noopener">Tell me about the next one</a></div>`);
+    $(id).querySelectorAll(".ls-thumb img[data-own]").forEach((im) => { im.onerror = () => { im.parentNode.outerHTML = drawn(list.find((s) => s.id === im.dataset.own)); }; });
   }
 
-  function row(s) {
-    const price = s.price ? `₹${s.price.toLocaleString("en-IN")}` : "Free";
-    let act;
-    if (s.status === "Cancelled") act = `<small>This session is cancelled.</small>`;
-    else if (s.status === "Closed") act = `<small>Registration is closed.</small>`;
-    else if (!s.seatsLeft) act = `<small>All seats are taken.</small>`;
-    else if (s.price && payOnline) act = `<button type="button" class="btn btn-primary" data-reg="${esc(s.id)}">Join this batch</button>`;
-    else if (s.price) act = `<a class="btn btn-primary" href="${esc(enquire(s))}" target="_blank" rel="noopener">Enquire on WhatsApp</a>`;
-    else act = `<button type="button" class="btn btn-primary" data-reg="${esc(s.id)}">Register</button>`;
-    if (s.price && s.status === "Open" && window.ProptionCurriculum) act += `<button type="button" class="btn btn-ghost" data-curr="${esc(s.id)}">View curriculum</button>`;
-    if (s.status === "Open") act += `<button type="button" class="ls-share" data-share="${esc(s.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Share</button>`;
+  const kindOf = (s) => (s.price ? "Live batch" : s.type === "Webinar" ? "Live webinar" : "Live class");
+  const range = (s) => `${f(s.start, { weekday: "short", day: "numeric", month: "short" })}, ${s.price ? time(s.start) : `${time(s.start)} to ${time(s.end)}`} IST`;
+
+  // Thumbnail: the image from the sheet, or one drawn from the title. A Google Drive share link works if anyone with the link can view it.
+  function thumb(s) {
+    if (!s.thumb) return drawn(s);
+    const g = /^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/.exec(s.thumb);
+    return `<div class="ls-thumb"><img data-own="${esc(s.id)}" src="${esc(g ? `https://drive.google.com/thumbnail?id=${g[1]}&sz=w1280` : s.thumb)}" alt="" referrerpolicy="no-referrer"></div>`;
+  }
+  function drawn(s) {
+    const t = teacher(s), photo = !isWebinar(s) && t.photo;
+    const art = photo ? `<img src="${esc(s.teacher ? t.photo : t.thumb || t.photo)}" alt="">`
+      : `<svg viewBox="0 0 320 180" preserveAspectRatio="xMaxYMax slice"><path class="b2" d="M176 166L176 150.8 182 143.8 188 134.9 194 124.0 200 111.5 206 98.1 212 84.7 218 72.4 224 62.6 230 56.2 236 54.0 242 56.2 248 62.6 254 72.4 260 84.7 266 98.1 272 111.5 278 124.0 284 134.9 290 143.8 296 150.8V166Z"/><path class="b1" d="M206 166L206 98.1 212 84.7 218 72.4 224 62.6 230 56.2 236 54.0 242 56.2 248 62.6 254 72.4 260 84.7 266 98.1V166Z"/><path class="l" d="M146 164.8 152 163.8 158 162.2 164 159.7 170 156.0 176 150.8 182 143.8 188 134.9 194 124.0 200 111.5 206 98.1 212 84.7 218 72.4 224 62.6 230 56.2 236 54.0 242 56.2 248 62.6 254 72.4 260 84.7 266 98.1 272 111.5 278 124.0 284 134.9 290 143.8 296 150.8 302 156.0 308 159.7 314 162.2 320 163.8"/><path class="d" d="M236 54V166M206 98V166M266 98V166"/><path class="x" d="M146 166H320"/></svg>`;
+    return `<div class="ls-thumb ${photo ? "ph" : "ch"}" aria-hidden="true">${art}<div class="ls-tx"><span>${esc(kindOf(s))}</span><b>${esc(s.title)}</b><i>${f(s.start, { day: "numeric", month: "long" })}, ${time(s.start)} IST</i></div><em>${esc(S.academy.badge)}</em></div>`;
+  }
+
+  function buttons(s) {
+    const curr = s.price && s.status === "Open" && window.ProptionCurriculum ? `<button type="button" class="btn btn-ghost" data-curr="${esc(s.id)}">View curriculum</button>` : "";
+    const share = `<button type="button" class="ls-share" data-share="${esc(s.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Share</button>`;
+    const say = s.status === "Cancelled" ? "This session is cancelled." : s.status !== "Open" ? "Registration is closed." : !s.seatsLeft ? "All seats are taken." : "";
+    const go = say ? `<p class="ls-say">${say}</p>`
+      : s.price && !payOnline ? `<a class="btn btn-primary" href="${esc(enquire(s))}" target="_blank" rel="noopener">Enquire on WhatsApp</a>`
+      : `<button type="button" class="btn btn-primary" data-reg="${esc(s.id)}">${s.price ? "Join this batch" : "Register free"}</button>`;
+    return `<div class="ls-go">${go}${curr}${s.status === "Open" ? share : ""}</div>`;
+  }
+  const price = (s) => (s.price ? `<p class="ls-fee"><b>₹${s.price.toLocaleString("en-IN")}</b> ${esc(L.priceNote)}</p>` : "");
+  const meta = (s) => [`${s.minutes} minutes${s.price ? " a class" : ""}`, s.platform, s.price ? "" : "Free", s.status === "Open" && s.seatsLeft ? `${s.seatsLeft} ${s.seatsLeft === 1 ? "seat" : "seats"} left` : ""].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
+  // Short points become tags; longer ones stay a list.
+  const points = (s) => (!s.learn.length ? "" : s.learn.every((x) => x.length <= 34) ? `<ul class="ls-tags">${s.learn.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : learnList(s));
+
+  function feature(s) {
     const n = S.academy.curriculum.modules.length;
-    return `<article class="ls-row" id="${esc(s.id)}"><div class="ls-date"><span>${f(s.start, { weekday: "short" })}</span><b>${f(s.start, { day: "numeric" })}</b><span>${f(s.start, { month: "short", year: "numeric" })}</span></div>
-      <div class="ls-main"><h4>${esc(s.title)}</h4>
-        ${facts([[s.price ? "First class" : "Time", s.price ? `${time(s.start)} IST` : `${time(s.start)} to ${time(s.end)} IST`], ["Where", s.platform], ...(s.status === "Open" ? [["Seats left", s.seatsLeft]] : [])])}
-        ${s.price ? block("What it covers", `<p>All ${n} modules of the ${esc(S.academy.name)}</p>`) + schedule(s) : ""}${about(s)}${teacherCard(s)}</div>
-      <div class="ls-act"><div class="ls-price">${price}${s.price ? `<small>${esc(L.priceNote)}</small>` : ""}</div>${act}</div></article>`;
+    return `<article class="ls-feat" id="${esc(s.id)}"><div class="ls-left">${thumb(s)}${s.price ? schedule(s) : ""}</div>
+      <div class="ls-info"><p class="ls-when"><span>Next ${kindOf(s).toLowerCase()}</span>${range(s)}</p>
+        <h3>${esc(s.title)}</h3>
+        ${s.summary ? `<p class="ls-sum">${esc(s.summary)}</p>` : s.price ? `<p class="ls-sum">All ${n} modules of the ${esc(S.academy.name)}, taught live.</p>` : ""}${points(s)}
+        ${who(s)}
+        ${s.status === "Open" ? `<div class="ls-count" data-start="${s.start}"><p>Starts in</p><div>${["Days", "Hours", "Min", "Sec"].map((x) => `<span><b>00</b>${x}</span>`).join("")}</div></div>` : ""}
+        ${price(s)}${buttons(s)}<p class="ls-bits">${meta(s)}</p></div></article>`;
+  }
+  function card(s) {
+    return `<article class="ls-card" id="${esc(s.id)}">${thumb(s)}<div><p class="ls-when">${range(s)}</p><h3>${esc(s.title)}</h3><p class="ls-by">With ${esc(teacher(s).name)}</p>${s.summary ? `<p class="ls-sum">${esc(s.summary)}</p>` : ""}${s.price ? schedule(s) : points(s)}${price(s)}${buttons(s)}<p class="ls-bits">${meta(s)}</p></div></article>`;
+  }
+
+  // Countdown on the large sessions
+  function tick() {
+    document.querySelectorAll(".ls-count").forEach((el) => {
+      const left = Math.floor((el.dataset.start - Date.now()) / 1000);
+      if (left <= 0) { el.innerHTML = "<p>Started</p>"; el.className = "ls-count on"; return; }
+      const v = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
+      el.querySelectorAll("b").forEach((b, i) => { b.textContent = String(v[i]).padStart(2, "0"); });
+    });
   }
 
   // Share pop-up. The link opens this session on the Academy page; it is never the meeting link.

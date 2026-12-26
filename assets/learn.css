@@ -1,18 +1,6 @@
-/* Live Sessions page and a student's own session page. Colours come from styles.css. */
-.ls-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) 210px; gap: 32px; padding: 32px 0; border-top: 1px solid var(--line-2); align-items: start; }
-.ls-row:last-child { border-bottom: 1px solid var(--line-2); }
-.ls-date { text-align: center; background: var(--bg-2); border-radius: 14px; padding: 14px 8px; line-height: 1.25; }
-.ls-date b { display: block; font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.15; }
-.ls-date span { font-size: 14px; color: var(--muted); }
-.ls-row h3, .ls-page h1 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
-.ls-row h3 { font-size: 23px; line-height: 1.25; margin: 0 0 6px; }
+.ls-page h1 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
 .ls-meta { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
-.ls-row p.ls-sum { margin: 0 0 12px; color: var(--text-2); max-width: 62ch; }
 .ls-learn { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 15px; } .ls-learn li { padding: 2px 0; }
-.ls-act { display: grid; gap: 8px; justify-items: stretch; text-align: center; }
-.ls-act .btn { justify-content: center; }
-.ls-price { font-family: var(--display); font-size: 24px; font-weight: 600; }
-.ls-act small { color: var(--muted); font-size: 14px; }
 .ls-empty { border-block: 1px solid var(--line-2); padding: 40px 0; } .ls-empty p { margin: 0 0 18px; color: var(--text-2); max-width: 60ch; }
 .ls-past { margin-top: 56px; } .ls-past h3 { font-family: var(--display); font-size: 21px; font-weight: 600; margin: 0 0 10px; }
 .ls-past ul { list-style: none; margin: 0; padding: 0; }
@@ -33,48 +21,31 @@
 .ls-join { background: var(--bg-2); border-radius: var(--radius); padding: 28px; margin: 28px 0; }
 .ls-join p { margin: 0 0 18px; font-size: 18px; } .ls-join small { display: block; margin-top: 14px; color: var(--muted); font-size: 14px; }
 .ls-links { display: flex; flex-wrap: wrap; gap: 12px; }
-@media (max-width: 900px) { .ls-row { grid-template-columns: 84px minmax(0, 1fr); gap: 20px; } .ls-act { grid-column: 2; justify-items: start; text-align: left; } }
 @media (max-width: 600px) {
-  .ls-row { gap: 16px; grid-template-columns: 1fr; } .ls-act { grid-column: 1; justify-items: stretch; }
-  .ls-date { display: flex; gap: 8px; align-items: baseline; text-align: left; padding: 8px 14px; justify-self: start; } .ls-date b { font-size: 20px; }
     .ls-past li { flex-direction: column; gap: 0; }
 }
 /* Academy page: live sessions, then the recorded course */
 .ac-part { margin-top: 88px; scroll-margin-top: 84px; } .ac-part + .product { margin-top: 0; }
 #academy .ac-part h2 { font-size: clamp(26px, 3.2vw, 36px); margin: 0 0 10px; } .ac-part .sub { margin-bottom: 32px; }
 @media (max-width: 600px) { .ac-part { margin-top: 60px; } }
-.ls-all { margin: 0 0 10px; font-weight: 600; color: var(--text); }
-.ls-price small { display: block; font-family: var(--font); font-weight: 400; }
 .ls-past li a { color: var(--accent); text-decoration: underline; }
 .ls-share { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: none; border: 0; padding: 8px; font: 500 15px var(--font); color: var(--accent); cursor: pointer; }
 .ls-share:hover { text-decoration: underline; } .ls-share svg { width: 16px; height: 16px; }
 .ls-to { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
 .ls-msg { display: grid; gap: 6px; font-weight: 500; font-size: 15px; margin-bottom: 16px; } .ls-msg textarea { font: 400 15px/1.5 var(--font); color: var(--text); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; padding: 12px 14px; resize: none; width: 100%; }
 .ls-msg + .ls-links + .ls-meta { margin: 12px 0 0; min-height: 1.6em; }
-.ls-row { scroll-margin: 90px 0; } .ls-mark .ls-date { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 900px) { .ls-share { padding-left: 0; } } @media (max-width: 600px) { .ls-share { padding: 10px; } }
-
 /* ─── Levels on the Academy page: section heading → group heading → session title → sub-heading → text ─── */
 #academy .ac-part h2 { font-size: clamp(30px, 3.6vw, 42px); margin-bottom: 12px; } .ac-part .sub { font-size: 17px; margin-bottom: 8px; }
-#learn.ac-part { position: relative; margin-top: 72px; padding: 72px 0; } #learn.ac-part::before { content: ""; position: absolute; inset: 0 -100vw; background: var(--bg-2); z-index: -1; }
+#learn.ac-part { position: relative; margin-top: 72px; padding: 72px 0; } 
 #recorded.ac-part { margin-top: 80px; } #recorded .sub { margin-bottom: 32px; }
 #academy .product h3, #academy .mentor-body h3 { font-size: 27px; line-height: 1.25; }
-#academy .ls-group { font: 600 20px/1.3 var(--display); color: var(--accent); margin: 44px 0 16px; }
-.ls-row, .ls-row:last-child { grid-template-columns: 104px minmax(0, 1fr) 226px; background: var(--card); border: 1px solid var(--line-2); border-radius: 18px; padding: 32px; margin: 0 0 16px; }
-.ls-row h4 { font: 600 25px/1.25 var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
-.ls-facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 18px 0 0; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
-.ls-facts dt { font-size: 14px; color: var(--muted); } .ls-facts dd { margin: 2px 0 0; font-weight: 600; font-size: 16px; }
 .ls-block { margin-top: 20px; } .ls-block h5 { font: 600 16px/1.4 var(--font); color: var(--text); margin: 0 0 4px; } .ls-block p, .ls-block .ls-learn { margin: 0; color: var(--text-2); font-size: 16px; max-width: 60ch; }
-.ls-act { align-self: stretch; align-content: start; border-left: 1px solid var(--line); padding-left: 32px; } .ls-price { font-size: 28px; margin-bottom: 8px; line-height: 1.25; }
 .ls-note { margin-top: 36px; font-size: 14px; color: var(--muted); max-width: 84ch; } .ls-note strong { color: var(--text-2); font-weight: 600; } .ls-note p { margin: 2px 0 0; }
 #learn .ls-empty { margin-top: 32px; } #learn .ls-past { margin-top: 44px; }
 .ls-page .ls-block { margin-top: 28px; } .ls-page .ls-block h5 { font-size: 18px; }
-@media (max-width: 900px) { .ls-row, .ls-row:last-child { grid-template-columns: 84px minmax(0, 1fr); padding: 26px; } .ls-act { border-left: 0; padding: 20px 0 0; border-top: 1px solid var(--line); } }
-@media (max-width: 600px) {
-  .ls-row, .ls-row:last-child { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; gap: 16px; } .ls-row h4 { font-size: 22px; } .ls-date { background: var(--bg-2); }
-  .ls-facts { gap: 14px 28px; } #learn.ac-part { margin-top: 48px; padding: 52px 0; } #recorded.ac-part { margin-top: 56px; } #academy .ls-group { margin-top: 34px; }
-}
-.ls-act .btn { padding-inline: 14px; white-space: nowrap; } @media (min-width: 601px) and (max-width: 900px) { .ls-act .btn { padding-inline: 24px; } }
+@media (max-width: 600px) { #learn.ac-part { margin-top: 48px; padding: 52px 0; } #recorded.ac-part { margin-top: 56px; }
+} 
 /* Teacher introduction and class dates */
 .ls-who { display: flex; gap: 16px; align-items: flex-start; margin-top: 10px; } .ls-who img, .ls-who > span { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
 .ls-who > span { display: grid; place-items: center; background: var(--bg-2); color: var(--accent); font: 600 20px var(--display); }
@@ -86,3 +57,34 @@
 .ls-drop summary::-webkit-details-marker { display: none; } .ls-drop summary b { display: block; font-weight: 600; color: var(--text); } .ls-drop summary span span { color: var(--text-2); }
 .ls-drop summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; } .ls-drop svg { width: 20px; height: 20px; flex: none; color: var(--accent); transition: transform .2s; } .ls-drop[open] svg { transform: rotate(180deg); }
 .ls-drop .ls-days { margin: 0; border-top: 1px solid var(--line); } .ls-block.ls-drop p.ls-hint { margin: 4px 0 14px; } @media (prefers-reduced-motion: reduce) { .ls-drop svg { transition: none; } }
+
+/* ─── Webinars and Live classes: a large next session (thumbnail left, details right), then smaller cards ─── */
+#learn.ac-part { margin-top: 56px; padding: 0; } #recorded.ac-part { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--line-2); }
+.ls-tabs { display: flex; gap: 32px; overflow-x: auto; border-bottom: 1px solid var(--line-2); } .ls-tabs a { padding: 12px 0; font-weight: 500; color: var(--text-2); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; } .ls-tabs a:hover { color: var(--accent); border-color: var(--accent); }
+.ls-sec { position: relative; padding: 72px 0; scroll-margin-top: 56px; } #webinars::before { content: ""; position: absolute; inset: 0 -100vw; background: var(--bg-2); z-index: -1; }
+#academy .ls-sec .sub { margin-bottom: 36px; max-width: 62ch; }
+.ls-feat { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: start; scroll-margin-top: 96px; } #webinars .ls-feat { align-items: center; }
+.ls-left { display: grid; gap: 16px; } .ls-left .ls-block { margin: 0; background: var(--card); }
+.ls-info h3, .ls-card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; } .ls-info h3 { font-size: clamp(28px, 3.3vw, 40px); line-height: 1.15; margin: 0 0 14px; }
+.ls-when { margin: 0 0 16px; font-weight: 600; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } .ls-when span { color: #0b6e4f; background: rgba(11, 110, 79, .1); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.ls-sum { margin: 0 0 16px; color: var(--text-2); max-width: 56ch; } .ls-info .ls-learn { margin-bottom: 16px; }
+.ls-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; } .ls-tags li { background: #eaf0ff; color: var(--accent); border-radius: 999px; padding: 5px 13px; font-size: 14px; font-weight: 500; }
+.ls-info .ls-who { margin: 22px 0; } .ls-info .ls-who p { margin: 4px 0 0; color: var(--text-2); font-size: 15px; }
+.ls-count { margin: 0 0 22px; } .ls-count p { margin: 0 0 6px; font-size: 14px; color: var(--muted); } .ls-count div { display: flex; gap: 10px; } .ls-count.on p { font-weight: 600; color: #0b6e4f; margin: 0; }
+.ls-count span { width: 76px; text-align: center; background: var(--card); border: 1px solid var(--line-2); border-radius: 12px; padding: 8px 0 7px; font-size: 13px; color: var(--muted); } .ls-count b { display: block; font: 600 27px/1.2 var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
+.ls-fee { margin: 0 0 14px; color: var(--muted); font-size: 15px; } .ls-fee b { font: 600 30px/1.2 var(--display); color: var(--text); margin-right: 6px; }
+.ls-go { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; } .ls-say { margin: 0; font-weight: 600; } .ls-bits { margin: 14px 0 0; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.ls-more { font: 600 22px/1.3 var(--display); margin: 56px 0 18px; } .ls-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; }
+.ls-card { background: var(--card); border: 1px solid var(--line-2); border-radius: 18px; overflow: hidden; scroll-margin-top: 96px; } .ls-card > div:last-child { padding: 20px 22px 22px; } .ls-card .ls-thumb { border-radius: 0; }
+.ls-card h3 { font-size: 21px; line-height: 1.3; margin: 0 0 6px; } .ls-card .ls-when { margin-bottom: 8px; font-size: 14px; color: var(--text-2); } .ls-by { margin: 0 0 14px; color: var(--muted); font-size: 15px; } .ls-card .ls-fee b { font-size: 24px; } .ls-card .ls-block { margin: 0 0 16px; }
+.ls-mark .ls-thumb { outline: 3px solid var(--accent); outline-offset: 4px; }
+/* Thumbnail, always 16:9. Text sizes follow its width. */
+.ls-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #0d1b3e; color: #fff; container-type: inline-size; } .ls-thumb > img, .ls-thumb > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ls-tx { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 6.2cqw 6cqw; } .ls-tx span { font: 600 3cqw/1 var(--font); background: #0f8f63; border-radius: 99px; padding: 1.5cqw 2.7cqw; }
+.ls-tx b { font: 600 7.2cqw/1.12 var(--display); letter-spacing: -0.02em; margin: auto 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: .4cqw; } .ls-tx i { font: 500 3.3cqw/1.2 var(--font); color: #cbd6f2; }
+.ls-thumb em { position: absolute; font: 600 2.7cqw/1 var(--font); color: #cbd6f2; }
+.ls-thumb.ch .ls-tx b { max-width: 50cqw; font-size: 6.6cqw; } .ls-thumb.ch svg { -webkit-mask: linear-gradient(90deg, transparent 44%, #000 62%); mask: linear-gradient(90deg, transparent 44%, #000 62%); } .ls-thumb.ch em { right: 6cqw; top: 7.6cqw; } .ls-thumb .b2 { fill: #15306a; } .ls-thumb .b1 { fill: #0f5a55; } .ls-thumb .l { fill: none; stroke: #37d399; stroke-width: 2; } .ls-thumb .d { stroke: #37d399; stroke-opacity: .45; stroke-dasharray: 3 3; } .ls-thumb .x { stroke: #5b6f9f; } .ls-thumb svg { opacity: .85; }
+.ls-thumb.ph > img { left: 52%; width: 48%; object-position: 15% 0; } .ls-thumb.ph .ls-tx { right: 48%; padding-right: 3cqw; border-right: 1.1cqw solid #0f8f63; } .ls-thumb.ph .ls-tx b { font-size: 6.6cqw; } .ls-thumb.ph em { display: none; }
+@media (max-width: 900px) { .ls-feat { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ls-left { max-width: 640px; } }
+@media (max-width: 600px) { #learn.ac-part { padding: 0; margin-top: 40px; } .ls-tabs { gap: 24px; } .ls-sec { padding: 48px 0; } #recorded.ac-part { margin-top: 48px; padding-top: 48px; } .ls-count span { width: auto; flex: 1; } .ls-go .btn { flex: 1 1 100%; justify-content: center; } .ls-go .ls-share { margin: 0 auto; } .ls-cards { grid-template-columns: minmax(0, 1fr); } }
+.ls-card .ls-learn { margin-bottom: 16px; }
