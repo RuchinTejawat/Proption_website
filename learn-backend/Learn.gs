@@ -11,10 +11,12 @@ const TZ = 'Asia/Kolkata';
 
 const S_TAB = 'Sessions', R_TAB = 'Registrations', D_TAB = 'Class days';
 const S_COLS = ['ID', 'Status', 'Type', 'Title', 'Summary', 'What you will learn (one per line)', 'Date', 'Start time (IST)',
-  'Minutes', 'Platform', 'Meeting link', 'Price', 'Seats', 'Recording link', 'Notes link', 'Registered'];
+  'Minutes', 'Platform', 'Meeting link', 'Price', 'Seats', 'Recording link', 'Notes link', 'Registered', 'Taught by', 'About the teacher'];
+const S_REG = S_COLS.indexOf('Registered') + 1;
 const R_COLS = ['Registered at', 'Session ID', 'Session', 'Name', 'Email', 'WhatsApp', 'Wants updates', 'Reg ID', 'Status',
   'Confirmation sent', '1-day reminder', '1-hour reminder', 'Clicked Join', 'Amount paid', 'Payment ID', 'Order ID', 'Later class reminders'];
 // One row for every class of a batch AFTER the first one. Add rows whenever a date is decided.
+// A row with the same date and time as the first class only gives that class its topic.
 const D_COLS = ['Session ID', 'Date', 'Start time (IST)', 'Minutes', 'Topic', 'Recording link'];
 const HOLD = 15 * 60000;   // a seat is kept this long while someone is paying
 const R = { at: 0, sid: 1, session: 2, name: 3, email: 4, phone: 5, updates: 6, id: 7, status: 8, confirm: 9, day: 10, hour: 11, joined: 12, amount: 13, pay: 14, order: 15, log: 16 };
@@ -102,11 +104,12 @@ function readSessions_() {
       platform: String(v[9]).trim() || 'Google Meet', link: String(v[10]).trim(),
       price: price, seats: Number(v[12]) || (price ? 25 : 100),
       recording: String(v[13]).trim(), notes: String(v[14]).trim(),
+      teacher: String(v[16]).trim(), teacherIntro: String(v[17]).trim(),   // empty = the usual teacher, set on the website
     });
   });
   const days = classDays_();
   out.forEach((s) => {
-    const first = s.start ? [{ start: s.start, end: s.end, minutes: s.minutes, topic: '', recording: s.recording, main: true }] : [];
+    const first = s.start ? [{ start: s.start, end: s.end, minutes: s.minutes, topic: (days.filter((d) => d.sid === s.id && d.start === s.start)[0] || {}).topic || '', recording: s.recording, main: true }] : [];
     s.classes = first.concat(days.filter((d) => d.sid === s.id && d.start !== s.start)).sort((a, b) => a.start - b.start);
   });
   return out;
@@ -178,7 +181,7 @@ function register_(b) {
       row = sh.getLastRow() + 1;
       if (row > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 200);
       sh.getRange(row, 1, 1, reg.length).setValues([reg]);
-      sheet_(S_TAB).getRange(session.row, S_COLS.length).setValue(mine.filter((x) => String(x.r[R.status]) === 'Registered').length + (paid ? 0 : 1));
+      sheet_(S_TAB).getRange(session.row, S_REG).setValue(mine.filter((x) => String(x.r[R.status]) === 'Registered').length + (paid ? 0 : 1));
     }
     SpreadsheetApp.flush();
     if (paid && !again) return { ok: true, pay: { regId: reg[R.id], sessionId: session.id, amount: session.price, title: session.title } };
@@ -211,7 +214,7 @@ function paid_(b) {
         sh.getRange(row, R.status + 1).setValue('Registered');
         sh.getRange(row, R.amount + 1, 1, 3).setValues([[Number(b.amount), pid, String(b.orderId)]]);
         const n = all.filter((r) => String(r[R.sid]) === String(reg[R.sid]) && String(r[R.status]) === 'Registered').length;
-        if (session) sheet_(S_TAB).getRange(session.row, S_COLS.length).setValue(n);
+        if (session) sheet_(S_TAB).getRange(session.row, S_REG).setValue(n);
       } else sh.getRange(row, R.pay + 1).setValue((had ? had + ', ' : '') + pid + ' (' + status + ' already: CHECK AND REFUND)');
       SpreadsheetApp.flush();
     }
@@ -266,7 +269,7 @@ function addTyped_() {
       if (!r[R.updates]) r[R.updates] = 'No';
       sh.getRange(row, 1, 1, R.status + 1).setValues([r.slice(0, R.status + 1).map((v) => (typeof v === 'string' ? safe_(v) : v))]);
       const n = all.filter((x) => String(x[R.sid]) === s.id && String(x[R.status]) === 'Registered').length;
-      sheet_(S_TAB).getRange(s.row, S_COLS.length).setValue(n);
+      sheet_(S_TAB).getRange(s.row, S_REG).setValue(n);
       send.push([s, r, row]);
     });
     SpreadsheetApp.flush();

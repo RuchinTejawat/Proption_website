@@ -129,6 +129,7 @@ Sessions and registrations live in a **separate private Google Sheet**. Do not u
 - A session with a price is a **live batch**: Price 25000 (including GST), Seats 25, Date = first class, one Meeting link for the whole batch.
   Add a row in `Class days` for every later class (Session ID, date, time). Students see it on their page and get reminders.
   Set Status to `Closed` to stop sales early and `Completed` when the batch ends.
+- **Teacher**: leave `Taught by` empty for the first person in `site.config.js` → `learn.teachers`. Type another listed name to use that person. For a guest, type the name and fill in `About the teacher`.
 - After the session, paste a Recording link; registered students see it on their page.
 - To cancel one student's seat, set Status to `Cancelled` in the `Registrations` tab.
 

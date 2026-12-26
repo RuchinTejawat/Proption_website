@@ -10,6 +10,8 @@ export async function onRequestGet(context) {
     const list = sessions.filter((s) => s.end > now || (s.status !== "Cancelled" && (!s.price || s.status === "Completed") && now - s.end < 90 * 86400000)).map((s) => ({
       id: s.id, type: s.type, title: s.title, summary: s.summary, learn: s.learn, start: s.start, end: s.end, minutes: s.minutes,
       platform: s.platform, price: s.price, seatsLeft: Math.max(0, s.seats - s.registered), status: s.status, recorded: !!s.recording,
+      teacher: s.teacher || "", teacherIntro: s.teacherIntro || "",
+      classes: s.price ? (s.classes || []).map((c) => ({ start: c.start, topic: c.topic })) : [],   // the batch's class dates, never its links
     })).sort((a, b) => a.start - b.start);
     return json({ ok: true, payOnline, sessions: list }, 200, "public, max-age=30");
   } catch (e) {

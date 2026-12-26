@@ -170,10 +170,19 @@ window.SITE = {
   // The sessions themselves come from the private "Learn" Google Sheet (see README).
   learn: {
     title: "Live webinars and classes",
-    text: "Taught live by Ruchin Tejawat on Google Meet or Zoom. Register here, and your personal page and email will take you into the session.",
+    text: "Taught live on Google Meet or Zoom. Register here, and your personal page and email will take you into the session.",
     empty: "No live session is scheduled right now. Message us on WhatsApp and we will tell you when the next one opens.",
     priceNote: "including GST",
     batchText: "Shared as the batch goes on. One link works for every class.",
+    scheduleNote: "One link works for every class.",   // shown under the class dates, once more than one is in the sheet
+    // Who teaches. The first person is used when "Taught by" is empty in the Sessions tab.
+    // To use another person listed here, type their name in "Taught by". For a guest, also fill in "About the teacher".
+    teachers: [
+      { name: "Ruchin Tejawat", photo: "assets/team/ruchin.jpg", role: "Founder, Proption Fintech",
+        intro: "IIT Kanpur alumnus and former Research Associate at IIM Udaipur, with 15 years in live markets. He designs and trades rules-based options systems." },
+      { name: "Kishore Kumar", photo: "assets/team/kishore-kumar.jpg", role: "Senior Software Engineer, Proption Fintech",
+        intro: "Over 15 years of building automated trading systems, with earlier work at Wipro and Honeywell. He specialises in broker APIs and trade execution." },
+    ],
     note: "Sessions are for education only. Examples use market data that is at least 30 days old. We do not give buy or sell recommendations, and nothing taught here is investment advice. Options trading carries a high risk of loss.",
   },
 

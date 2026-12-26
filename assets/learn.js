@@ -17,6 +17,21 @@
   const learnList = (s) => (s.learn.length ? `<ul class="ls-learn">${s.learn.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
   const about = (s) => (s.summary ? block("About this session", `<p>${esc(s.summary)}</p>`) : "") + (s.learn.length ? block("What you will learn", learnList(s)) : "");
 
+  // Who teaches: the name in the sheet, or the first teacher in site.config.js. A guest without a photo gets initials.
+  const teacher = (s) => {
+    const known = s.teacher ? L.teachers.find((t) => t.name.toLowerCase() === s.teacher.toLowerCase()) : L.teachers[0];
+    const t = { ...(known || { name: s.teacher }) };
+    if (s.teacherIntro) t.intro = s.teacherIntro;
+    return t;
+  };
+  const teacherCard = (s) => {
+    const t = teacher(s), pic = t.photo ? `<img src="${esc(t.photo)}" alt="" width="64" height="64" loading="lazy">` : `<span aria-hidden="true">${esc(t.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase())}</span>`;
+    return block("Your teacher", `<div class="ls-who">${pic}<div><strong>${esc(t.name)}</strong>${t.role ? `<em>${esc(t.role)}</em>` : ""}${t.intro ? `<p>${esc(t.intro)}</p>` : ""}</div></div>`);
+  };
+  const schedule = (s) => s.classes && s.classes.length > 1
+    ? block("Class schedule", `<ol class="ls-days">${s.classes.map((c, i) => `<li><span>${f(c.start, { weekday: "short", day: "numeric", month: "short" })}, ${time(c.start)}</span><b>${esc(c.topic || (i ? `Class ${i + 1}` : "First class"))}</b></li>`).join("")}</ol><p class="ls-hint">${esc(L.scheduleNote)}</p>`)
+    : block("Class dates", `<p>${esc(L.batchText)}</p>`);
+
   let payOnline = false;
   if ($("learn")) listPage();
   if ($("mysession")) { sessionPage(); addEventListener("hashchange", () => location.reload()); }
@@ -64,7 +79,7 @@
     return `<article class="ls-row" id="${esc(s.id)}"><div class="ls-date"><span>${f(s.start, { weekday: "short" })}</span><b>${f(s.start, { day: "numeric" })}</b><span>${f(s.start, { month: "short", year: "numeric" })}</span></div>
       <div class="ls-main"><h4>${esc(s.title)}</h4>
         ${facts([[s.price ? "First class" : "Time", s.price ? `${time(s.start)} IST` : `${time(s.start)} to ${time(s.end)} IST`], ["Where", s.platform], ...(s.status === "Open" ? [["Seats left", s.seatsLeft]] : [])])}
-        ${s.price ? block("What it covers", `<p>All ${n} modules of the ${esc(S.academy.name)}</p>`) + block("Class dates", `<p>${esc(L.batchText)}</p>`) : ""}${about(s)}</div>
+        ${s.price ? block("What it covers", `<p>All ${n} modules of the ${esc(S.academy.name)}</p>`) + schedule(s) : ""}${about(s)}${teacherCard(s)}</div>
       <div class="ls-act"><div class="ls-price">${price}${s.price ? `<small>${esc(L.priceNote)}</small>` : ""}</div>${act}</div></article>`;
   }
 
@@ -73,7 +88,7 @@
     const url = `${location.origin}/live/${s.id}`, kind = s.price ? "Live batch" : s.type === "Webinar" ? "Free live webinar" : "Free live class";
     const day = f(s.start, { weekday: "long", day: "numeric", month: "long" }), call = s.price ? "Details and enrolment" : "Register free";
     // Title, details and link are separate paragraphs. WhatsApp shows *text* as bold.
-    const lines = (b) => `${b(s.title)}\n${kind} by ${S.academy.badge}\n\n${b(s.price ? "Starts:" : "Date:")} ${day}\n${b("Time:")} ${time(s.start)} IST\n${b("Where:")} ${s.platform}\n${b("Fee:")} ${s.price ? `₹${s.price.toLocaleString("en-IN")} ${L.priceNote}` : "Free"}\n\n${b(call + ":")}\n`;
+    const lines = (b) => `${b(s.title)}\n${kind} with ${teacher(s).name}, ${S.academy.badge}\n\n${b(s.price ? "Starts:" : "Date:")} ${day}\n${b("Time:")} ${time(s.start)} IST\n${b("Where:")} ${s.platform}\n${b("Fee:")} ${s.price ? `₹${s.price.toLocaleString("en-IN")} ${L.priceNote}` : "Free"}\n\n${b(call + ":")}\n`;
     const msg = lines((x) => x), bold = lines((x) => `*${x.replace(/\*/g, "")}*`);
     const e = encodeURIComponent, dlg = document.createElement("dialog");
     const to = [["WhatsApp", `https://wa.me/?text=${e(bold + url)}`], ["Telegram", `https://t.me/share/url?url=${e(url)}&text=${e(msg.replace(/\n\n[^\n]*\n$/, ""))}`],
@@ -176,7 +191,7 @@
     document.title = `${s.title} — Proption Fintech`;
     box.innerHTML = `<span class="badge">You are registered</span><h1>${esc(s.title)}</h1><p class="ls-meta" id="ls-when"></p>
       <div class="ls-join" id="ls-join" aria-live="polite"></div>
-      ${about(s)}<div id="ls-classes"></div><div class="ls-note"><strong>Please note</strong><p>${esc(L.note)}</p></div>`;
+      ${about(s)}${teacherCard(s)}<div id="ls-classes"></div><div class="ls-note"><strong>Please note</strong><p>${esc(L.note)}</p></div>`;
     draw();
     function draw() {
       clearTimeout(timer);

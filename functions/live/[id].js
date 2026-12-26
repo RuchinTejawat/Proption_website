@@ -14,7 +14,7 @@ export async function onRequestGet(context) {
   if (!s) return Response.redirect(origin + "/academy#live", 302);
   const when = new Date(s.start).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }).replace(/\b(am|pm)\b/, (x) => x.toUpperCase()) + " IST";
   const title = `${s.title} | ${s.price ? "Live batch" : s.type === "Webinar" ? "Free live webinar" : "Free live class"}`;
-  const text = `${s.price ? "Starts " : ""}${when} on ${s.platform}. ${s.price ? `All 6 modules, taught live. ₹${s.price.toLocaleString("en-IN")} including GST.` : "Register free on proption.in."}`;
+  const text = `${s.price ? "Starts " : ""}${when} on ${s.platform}, with ${s.teacher || "Ruchin Tejawat"}. ${s.price ? `All 6 modules, taught live. ₹${s.price.toLocaleString("en-IN")} including GST.` : "Register free on proption.in."}`;
   const to = `/academy#${s.id}`, url = `${origin}/live/${s.id}`;
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(text)}">

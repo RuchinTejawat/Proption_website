@@ -25,7 +25,7 @@ export async function onRequestPost(context) {
     const at = c || classes[classes.length - 1];
     return json({
       ok: true, state, now, opensAt: at.start - JOIN_EARLY, batch: s.price > 0,
-      session: { id: s.id, type: s.type, title: s.title, summary: s.summary, learn: s.learn, start: at.start, end: at.end, minutes: at.minutes, platform: s.platform },
+      session: { id: s.id, type: s.type, title: s.title, summary: s.summary, learn: s.learn, teacher: s.teacher || "", teacherIntro: s.teacherIntro || "", start: at.start, end: at.end, minutes: at.minutes, platform: s.platform },
       classes: classes.map((x) => ({ start: x.start, end: x.end, topic: x.topic, recording: x.end < now ? webUrl(x.recording) : null })),
       recording: state === "over" ? webUrl(at.recording) : null, notes: webUrl(s.notes),
     });
