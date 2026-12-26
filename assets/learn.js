@@ -28,8 +28,10 @@
     const t = teacher(s), pic = t.photo ? `<img src="${esc(t.photo)}" alt="" width="64" height="64" loading="lazy">` : `<span aria-hidden="true">${esc(t.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase())}</span>`;
     return block("Your teacher", `<div class="ls-who">${pic}<div><strong>${esc(t.name)}</strong>${t.role ? `<em>${esc(t.role)}</em>` : ""}${t.intro ? `<p>${esc(t.intro)}</p>` : ""}</div></div>`);
   };
+  const day = (ms) => f(ms, { day: "numeric", month: "short" });
+  // Closed at first, to keep the card short; the line shows how many classes there are and the dates they run between.
   const schedule = (s) => s.classes && s.classes.length > 1
-    ? block("Class schedule", `<ol class="ls-days">${s.classes.map((c, i) => `<li><span>${f(c.start, { weekday: "short", day: "numeric", month: "short" })}, ${time(c.start)}</span><b>${esc(c.topic || (i ? `Class ${i + 1}` : "First class"))}</b></li>`).join("")}</ol><p class="ls-hint">${esc(L.scheduleNote)}</p>`)
+    ? `<details class="ls-block ls-drop"><summary><span><b>Class schedule</b><span>${s.classes.length} classes, ${day(s.classes[0].start)} to ${day(s.classes[s.classes.length - 1].start)}</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="ls-days">${s.classes.map((c, i) => `<li><span>${f(c.start, { weekday: "short", day: "numeric", month: "short" })}, ${time(c.start)}</span><b>${esc(c.topic || (i ? `Class ${i + 1}` : "First class"))}</b></li>`).join("")}</ol><p class="ls-hint">${esc(L.scheduleNote)}</p></details>`
     : block("Class dates", `<p>${esc(L.batchText)}</p>`);
 
   let payOnline = false;
