@@ -169,6 +169,9 @@ window.SITE = {
   // ─── Live sessions, shown on the Academy page (proption.in/academy) ──
   // The sessions themselves come from the private "Learn" Google Sheet (see README).
   learn: {
+    title: "Live webinars and classes",
+    text: "Taught live on Google Meet or Zoom. Register here, and your personal page and email will take you into the session.",
+    empty: "No live session is scheduled right now. Message us on WhatsApp and we will tell you when the next one opens.",
     webinars: {
       title: "Webinars", more: "More webinars",
       text: "Free live sessions, one topic at a time. Register here, and your personal page and email will take you into the session.",
