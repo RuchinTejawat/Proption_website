@@ -60,7 +60,7 @@
 
 /* ─── Webinars and Live classes: a large next session (thumbnail left, details right), then smaller cards ─── */
 #learn.ac-part { margin-top: 56px; padding: 0; } #recorded.ac-part { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--line-2); }
-.ls-tabs { display: flex; gap: 32px; overflow-x: auto; border-bottom: 1px solid var(--line-2); } .ls-tabs a { padding: 12px 0; font-weight: 500; color: var(--text-2); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; } .ls-tabs a:hover { color: var(--accent); border-color: var(--accent); }
+.ls-tabs { display: flex; gap: 32px; overflow: auto hidden; scrollbar-width: none; border-bottom: 1px solid var(--line-2); } .ls-tabs a { padding: 12px 0; font-weight: 500; color: var(--text-2); white-space: nowrap; border-bottom: 2px solid transparent; } .ls-tabs a:hover { color: var(--accent); border-color: var(--accent); }
 .ls-sec { position: relative; padding: 72px 0; scroll-margin-top: 56px; } #webinars::before { content: ""; position: absolute; inset: 0 -100vw; background: var(--bg-2); z-index: -1; }
 #academy .ls-sec .sub { margin-bottom: 36px; max-width: 62ch; }
 .ls-feat { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: start; scroll-margin-top: 96px; } #webinars .ls-feat { align-items: center; }
