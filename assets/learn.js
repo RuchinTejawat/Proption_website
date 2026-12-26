@@ -61,7 +61,7 @@
   function groups(up) {
     const free = up.filter((s) => !s.price), paid = up.filter((s) => s.price);
     const g = (head, list) => (list.length ? `<h3 class="ls-group">${head}</h3>${list.map(row).join("")}` : "");
-    return g(free.every((s) => s.type === "Webinar") ? "Free webinars" : "Free live sessions", free) + g("Paid live batches", paid);
+    return g(free.every((s) => s.type === "Webinar") ? "Free webinars" : "Free live sessions", free) + g("Live Batch", paid);
   }
 
   function row(s) {
