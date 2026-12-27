@@ -25,9 +25,6 @@
     .ls-past li { flex-direction: column; gap: 0; }
 }
 /* Academy page: live sessions, then the recorded course */
-.ac-part { margin-top: 88px; scroll-margin-top: 84px; } .ac-part + .product { margin-top: 0; }
-#academy .ac-part h2 { font-size: clamp(26px, 3.2vw, 36px); margin: 0 0 10px; } .ac-part .sub { margin-bottom: 32px; }
-@media (max-width: 600px) { .ac-part { margin-top: 60px; } }
 .ls-past li a { color: var(--accent); text-decoration: underline; }
 .ls-share { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: none; border: 0; padding: 8px; font: 500 15px var(--font); color: var(--accent); cursor: pointer; }
 .ls-share:hover { text-decoration: underline; } .ls-share svg { width: 16px; height: 16px; }
@@ -36,16 +33,10 @@
 .ls-msg + .ls-links + .ls-meta { margin: 12px 0 0; min-height: 1.6em; }
 @media (max-width: 900px) { .ls-share { padding-left: 0; } } @media (max-width: 600px) { .ls-share { padding: 10px; } }
 /* ─── Levels on the Academy page: section heading → group heading → session title → sub-heading → text ─── */
-#academy .ac-part h2 { font-size: clamp(30px, 3.6vw, 42px); margin-bottom: 12px; } .ac-part .sub { font-size: 17px; margin-bottom: 8px; }
-#learn.ac-part { position: relative; margin-top: 72px; padding: 72px 0; } 
-#recorded.ac-part { margin-top: 80px; } #recorded .sub { margin-bottom: 32px; }
 #academy .product h3, #academy .mentor-body h3 { font-size: 27px; line-height: 1.25; }
 .ls-block { margin-top: 20px; } .ls-block h5 { font: 600 16px/1.4 var(--font); color: var(--text); margin: 0 0 4px; } .ls-block p, .ls-block .ls-learn { margin: 0; color: var(--text-2); font-size: 16px; max-width: 60ch; }
 .ls-note { margin-top: 36px; font-size: 14px; color: var(--muted); max-width: 84ch; } .ls-note strong { color: var(--text-2); font-weight: 600; } .ls-note p { margin: 2px 0 0; }
-#learn .ls-empty { margin-top: 32px; } #learn .ls-past { margin-top: 44px; }
 .ls-page .ls-block { margin-top: 28px; } .ls-page .ls-block h5 { font-size: 18px; }
-@media (max-width: 600px) { #learn.ac-part { margin-top: 48px; padding: 52px 0; } #recorded.ac-part { margin-top: 56px; }
-} 
 /* Teacher introduction and class dates */
 .ls-who { display: flex; gap: 16px; align-items: flex-start; margin-top: 10px; } .ls-who img, .ls-who > span { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
 .ls-who > span { display: grid; place-items: center; background: var(--bg-2); color: var(--accent); font: 600 20px var(--display); }
@@ -57,12 +48,7 @@
 .ls-drop summary::-webkit-details-marker { display: none; } .ls-drop summary b { display: block; font-weight: 600; color: var(--text); } .ls-drop summary span span { color: var(--text-2); }
 .ls-drop summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; } .ls-drop svg { width: 20px; height: 20px; flex: none; color: var(--accent); transition: transform .2s; } .ls-drop[open] svg { transform: rotate(180deg); }
 .ls-drop .ls-days { margin: 0; border-top: 1px solid var(--line); } .ls-block.ls-drop p.ls-hint { margin: 4px 0 14px; } @media (prefers-reduced-motion: reduce) { .ls-drop svg { transition: none; } }
-
 /* ─── Webinars and Live classes: a large next session (thumbnail left, details right), then smaller cards ─── */
-#learn.ac-part { margin-top: 56px; padding: 0; } #recorded.ac-part { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--line-2); }
-.ls-tabs { display: flex; gap: 32px; overflow: auto hidden; scrollbar-width: none; border-bottom: 1px solid var(--line-2); } .ls-tabs a { padding: 12px 0; font-weight: 500; color: var(--text-2); white-space: nowrap; border-bottom: 2px solid transparent; } .ls-tabs a:hover { color: var(--accent); border-color: var(--accent); }
-.ls-sec { position: relative; padding: 72px 0; scroll-margin-top: 56px; } #webinars::before { content: ""; position: absolute; inset: 0 -100vw; background: var(--bg-2); z-index: -1; }
-#academy .ls-sec .sub { margin-bottom: 36px; max-width: 62ch; }
 .ls-feat { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: start; scroll-margin-top: 96px; } #webinars .ls-feat { align-items: center; }
 .ls-left { display: grid; gap: 16px; } .ls-left .ls-block { margin: 0; background: var(--card); }
 .ls-info h3, .ls-card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; } .ls-info h3 { font-size: clamp(28px, 3.3vw, 40px); line-height: 1.15; margin: 0 0 14px; }
@@ -86,5 +72,19 @@
 .ls-thumb.ch .ls-tx b { max-width: 50cqw; font-size: 6.6cqw; } .ls-thumb.ch svg { -webkit-mask: linear-gradient(90deg, transparent 44%, #000 62%); mask: linear-gradient(90deg, transparent 44%, #000 62%); } .ls-thumb.ch em { right: 6cqw; top: 7.6cqw; } .ls-thumb .b2 { fill: #15306a; } .ls-thumb .b1 { fill: #0f5a55; } .ls-thumb .l { fill: none; stroke: #37d399; stroke-width: 2; } .ls-thumb .d { stroke: #37d399; stroke-opacity: .45; stroke-dasharray: 3 3; } .ls-thumb .x { stroke: #5b6f9f; } .ls-thumb svg { opacity: .85; }
 .ls-thumb.ph > img { left: 52%; width: 48%; object-position: 15% 0; } .ls-thumb.ph .ls-tx { right: 48%; padding-right: 3cqw; border-right: 1.1cqw solid #0f8f63; } .ls-thumb.ph .ls-tx b { font-size: 6.6cqw; } .ls-thumb.ph em { display: none; }
 @media (max-width: 900px) { .ls-feat { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ls-left { max-width: 640px; } }
-@media (max-width: 600px) { #learn.ac-part { padding: 0; margin-top: 40px; } .ls-tabs { gap: 24px; } .ls-sec { padding: 48px 0; } #recorded.ac-part { margin-top: 48px; padding-top: 48px; } .ls-count span { width: auto; flex: 1; } .ls-go .btn { flex: 1 1 100%; justify-content: center; } .ls-go .ls-share { margin: 0 auto; } .ls-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {     .ls-count span { width: auto; flex: 1; } .ls-go .btn { flex: 1 1 100%; justify-content: center; } .ls-go .ls-share { margin: 0 auto; } .ls-cards { grid-template-columns: minmax(0, 1fr); } }
 .ls-card .ls-learn { margin-bottom: 16px; }
+
+/* ─── Academy tabs: Overview, Webinars, Live classes, Courses. One section shows at a time. ─── */
+#academy.page-top { padding-top: 0; padding-bottom: 72px; position: relative; } #academy::before { content: ""; position: absolute; inset: 0 -100vw; background: var(--bg-2); z-index: -1; }
+.ac-bar { position: sticky; top: 64px; z-index: 40; } .ac-bar::before { content: ""; position: absolute; inset: 0 -100vw; background: var(--bg); border-bottom: 1px solid var(--line-2); z-index: -1; }
+.ac-bar nav { display: flex; gap: 36px; overflow: auto hidden; scrollbar-width: none; } .ac-bar nav::-webkit-scrollbar { display: none; }
+.ac-bar a { padding: 15px 0 13px; font-weight: 500; color: var(--muted); white-space: nowrap; border-bottom: 3px solid transparent; } .ac-bar a:hover { color: var(--text); } .ac-bar a[aria-current] { color: var(--text); font-weight: 600; border-color: var(--accent); } .ac-bar a:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.ac-view { padding: 64px 0 0; } .ac-view[hidden] { display: none; } #academy .ac-view > h2 { font-size: clamp(32px, 4vw, 46px); margin: 0 0 12px; } #academy .ac-view > .sub { font-size: 17px; max-width: 62ch; margin-bottom: 40px; }
+#academy .acad-head .sub { font-size: 18px; margin: 18px 0 0; } .ac-viz { margin: 0; } .ac-viz figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); } 
+.ac-pick { font: 600 26px/1.25 var(--display); letter-spacing: -0.02em; margin: 64px 0 20px; } .ls-cards.ac-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+a.ls-card { display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s; } a.ls-card:hover { border-color: var(--accent); box-shadow: 0 10px 28px rgba(15, 27, 61, .09); } a.ls-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } a.ls-card > div:last-child { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+a.ls-card h3 { font-size: 24px; } .ac-head { margin: 0 0 2px; font-weight: 600; } .ac-go { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 15px; } a.ls-card:hover .ac-go { text-decoration: underline; }
+#overview .mentor { margin-top: 40px; } .ls-tags li { background: var(--card); border: 1px solid var(--line-2); } #academy .ls-note { margin-top: 56px; } .ac-view .ls-past { margin-top: 56px; }
+@media (max-width: 900px) { .ls-cards.ac-paths { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
+@media (max-width: 600px) { .ac-bar nav { gap: 28px; } .ac-view { padding-top: 40px; } .ac-pick { margin-top: 44px; } #academy.page-top { padding-bottom: 48px; } }

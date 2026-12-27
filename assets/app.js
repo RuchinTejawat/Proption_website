@@ -170,17 +170,24 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   // ─── Academy ─────────────────────────────────────────────────────────────
   safe("Academy", () => {
   const A = S.academy;
+  // One tab per section; assets/learn.js switches between them and fills in the live sessions.
+  const L = S.learn, tabs = [["overview", A.overviewTitle], ["webinars", L.webinars.title], ["classes", L.classes.title], ["courses", A.recordedTitle]];
   $("academy").innerHTML = `
+    <div class="ac-bar"><nav aria-label="Academy sections">${tabs.map(([id, t]) => `<a href="#${id}" data-tab="${id}">${esc(t)}</a>`).join("")}</nav></div>
+    <div class="ac-view" id="overview">
     <div class="${A.visual ? "acad-head" : ""}">
       <div>
         <span class="badge orange">${I.book}${esc(A.badge)}</span>
         <h2>${esc(A.titleA)} <span class="o">${esc(A.titleB)}</span></h2>
-        ${A.visual && A.visualCaption ? `<p class="sub" style="margin-bottom:0">${esc(A.visualCaption)}</p>` : ""}
+        <p class="sub">${esc(A.overviewText)}</p>
       </div>
-      ${A.visual ? `<div id="viz-acad"></div>` : ""}
+      ${A.visual ? `<figure class="ac-viz"><div id="viz-acad"></div><figcaption>${esc(A.visualCaption || "")}</figcaption></figure>` : ""}
     </div>
-    <div id="learn" class="ac-part"></div>
-    <div id="recorded" class="ac-part"><h2>${esc(A.recordedTitle)}</h2><p class="sub">${esc(A.recordedText)}</p></div>
+    <h3 class="ac-pick">${esc(A.pickTitle)}</h3><div class="ls-cards ac-paths" id="ac-paths"></div>
+    </div>
+    <div class="ac-view" id="webinars" hidden></div>
+    <div class="ac-view" id="classes" hidden></div>
+    <div class="ac-view" id="courses" hidden><h2>${esc(A.recordedTitle)}</h2><p class="sub">${esc(A.recordedText)}</p>
     <div class="product amber">
       <div><span class="chip">${esc(A.tag)}</span><h3>${esc(A.name)}</h3><p>${esc(A.text)}</p>${feats(A.features)}
       </div>
@@ -190,10 +197,11 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
         ${A.details.map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}
         <a class="btn btn-primary btn-block" id="curr-btn" href="${esc(link(S.links.curriculum))}"${ext(S.links.curriculum)}>${esc(A.cta)} ${I.arrow}</a>
       </div>
-    </div>`;
+    </div></div>
+    <div class="ls-note"><strong>Please note</strong><p>${esc(L.note)}</p></div>`;
   if (A.mentor) {
     const MT = A.mentor;
-    $("academy").insertAdjacentHTML("beforeend", `<div class="mentor card">
+    $("overview").insertAdjacentHTML("beforeend", `<div class="mentor card">
       <img src="${esc(MT.photo)}" alt="${esc(MT.name.replace(/^Learn directly from /, ""))}" loading="lazy" width="1100" height="771">
       <div class="mentor-body">
         <span class="chip">${esc(MT.label)}</span>

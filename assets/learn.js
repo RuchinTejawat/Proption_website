@@ -35,39 +35,74 @@
     : block("Class dates", `<p>${esc(L.batchText)}</p>`);
 
   let payOnline = false;
-  if ($("learn")) listPage();
   if ($("mysession")) { sessionPage(); addEventListener("hashchange", () => location.reload()); }
 
   // ─── Live Sessions ───────────────────────────────────────────────────────
+  // The Academy's tabs. Each has its own address: academy#webinars, academy#classes, academy#courses, or academy#S001 for one session.
+  let sessions = [];
+  const TABS = ["overview", "webinars", "classes", "courses"], alias = { recorded: "courses", curriculum: "courses" };
+  function show(first) {
+    const h = location.hash.slice(1), s = sessions.find((x) => x.id === h);
+    const id = s ? (isWebinar(s) ? "webinars" : "classes") : TABS.includes(h) ? h : alias[h] || "overview";
+    TABS.forEach((t) => { $(t).hidden = t !== id; });
+    document.querySelectorAll("[data-tab]").forEach((a) => {
+      const on = a.dataset.tab === id; if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      if (on) a.parentNode.scrollTo({ left: a.offsetLeft - 60 });
+      if (on) document.title = `${id === "overview" ? "Academy" : a.textContent} — ${S.brand.name}`;
+    });
+    const el = s && document.getElementById(h);
+    document.querySelectorAll(".ls-mark").forEach((x) => x.classList.remove("ls-mark"));
+    if (el) el.classList.add("ls-mark");
+    if (el && el.classList.contains("ls-card")) el.scrollIntoView({ block: "start", behavior: "instant" });
+    else if (!first) scrollTo({ top: 0, behavior: "instant" });
+  }
+
   async function listPage() {
-    const loading = `<p class="ls-meta">Loading sessions…</p>`;
-    $("learn").innerHTML = `<nav class="ls-tabs" aria-label="Academy sections"><a href="#webinars">${esc(L.webinars.title)}</a><a href="#classes">${esc(L.classes.title)}</a><a href="#recorded">${esc(S.academy.recordedTitle)}</a></nav>
-      <div id="ls-list"><section class="ls-sec" id="webinars">${loading}</section><section class="ls-sec" id="classes">${loading}</section></div>
-      <div id="ls-past"></div>
-      <div class="ls-note"><strong>Please note</strong><p>${esc(L.note)}</p></div>`;
+    ["webinars", "classes"].forEach((id) => { $(id).innerHTML = `<h2>${esc(L[id].title)}</h2><p class="sub">${esc(L[id].text)}</p><p class="ls-meta">Loading sessions…</p>`; });
+    paths(null); show(true);
+    $("academy").addEventListener("click", (e) => {
+      const t = e.target.closest('a[href^="#"]'), id = t && t.getAttribute("href").slice(1);
+      if (!TABS.includes(id)) return;
+      e.preventDefault(); if (location.hash !== "#" + id) history.pushState(null, "", "#" + id); show();
+    });
+    addEventListener("popstate", () => show());
     let d;
     try { d = await (await fetch("/api/learn")).json(); if (!d.ok) throw 0; payOnline = !!d.payOnline; }
-    catch { $("webinars").remove(); $("classes").innerHTML = `<div class="ls-empty"><p>The schedule could not be loaded. Please refresh the page, or ask us on WhatsApp.</p><a class="btn btn-ghost" href="${esc(wa("Hi, when is your next live session?"))}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`; return; }
+    catch { ["webinars", "classes"].forEach((id) => { $(id).innerHTML = `<h2>${esc(L[id].title)}</h2><div class="ls-empty"><p>The schedule could not be loaded. Please refresh the page, or ask us on WhatsApp.</p><a class="btn btn-ghost" href="${esc(wa("Hi, when is your next live session?"))}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`; }); return; }
     const now = Date.now(), up = d.sessions.filter((s) => s.end > now), past = d.sessions.filter((s) => s.end <= now).reverse();
-    section("webinars", up.filter(isWebinar)); section("classes", up.filter((s) => !isWebinar(s)));
-    tick(); setInterval(tick, 1000);
-    if (past.length) $("ls-past").innerHTML = `<div class="ls-past"><h3>Past sessions</h3><ul>${past.map((s) => `<li>${esc(s.title)}<span>${f(s.start, { day: "numeric", month: "short", year: "numeric" })}</span></li>`).join("")}</ul></div>`;
-    $("ls-list").addEventListener("click", (e) => { const b = e.target.closest("[data-reg]"); if (b) form(up.find((s) => s.id === b.dataset.reg));
+    sessions = up;
+    [["webinars", isWebinar], ["classes", (s) => !isWebinar(s)]].forEach(([id, is]) => section(id, up.filter(is), past.filter(is)));
+    paths(up); tick(); setInterval(tick, 1000);
+    ["webinars", "classes"].forEach((v) => $(v).addEventListener("click", (e) => { const b = e.target.closest("[data-reg]"); if (b) form(up.find((s) => s.id === b.dataset.reg));
       const sh = e.target.closest("[data-share]"); if (sh) share(up.find((s) => s.id === sh.dataset.share));
       const c = e.target.closest("[data-curr]"), s = c && up.find((x) => x.id === c.dataset.curr);
-      if (s) window.ProptionCurriculum({ title: s.title, note: full(s), label: payOnline ? "Join this batch" : "Enquire on WhatsApp", href: enquire(s), act: payOnline && s.seatsLeft ? () => form(s) : null }); });
-    const c0 = location.hash.slice(1), mine = up.some((s) => s.id === c0) && document.getElementById(c0);   // came from a shared link
-    if (mine) { mine.classList.add("ls-mark"); mine.scrollIntoView({ block: "start" }); }
-    else if (c0 === "webinars" || c0 === "classes") $(c0).scrollIntoView();
-    else if (c0 === "live" || /^S\d+$/.test(c0)) $("learn").scrollIntoView();
+      if (s) window.ProptionCurriculum({ title: s.title, note: full(s), label: payOnline ? "Join this batch" : "Enquire on WhatsApp", href: enquire(s), act: payOnline && s.seatsLeft ? () => form(s) : null }); }));
+    if (/^S\d+$/.test(location.hash.slice(1))) show(true);   // came from a shared link
+  }
+
+  // Overview: one card for each of the other tabs, showing what is on next.
+  const nextOf = (list) => list.find((s) => s.status === "Open" && s.seatsLeft) || list[0];
+  function paths(up) {
+    const A = S.academy, n = A.curriculum.modules.length;
+    const one = (id, title, pic, when, head, text, cta) => `<a class="ls-card" href="#${id}">${pic}<div><h3>${esc(title)}</h3>${when ? `<p class="ls-when">${when}</p>` : ""}<p class="ac-head">${esc(head)}</p><p class="ls-by">${esc(text)}</p><span class="ac-go">${esc(cta)}</span></div></a>`;
+    const live = (id, cta) => {
+      const s = up && nextOf(up.filter((x) => isWebinar(x) === (id === "webinars")));
+      const blank = `<div class="ls-thumb ch" aria-hidden="true">${curve}<div class="ls-tx"><b>${esc(L[id].title)}</b></div></div>`;
+      return s ? one(id, L[id].title, thumb(s), range(s), s.title, s.price ? `₹${s.price.toLocaleString("en-IN")} ${L.priceNote}, ${s.platform}` : `Free, ${s.platform}`, cta) : one(id, L[id].title, blank, "", up ? "Dates coming soon" : "", up ? "" : L[id].text, cta);
+    };
+    const steps = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMaxYMax slice">${[0, 1, 2, 3, 4, 5].map((i) => `<rect class="${i === 5 ? "b1" : "b2"}" x="${182 + i * 21}" y="${140 - i * 17}" width="17" height="${26 + i * 17}" rx="2"/>`).join("")}<path class="x" d="M176 166H312"/></svg>`;
+    $("ac-paths").innerHTML = live("webinars", "See webinars") + live("classes", "See live classes")
+      + one("courses", A.recordedTitle, `<div class="ls-thumb ch" aria-hidden="true">${steps}<div class="ls-tx"><span>Recorded course</span><b>${esc(A.name)}</b><i>${n} modules</i></div></div>`, "", A.name, "Recorded, at your own pace", "See the course");
+    $("ac-paths").querySelectorAll("img[data-own]").forEach((im) => { im.onerror = () => { im.parentNode.outerHTML = drawn(up.find((s) => s.id === im.dataset.own)); }; });
   }
 
   // Two sections: free webinars, and live classes (paid batches and any other class).
   const isWebinar = (s) => s.type === "Webinar" && !s.price;
-  function section(id, list) {
-    const T = L[id], main = list.find((s) => s.status === "Open" && s.seatsLeft) || list[0];   // the large one
+  function section(id, list, past) {
+    const T = L[id], main = nextOf(list);   // the large one
     $(id).innerHTML = `<h2>${esc(T.title)}</h2><p class="sub">${esc(T.text)}</p>` + (main ? feature(main) + (list.length > 1 ? `<h3 class="ls-more">${esc(T.more)}</h3><div class="ls-cards">${list.filter((s) => s !== main).map(card).join("")}</div>` : "")
-      : `<div class="ls-empty"><p>${esc(T.empty)}</p><a class="btn btn-primary" href="${esc(wa(T.ask))}" target="_blank" rel="noopener">Tell me about the next one</a></div>`);
+      : `<div class="ls-empty"><p>${esc(T.empty)}</p><a class="btn btn-primary" href="${esc(wa(T.ask))}" target="_blank" rel="noopener">Tell me about the next one</a></div>`)
+      + (past.length ? `<div class="ls-past"><h3>${esc(T.past)}</h3><ul>${past.map((s) => `<li>${esc(s.title)}<span>${f(s.start, { day: "numeric", month: "short", year: "numeric" })}</span></li>`).join("")}</ul></div>` : "");
     $(id).querySelectorAll(".ls-thumb img[data-own]").forEach((im) => { im.onerror = () => { im.parentNode.outerHTML = drawn(list.find((s) => s.id === im.dataset.own)); }; });
   }
 
@@ -80,10 +115,11 @@
     const g = /^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/.exec(s.thumb);
     return `<div class="ls-thumb"><img data-own="${esc(s.id)}" src="${esc(g ? `https://drive.google.com/thumbnail?id=${g[1]}&sz=w1280` : s.thumb)}" alt="" referrerpolicy="no-referrer"></div>`;
   }
+  const curve = '<svg viewBox="0 0 320 180" preserveAspectRatio="xMaxYMax slice"><path class="b2" d="M176 166L176 150.8 182 143.8 188 134.9 194 124.0 200 111.5 206 98.1 212 84.7 218 72.4 224 62.6 230 56.2 236 54.0 242 56.2 248 62.6 254 72.4 260 84.7 266 98.1 272 111.5 278 124.0 284 134.9 290 143.8 296 150.8V166Z"/><path class="b1" d="M206 166L206 98.1 212 84.7 218 72.4 224 62.6 230 56.2 236 54.0 242 56.2 248 62.6 254 72.4 260 84.7 266 98.1V166Z"/><path class="l" d="M146 164.8 152 163.8 158 162.2 164 159.7 170 156.0 176 150.8 182 143.8 188 134.9 194 124.0 200 111.5 206 98.1 212 84.7 218 72.4 224 62.6 230 56.2 236 54.0 242 56.2 248 62.6 254 72.4 260 84.7 266 98.1 272 111.5 278 124.0 284 134.9 290 143.8 296 150.8 302 156.0 308 159.7 314 162.2 320 163.8"/><path class="d" d="M236 54V166M206 98V166M266 98V166"/><path class="x" d="M146 166H320"/></svg>';
   function drawn(s) {
     const t = teacher(s), photo = !isWebinar(s) && t.photo;
     const art = photo ? `<img src="${esc(s.teacher ? t.photo : t.thumb || t.photo)}" alt="">`
-      : `<svg viewBox="0 0 320 180" preserveAspectRatio="xMaxYMax slice"><path class="b2" d="M176 166L176 150.8 182 143.8 188 134.9 194 124.0 200 111.5 206 98.1 212 84.7 218 72.4 224 62.6 230 56.2 236 54.0 242 56.2 248 62.6 254 72.4 260 84.7 266 98.1 272 111.5 278 124.0 284 134.9 290 143.8 296 150.8V166Z"/><path class="b1" d="M206 166L206 98.1 212 84.7 218 72.4 224 62.6 230 56.2 236 54.0 242 56.2 248 62.6 254 72.4 260 84.7 266 98.1V166Z"/><path class="l" d="M146 164.8 152 163.8 158 162.2 164 159.7 170 156.0 176 150.8 182 143.8 188 134.9 194 124.0 200 111.5 206 98.1 212 84.7 218 72.4 224 62.6 230 56.2 236 54.0 242 56.2 248 62.6 254 72.4 260 84.7 266 98.1 272 111.5 278 124.0 284 134.9 290 143.8 296 150.8 302 156.0 308 159.7 314 162.2 320 163.8"/><path class="d" d="M236 54V166M206 98V166M266 98V166"/><path class="x" d="M146 166H320"/></svg>`;
+      : curve;
     return `<div class="ls-thumb ${photo ? "ph" : "ch"}" aria-hidden="true">${art}<div class="ls-tx"><span>${esc(kindOf(s))}</span><b>${esc(s.title)}</b><i>${f(s.start, { day: "numeric", month: "long" })}, ${time(s.start)} IST</i></div><em>${esc(S.academy.badge)}</em></div>`;
   }
 
@@ -207,7 +243,7 @@
       modal: { ondismiss: () => back("Payment was not completed. Your seat is held for 15 minutes, so you can try again.") },
       handler: async (res) => {
         done();
-        const box = $("ls-list"); box.innerHTML = `<div class="ls-empty" role="status"><p>Payment received. Confirming your seat…</p></div>`; box.scrollIntoView({ block: "center" });
+        const box = $("classes"); box.innerHTML = `<div class="ls-empty" role="status"><p>Payment received. Confirming your seat…</p></div>`; box.scrollIntoView({ block: "center" });
         let d; try { d = await post("/api/learn/paid", res); } catch { d = {}; }
         if (d.ok && d.token) { location.href = "session#" + d.token; return; }
         box.innerHTML = `<div class="ls-empty" role="status"><p>We have received your payment, and your seat is being confirmed. You will get an email with your session link in a few minutes. Please do not pay again. Payment reference: ${esc(res.razorpay_payment_id)}</p><a class="btn btn-primary" href="${esc(wa("Hi, I have paid for the live batch. Payment reference: " + res.razorpay_payment_id))}" target="_blank" rel="noopener">WhatsApp us</a></div>`;
@@ -275,6 +311,8 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     }
   }
+  if ($("overview")) listPage();
+
   function countdown(ms) {
     const m = Math.max(1, Math.ceil(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), n = (x, w) => `${x} ${w}${x === 1 ? "" : "s"}`;
     return "Starts in " + (d ? n(d, "day") + (h ? " and " + n(h, "hour") : "") : h ? n(h, "hour") + (m % 60 ? " and " + n(m % 60, "minute") : "") : n(m, "minute")) + ".";

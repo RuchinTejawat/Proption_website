@@ -102,8 +102,11 @@ window.SITE = {
       cta: "Meet the team",
     },
     visualCaption: "Every trade is one draw from a distribution. Watch the law of large numbers build the bell curve: about 68% of outcomes land within ±1σ and 95% within ±2σ.",
-    recordedTitle: "Recorded course",
-    recordedText: "The full syllabus, recorded, to watch at your own pace.",
+    overviewTitle: "Overview",
+    overviewText: "Free webinars, live classes and a recorded course on the statistics behind options trading.",
+    pickTitle: "Choose how you want to learn",
+    recordedTitle: "Courses",
+    recordedText: "Recorded, so you can learn at your own pace.",
     badge: "Proption Academy",
     titleA: "Learn options from",
     titleB: "the people who trade them.",
@@ -169,17 +172,14 @@ window.SITE = {
   // ─── Live sessions, shown on the Academy page (proption.in/academy) ──
   // The sessions themselves come from the private "Learn" Google Sheet (see README).
   learn: {
-    title: "Live webinars and classes",
-    text: "Taught live on Google Meet or Zoom. Register here, and your personal page and email will take you into the session.",
-    empty: "No live session is scheduled right now. Message us on WhatsApp and we will tell you when the next one opens.",
     webinars: {
-      title: "Webinars", more: "More webinars",
+      title: "Webinars", more: "More webinars", past: "Past webinars",
       text: "Free live sessions, one topic at a time. Register here, and your personal page and email will take you into the session.",
       empty: "No webinar is scheduled right now. Message us on WhatsApp and we will tell you when the next one opens.",
       ask: "Hi, please tell me when your next webinar is scheduled.",
     },
     classes: {
-      title: "Live classes", more: "More live classes",
+      title: "Live classes", more: "More live classes", past: "Past batches",
       text: "The full program, taught live in small batches.",
       empty: "No live batch is scheduled right now. Message us on WhatsApp and we will tell you when the next one opens.",
       ask: "Hi, please tell me when your next live batch starts.",
