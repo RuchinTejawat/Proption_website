@@ -140,14 +140,14 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   safe("Performance", () => {
   const P = S.performance;
   $("performance").innerHTML = `
-    <div class="sec-head page"><div><h2>${esc(P.titleA)} <span class="g">${esc(P.titleB)}</span></h2>
+    <div class="blk b-blue"><div class="sec-head page"><div><h2>${esc(P.titleA)} <span class="g">${esc(P.titleB)}</span></h2>
     ${window.ProptionBrochureButton}</div>
     <p class="sub">${esc(P.text)}</p></div>
     <div class="tiles">
       ${[["Net PnL", "netPnl"], ["% Return", "returnPct"], ["Sharpe", "sharpe"], ["Win Rate", "winRate"], ["Avg RR", "avgRR"], ["Max DD", "maxDD"], ["Avg Profit", "avgProfit"], ["Avg Capital", "avgCapital"]]
         .map(([l, k]) => `<div class="tile"><div class="k-label">${l}</div><div class="tv" data-k="${k}">—</div></div>`).join("")}
     </div>
-    <div class="live-note"><i class="live-dot"></i><span id="updated">Updated from our trading records</span></div>
+    <div class="live-note"><i class="live-dot"></i><span id="updated">Updated from our trading records</span></div></div>
     ${window.ProptionRecord ? window.ProptionRecord.html(`<a class="badge" id="verified-link" href="${esc(S.links.performanceLink || "#")}" target="_blank" rel="noopener">${I.chart}${esc(S.links.performanceLabel || "View Performance")}</a>`) : ""}`;
   }, "performance");
 
@@ -155,10 +155,10 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   safe("Quant Strategies", () => {
   const M = S.strategy;
   $("strategies").innerHTML = `
-    <div class="sec-head page"><div><h2>${esc(M.titleA)} <span class="g">${esc(M.titleB)}</span></h2></div>
+    <div class="blk b-blue"><div class="sec-head page"><div><h2>${esc(M.titleA)} <span class="g">${esc(M.titleB)}</span></h2></div>
     <p class="sub">${esc(M.intro || "")}</p></div>
-    ${(M.visuals || []).length ? `<div class="viz-row">${M.visuals.map((v, i) => `<figure class="viz-fig"><div id="viz-s${i}"></div><figcaption><strong>${esc(v.title)}</strong>${esc(v.caption)}</figcaption></figure>`).join("")}</div>` : ""}
-    <div class="product" style="margin-top:40px">
+    ${(M.visuals || []).length ? `<div class="viz-row">${M.visuals.map((v, i) => `<figure class="viz-fig"><div id="viz-s${i}"></div><figcaption><strong>${esc(v.title)}</strong>${esc(v.caption)}</figcaption></figure>`).join("")}</div>` : ""}</div>
+    <div class="blk b-white"><div class="product">
       <div><span class="chip">${esc(M.tag)}</span><h3>${esc(M.name)}</h3><p>${esc(M.text)}</p>${feats(M.features)}
         ${(M.how || []).length ? `<dl class="how">${M.how.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}</div>
       <div class="side">
@@ -172,7 +172,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
         <div class="kv"><span>Max DD</span><span class="mono" data-k="maxDD">—</span></div>
         <a class="btn btn-primary btn-block" href="${esc(S.links.bookCall)}"${ext(S.links.bookCall)}>${esc(M.cta)} ${I.arrow}</a>
       </div>
-    </div>`;
+    </div></div>`;
   (M.visuals || []).forEach((v, i) => window.ProptionVisuals.mount($("viz-s" + i), v.type));
   }, "strategies");
 

@@ -689,3 +689,25 @@ body { background: var(--bg); }
 }
 .hero.hero h1 { margin-top: -8px; }
 @media (max-width: 900px) { .hero.hero h1 { margin-top: 0; } .sec-head.page > .sub { padding-top: 0; } }
+
+/* ─── Colour blocks ──────────────────────────────────────────────────────
+   Every section is a full-width block: light blue, then white, and again. Change the blue here. */
+:root { --band-blue: #0f1826; }
+[data-theme="light"] { --band-blue: #ebf2ff; }
+.blk { position: relative; isolation: isolate; padding: 64px 0; border: 0; }
+.blk::before { content: ""; position: absolute; inset: 0 -100vw; z-index: -1; background: var(--band, var(--bg)); }
+.b-blue { --band: var(--band-blue); } .b-white { --band: var(--bg); }
+.blks.blks { padding: 0; } .blks.blks::before { content: none; } .blks > .blk:first-child { padding-top: 56px; }
+.section.blk, .section + .section.blk { padding: 64px 0; border: 0; } .sys-top.blk { padding: 56px 0; } .sys-sec.blk { padding: 64px 0; } .hero.blk { padding-bottom: 64px; }
+.hero.hero.blk::before { inset: 0 -100vw; background: var(--band); }
+[data-theme="light"] .strip { background: var(--bg); }
+.b-blue .sys-note, .b-blue .ab-talk, .blk .sys-jump a, .b-blue .founder { background: var(--card); }
+[data-theme="light"] #academy::before { background: var(--band-blue); }
+.blk .notes-top, #performance .blk .sys-grid, .blk .viz-row { margin-top: 0; }
+.doc-split .doc-menu { background: var(--band-blue); border: 0; border-radius: 16px; padding: 20px 10px; } .doc-split .doc-menu a[aria-current] { background: var(--card); }
+@media (max-width: 900px) { .doc-split .doc-menu { padding: 20px 14px; } }
+@media (max-width: 720px) { .blk, .section.blk, .section + .section.blk, .sys-top.blk, .sys-sec.blk { padding: 44px 0; } .blks > .blk:first-child { padding-top: 36px; } .hero.blk { padding: 36px 0 44px; } }
+.blk .ab-end.ab-end { margin-bottom: 0; } .b-blue .ab-end .ab-talk { background: var(--card); }
+.blk > .sys-card + .sys-card { margin-top: 20px; } .blk > .fine:last-child { margin-bottom: 0; }
+#cta.blk { padding: 64px 0; } @media (max-width: 720px) { #cta.blk { padding: 44px 0; } }
+.b-white .sys-note.sys-note, .b-white .ab-end .ab-talk { background: var(--band-blue); } .b-blue .ab-arch { background: var(--card); }

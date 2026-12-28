@@ -70,7 +70,7 @@
 .sys-noteshead { font-size: 18px; font-weight: 600; margin: 36px 0 0; }
 .rec-link { margin-top: 28px; }
 #performance .sys-grid { margin-top: 28px; }
-#risk { padding-bottom: 64px; }
+
 .sys-tip { position: fixed; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .1s; background: var(--text); color: var(--bg); font-size: 13px; line-height: 1.45; padding: 8px 11px; border-radius: 8px; max-width: 240px; white-space: pre-line; left: 0; top: 0; }
 
 @media (max-width: 1000px) {
