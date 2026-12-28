@@ -90,6 +90,17 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     label.textContent = "Download brochure (PDF)"; b.disabled = false;
   });
 
+  // ─── Legal pages: a menu of all the policies beside the text ─────────────
+  const doc = document.querySelector("main.doc");
+  if (doc) {
+    const here = location.pathname.split("/").pop().replace(/\.html$/, "");
+    const group = (t, list) => `<strong>${t}</strong>${list.map(([t, h]) => `<a href="${esc(link(h))}"${h.split("/").pop().replace(/\.html$/, "") === here ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}`;
+    const text = document.createElement("div"); text.className = "doc-text"; text.append(...doc.childNodes);
+    const menu = document.createElement("nav"); menu.className = "doc-menu"; menu.setAttribute("aria-label", "Policies and disclosures");
+    menu.innerHTML = group("Disclosures", F.disclosures) + group("Legal", F.legal) + group("Help", F.company.filter(([, h]) => /contact/.test(h)));
+    doc.append(menu, text); doc.classList.add("doc-split");
+  }
+
   if (!SECTIONS.some((id) => document.getElementById(id))) return; // legal pages stop here
   const hashOpeners = {};
 
@@ -106,14 +117,14 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
       <h1><span>${esc(H.line1)}</span><span class="g">${esc(H.line2)}</span><span>${esc(H.line3)}</span><span class="o">${esc(H.line4)}</span></h1>
       <p class="lead">${esc(H.text)}</p>
       <div class="hero-ctas">${btn("strategies", H.primaryCta)}<a class="btn btn-ghost" href="${esc(S.links.watchDemo)}"${ext(S.links.watchDemo)}>${I.play}${esc(H.secondaryCta)}</a></div>
+    </div>
+    <div class="hero-art">${H.visual ? `<div id="viz-hero"></div>` : `<div class="screen">${candleArt()}</div>`}
       <div class="hero-stats">
         <div><div class="v" data-k="returnPct">—</div><div class="l" data-k="yearRet">Net return</div></div>
         <div><div class="v" data-k="maxDD">—</div><div class="l">Max drawdown</div></div>
         <div><div class="v" data-k="tradingDays">—</div><div class="l">Trading days</div></div>
       </div>
-    ${H.founder ? `<a class="founder" href="about"><img src="${esc(H.founder.photo)}" alt="${esc(H.founder.name)}" width="48" height="48"><span><strong>${esc(H.founder.name)}</strong><small>${esc(H.founder.line)}</small></span></a>` : ""}
-    </div>
-    <div class="hero-art">${H.visual ? `<div id="viz-hero"></div>` : `<div class="screen">${candleArt()}</div>`}</div>`;
+    ${H.founder ? `<a class="founder" href="about"><img src="${esc(H.founder.photo)}" alt="${esc(H.founder.name)}" width="48" height="48"><span><strong>${esc(H.founder.name)}</strong><small>${esc(H.founder.line)}</small></span></a>` : ""}</div>`;
   if (H.visual) window.ProptionVisuals.mount($("viz-hero"), H.visual);
   }, "hero");
 
@@ -130,28 +141,29 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   safe("Performance", () => {
   const P = S.performance;
   $("performance").innerHTML = `
-    <span class="badge">${I.chart}${esc(P.badge)}</span>
+    <div class="sec-head page"><div><span class="badge">${I.chart}${esc(P.badge)}</span>
     <h2>${esc(P.titleA)} <span class="g">${esc(P.titleB)}</span></h2>
-    <p class="sub">${esc(P.text)}</p>
-    ${window.ProptionBrochureButton}
+    ${window.ProptionBrochureButton}</div>
+    <p class="sub">${esc(P.text)}</p></div>
     <div class="tiles">
       ${[["Net PnL", "netPnl"], ["% Return", "returnPct"], ["Sharpe", "sharpe"], ["Win Rate", "winRate"], ["Avg RR", "avgRR"], ["Max DD", "maxDD"], ["Avg Profit", "avgProfit"], ["Avg Capital", "avgCapital"]]
         .map(([l, k]) => `<div class="tile"><div class="k-label">${l}</div><div class="tv" data-k="${k}">—</div></div>`).join("")}
     </div>
     <div class="live-note"><i class="live-dot"></i><span id="updated">Updated from our trading records</span></div>
-    ${window.ProptionRecord ? window.ProptionRecord.html() : ""}
-    <div class="rec-link"><a class="badge" id="verified-link" href="${esc(S.links.performanceLink || "#")}" target="_blank" rel="noopener">${I.chart}${esc(S.links.performanceLabel || "View Performance")}</a></div>`;
+    ${window.ProptionRecord ? window.ProptionRecord.html(`<a class="badge" id="verified-link" href="${esc(S.links.performanceLink || "#")}" target="_blank" rel="noopener">${I.chart}${esc(S.links.performanceLabel || "View Performance")}</a>`) : ""}`;
   }, "performance");
 
   // ─── Quant Strategies ─────────────────────────────────────────────────────────────────
   safe("Quant Strategies", () => {
   const M = S.strategy;
   $("strategies").innerHTML = `
-    <span class="badge">${esc(M.badge)}</span>
-    <h2>${esc(M.titleA)} <span class="g">${esc(M.titleB)}</span></h2>
+    <div class="sec-head page"><div><span class="badge">${esc(M.badge)}</span>
+    <h2>${esc(M.titleA)} <span class="g">${esc(M.titleB)}</span></h2></div>
+    <p class="sub">${esc(M.intro || "")}</p></div>
     ${(M.visuals || []).length ? `<div class="viz-row">${M.visuals.map((v, i) => `<figure class="viz-fig"><div id="viz-s${i}"></div><figcaption><strong>${esc(v.title)}</strong>${esc(v.caption)}</figcaption></figure>`).join("")}</div>` : ""}
     <div class="product" style="margin-top:40px">
-      <div><span class="chip">${esc(M.tag)}</span><h3>${esc(M.name)}</h3><p>${esc(M.text)}</p>${feats(M.features)}</div>
+      <div><span class="chip">${esc(M.tag)}</span><h3>${esc(M.name)}</h3><p>${esc(M.text)}</p>${feats(M.features)}
+        ${(M.how || []).length ? `<dl class="how">${M.how.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}</div>
       <div class="side">
         <div class="k-label" data-k="sideLabel">Net return</div>
         <div class="big" data-k="returnPct">—</div>
@@ -189,7 +201,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     </div>
     <div class="ac-view" id="webinars" hidden></div>
     <div class="ac-view" id="classes" hidden></div>
-    <div class="ac-view" id="courses" hidden><h2>${esc(A.recordedTitle)}</h2><p class="sub">${esc(A.recordedText)}</p>
+    <div class="ac-view" id="courses" hidden><div class="sec-head"><h2>${esc(A.recordedTitle)}</h2><p class="sub">${esc(A.recordedText)}</p></div>
     <article class="ls-feat ls-web"><div class="ls-left" id="ac-pic"></div>
       <div class="ls-info"><p class="ls-when"><span>Recorded course</span>${esc(A.tag)}</p>
         <h3>${esc(A.name)}</h3><p class="ls-sum">${esc(A.text)}</p>

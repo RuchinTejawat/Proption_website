@@ -71,6 +71,7 @@ window.SITE = {
     badge: "Quant Strategies",
     titleA: "A single, focused",
     titleB: "quant strategy.",
+    intro: "One rules-based system on NIFTY and SENSEX index options, instead of many ideas at once. Entries follow a fixed schedule through the day, and risk limits are set before the market opens.",
     tag: "Flagship · Intraday Options",
     name: "Statistical Quant System",
     text: "Data-driven, rules-based trading system built on statistical edges, rigorous backtests and disciplined risk management.",
@@ -78,6 +79,13 @@ window.SITE = {
       { icon: "bars", strong: "NIFTY 50", text: "+ BSE SENSEX" },
       { icon: "sun", strong: "", text: "Pure Intraday · No overnight risk" },
       { icon: "shield", strong: "", text: "Research-backed quant strategy" },
+    ],
+    // How a trading day works, shown under the features.
+    how: [
+      ["Entries", "Small entries spread from 9:20 AM to 2:45 PM"],
+      ["Hedge", "Protective option bought before each short option is sold"],
+      ["Stop loss", "Set in advance on every short option, placed automatically"],
+      ["Exit", "All short positions closed before the market closes"],
     ],
     minCapital: "₹25 Lakhs",
     // Animations shown above the strategy card ("tape" = intraday candles, "chain" = option chain).

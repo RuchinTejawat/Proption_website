@@ -21,8 +21,9 @@
   const price = (S, K, vix, days, cp) => { const s = sdPts(S, vix, days), d = (cp * (S - K)) / s; return cp * (S - K) * cdf(d) + s * phi(d); };
 
   // ─── Top of page ─────────────────────────────────────────────────────────
-  $("sys-top").innerHTML = `<span class="badge">${esc(Y.badge)}</span><h1>${esc(Y.title)}</h1><p>${esc(Y.text)}</p>${window.ProptionBrochureButton || ""}
-    <nav class="sys-jump" aria-label="On this page">${[["#model", "Pricing model"], ["#position", "Position"], ["#risk", "Risk limits"], ["performance", "See our performance"]].map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>`;
+  $("sys-top").innerHTML = `<div class="top-text"><span class="badge">${esc(Y.badge)}</span><h1>${esc(Y.title)}</h1><p>${esc(Y.text)}</p>${window.ProptionBrochureButton || ""}
+    <nav class="sys-jump" aria-label="On this page">${[["#model", "Pricing model"], ["#position", "Position"], ["#risk", "Risk limits"], ["performance", "See our performance"]].map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav></div><figure class="top-side"><div id="viz-top"></div><figcaption>An option chain: every strike has a market price. The model works out its own price for each one.</figcaption></figure>`;
+  if (window.ProptionVisuals) window.ProptionVisuals.mount($("viz-top"), "chain");
 
   // ─── Flow of the model ───────────────────────────────────────────────────
   const bell = "M4,46C28,46 34,8 50,8S72,46 96,46", ic = (b) => `<svg viewBox="0 0 100 52" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;

@@ -103,3 +103,7 @@ a.ls-card h3 { font-size: 24px; } .ac-head { margin: 0 0 2px; font-weight: 600; 
 .ac-topics li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4; color: var(--text); padding-top: 2px; } .ac-topics span { flex: none; width: 28px; height: 28px; margin-top: -3px; border-radius: 50%; display: grid; place-items: center; background: rgba(11, 110, 79, .1); color: #0b6e4f; font-weight: 600; font-size: 14px; }
 .ac-pick { margin-top: 48px; } @media (max-width: 600px) { .ac-topics { grid-template-columns: minmax(0, 1fr); } }
 #academy .acad-head h2 { margin-top: -6px; }
+
+/* Tab headings: title on the left, its line on the right */
+#academy .ac-view > .sec-head h2 { font-size: clamp(32px, 4vw, 46px); } #academy .ac-view > .sec-head .sub { font-size: 17px; } #academy .ls-note { max-width: none; }
+#academy .ac-view > .sec-head { column-gap: 56px; }

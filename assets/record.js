@@ -7,7 +7,7 @@
     <div class="plot${id === "c-calendar" ? " scroll-x" : ""}" id="${id}" style="min-height:${h}px"><div class="plot-empty">Loading the record…</div></div>${extra}</figure>`;
   const table = (id) => `<details><summary>View as a table</summary><div class="tbl" id="${id}"></div></details>`;
 
-  const html = () => `<div class="sys-grid">
+  const html = (link = "") => `<div class="sys-grid">
     ${fig("c-equity", "Growth and drawdown", "Cumulative net return on average capital, with the fall from the latest high below it.", 424, true, "", '<div class="sys-legend" id="lg-equity"></div>')}
     ${fig("c-calendar", "Every day of the year", "One square for each trading day, as a percentage of the capital in place that day.", 150, true)}
     ${fig("c-months", "Month by month", "Net return on that month’s capital.", 250, false, table("t-months"))}
@@ -16,7 +16,7 @@
     ${fig("c-week", "By day of the week", "Average result per trading day, on that day’s capital.", 250, false)}
     ${fig("c-years", "Year by year against the Nifty 50", "Annual net return beside the price change in the index.", 260, true, table("t-years"), '<div class="sys-legend"><span><i style="background:var(--c1)"></i>Our system</span><span><i style="background:var(--c0)"></i>Nifty 50</span></div>')}
   </div>
-  <h3 class="sys-noteshead">How these numbers are calculated</h3><div class="sys-notes" id="notes"></div>`;
+  <div class="notes-top"><h3 class="sys-noteshead">How these numbers are calculated</h3>${link}</div><div class="sys-notes" id="notes"></div>`;
 
   function fail() {
     ["c-equity", "c-calendar", "c-months", "c-hist", "c-bridge", "c-week"].forEach((i) => { $(i).innerHTML = '<div class="plot-empty">Performance is temporarily unavailable. Please try again in a few minutes.</div>'; });

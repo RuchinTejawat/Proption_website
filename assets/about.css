@@ -53,3 +53,13 @@
 .ab-list { list-style: none; margin: 12px 0 0; padding: 0; } .ab-list li { position: relative; padding: 9px 0 9px 24px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--text-2); line-height: 1.5; } .ab-list li:last-child { border-bottom: 0; }
 .ab-list li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .ab .sys-top > p + p { margin-top: 14px; }
+
+/* Both sides filled */
+.ab-body { max-width: none; margin: 0; }
+.ab-split.wide { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); } .ab-split .sys-note { margin: 0; } .ab-split .sys-note p { max-width: none; }
+.ab-split.wide .tbl th { width: auto; } .ab-split.wide .tbl th:first-child { width: 130px; }
+.ab-end { margin-bottom: 56px; } .ab-end .ab-talk { margin: 0; padding: 24px 26px; background: var(--bg-2); border-radius: var(--radius); align-content: center; } .ab-end .ab-talk h2 { font-size: 26px; }
+.ab-id { display: flex; gap: 20px; align-items: center; margin-bottom: 4px; } .ab-id .ab-face { margin: 0; width: 132px; height: 132px; flex: none; } .ab-person .ab-role { min-height: 0; }
+@media (max-width: 1000px) { .ab-person { flex-direction: column; gap: 0; } }
+@media (max-width: 900px) { .ab-split.wide, .ab-end { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .ab-id { gap: 14px; } .ab-id .ab-face { width: 92px; height: 92px; } }
