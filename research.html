@@ -9,18 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=37" />
-  <link rel="stylesheet" href="assets/system.css?v=5" />
+  <link rel="stylesheet" href="assets/styles.css?v=38" />
+  <link rel="stylesheet" href="assets/system.css?v=6" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
 
   <main class="sys">
-    <section class="container sys-top" id="sys-top"></section>
+    <section class="container sys-top top-split" id="sys-top"></section>
 
     <section class="container sys-sec" id="model">
-      <h2>The pricing model</h2>
-      <p class="sub">Every option has a price on the screen and a price its risk justifies. The model works out the second one for each strike, so we can see where the market is paying more or less than that.</p>
+      <div class="sec-head"><h2>The pricing model</h2><p class="sub">Every option has a price on the screen and a price its risk justifies. The model works out the second one for each strike, so we can see where the market is paying more or less than that.</p></div>
       <ol class="flow" id="flow"></ol>
 
       <div class="card lab">
@@ -66,8 +65,7 @@
     </section>
 
     <section class="container sys-sec" id="position">
-      <h2>From model to position</h2>
-      <p class="sub">We sell index options and buy cheaper ones further out as protection. Orders follow written rules on a fixed intraday schedule. The model shows what the premium is worth; it does not predict the day.</p>
+      <div class="sec-head"><h2>From model to position</h2><p class="sub">We sell index options and buy cheaper ones further out as protection. Orders follow written rules on a fixed intraday schedule. The model shows what the premium is worth; it does not predict the day.</p></div>
       <div class="card lab">
         <div class="lab-head"><div><h3>Shape of a hedged position</h3><p>Uses the index, VIX and days from the pricing lab, priced by the model.</p></div></div>
         <div class="lab-body">
@@ -84,21 +82,21 @@
     </section>
 
     <section class="container sys-sec" id="risk">
-      <h2>Risk limits</h2>
-      <p class="sub">Risk is set before the first trade, then checked for the order, the position, the day and the system itself.</p>
+      <div class="sec-head"><h2>Risk limits</h2><p class="sub">Risk is set before the first trade, then checked for the order, the position, the day and the system itself.</p></div>
       <div class="card sys-card"><div class="tbl" id="t-risk"></div></div>
-      <div class="sys-note"><h3>What these limits cannot do</h3><p>A stop loss is an instruction, not a guaranteed price. In a fast market it can fill at a worse level, and some days have closed past the daily limit. If many stops failed together, hedges would still cap the loss, but at many times the daily limit. Selling options can lose more than the premium received.</p></div>
-      <div class="sys-note"><h3>What the model cannot do</h3><p>Theoretical prices rest on assumptions about volatility and a bell-shaped spread of returns. Markets can move further and faster than that. The tools on this page are illustrations, not advice, and your results may differ with capital, timing, charges and taxes.</p></div>
+      <div class="note-pair"><div class="sys-note"><h3>What these limits cannot do</h3><p>A stop loss is an instruction, not a guaranteed price. In a fast market it can fill at a worse level, and some days have closed past the daily limit. If many stops failed together, hedges would still cap the loss, but at many times the daily limit. Selling options can lose more than the premium received.</p></div>
+      <div class="sys-note"><h3>What the model cannot do</h3><p>Theoretical prices rest on assumptions about volatility and a bell-shaped spread of returns. Markets can move further and faster than that. The tools on this page are illustrations, not advice, and your results may differ with capital, timing, charges and taxes.</p></div></div>
     </section>
 
   </main>
 
   <footer class="footer" id="footer"></footer>
 
-  <script src="site.config.js?v=47"></script>
-  <script src="assets/app.js?v=49"></script>
+  <script src="site.config.js?v=48"></script>
+  <script src="assets/hero.js?v=36"></script>
+  <script src="assets/app.js?v=50"></script>
   <script src="assets/snapshot.js?v=2" defer></script>
   <script src="assets/charts.js?v=3"></script>
-  <script src="assets/system.js?v=6"></script>
+  <script src="assets/system.js?v=7"></script>
 </body>
 </html>

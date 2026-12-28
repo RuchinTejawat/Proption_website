@@ -9,26 +9,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=37" />
-  <link rel="stylesheet" href="assets/system.css?v=4" />
-  <link rel="stylesheet" href="assets/about.css?v=7" />
+  <link rel="stylesheet" href="assets/styles.css?v=38" />
+  <link rel="stylesheet" href="assets/system.css?v=6" />
+  <link rel="stylesheet" href="assets/about.css?v=8" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
 
   <main class="sys ab">
-    <section class="container sys-top">
+    <section class="container sys-top top-split">
+      <div class="top-text">
       <span class="badge">About Us</span>
       <h1>We research options, build the software and trade by rules</h1>
       <p>Proption Fintech is a quantitative research and trading technology firm. We trade Indian index options by rules, using probability-based pricing, live market data and predefined risk limits.</p>
       <p>Our Proption Quant Intraday System has traded live since 2019. It prices NIFTY and SENSEX options against model values, builds hedged positions through the trading day, and closes short exposure before the market close.</p>
       <div data-brochure-slot></div>
+      </div>
+      <div class="top-side">
+        <div id="viz-about"></div>
+        <dl class="top-facts">
+          <div><dt>Trading live since</dt><dd>2019</dd></div>
+          <div><dt>What we trade</dt><dd>NIFTY and SENSEX options</dd></div>
+          <div><dt>Entries</dt><dd>9:20 AM to 2:45 PM</dd></div>
+          <div><dt>Overnight</dt><dd>No short positions held</dd></div>
+        </dl>
+      </div>
       <nav class="sys-jump" aria-label="On this page"><a href="#core-system">Our system</a><a href="#research">Research</a><a href="#technology">Technology</a><a href="#risk-control">Risk control</a><a href="#adapting">Adapting</a><a href="#team">Team</a><a href="#registration">Registration</a></nav>
     </section>
 
     <section class="container sys-sec" id="work">
-      <h2>What we do</h2>
-      <p class="sub">Research, technology and education, each one checking the others: research has to survive real execution, and what we teach has to match what we trade.</p>
+      <div class="sec-head"><h2>What we do</h2><p class="sub">Research, technology and education, each one checking the others: research has to survive real execution, and what we teach has to match what we trade.</p></div>
       <div class="ab-three">
         <div><h3>Research</h3><p>We design options strategies and test them on historical data. The work covers which strike to sell, how close to expiry, when to exit, and how much capital to put behind each entry.</p><a href="research">See our research</a></div>
         <div><h3>Technology</h3><p>We write our own trading software. It reads the market, chooses strikes, places orders, manages exits and records every trade, without anyone placing orders by hand.</p><a href="#technology">See how it is built</a></div>
@@ -37,9 +47,7 @@
     </section>
 
     <section class="container sys-sec" id="core-system">
-      <h2>Our core system</h2>
-      <p class="sub">How the Proption Quant Intraday System finds and manages a trade.</p>
-      <p class="ab-body">The system values option contracts using probability distributions, theoretical pricing models and live market data, then looks for cases where the market price differs from the model’s estimate. The aim is to find favourable option-selling opportunities, and to build and manage each hedged position within risk limits set in advance.</p>
+      <div class="sec-head top"><div><h2>Our core system</h2><p class="sub">How the Proption Quant Intraday System finds and manages a trade.</p></div><p class="ab-body">The system values option contracts using probability distributions, theoretical pricing models and live market data, then looks for cases where the market price differs from the model’s estimate. The aim is to find favourable option-selling opportunities, and to build and manage each hedged position within risk limits set in advance.</p></div>
       <div class="ab-split">
         <div class="card sys-card"><h3>What each trade decision rests on</h3><ul class="ab-list">
           <li>Probability-based option valuation</li>
@@ -59,8 +67,7 @@
     </section>
 
     <section class="container sys-sec" id="research">
-      <h2>How we research</h2>
-      <p class="sub">A backtest that shows a profit is only a starting point. We want to know what could break it.</p>
+      <div class="sec-head"><h2>How we research</h2><p class="sub">A backtest that shows a profit is only a starting point. We want to know what could break it.</p></div>
       <div class="ab-split">
         <div class="card sys-card"><h3>What we test</h3><div class="tbl"><table><tbody>
           <tr><th>Strike</th><td>At the money, out of the money and in the money</td></tr>
@@ -82,8 +89,7 @@
     </section>
 
     <section class="container sys-sec" id="technology">
-      <h2>How the system is built</h2>
-      <p class="sub">Each part has one job. Strategies share the same market data, but run separately, so a fault in one is less likely to stop the others.</p>
+      <div class="sec-head"><h2>How the system is built</h2><p class="sub">Each part has one job. Strategies share the same market data, but run separately, so a fault in one is less likely to stop the others.</p></div>
       <div class="ab-arch" role="img" aria-label="Market data feeds separate strategies, which pass through risk checks to order execution and then to each account. Monitoring watches every layer.">
         <div class="ab-stack">
           <div class="ab-layer"><strong>Market data</strong><span>Live index levels, option chains and contract details, shared by every strategy</span></div>
@@ -103,8 +109,8 @@
     </section>
 
     <section class="container sys-sec" id="risk-control">
-      <h2>How we control risk</h2>
-      <p class="sub">Limits are decided before the market opens, when nobody is under pressure.</p>
+      <div class="sec-head"><h2>How we control risk</h2><p class="sub">Limits are decided before the market opens, when nobody is under pressure.</p></div>
+      <div class="ab-split wide">
       <div class="card sys-card"><div class="tbl"><table>
         <thead><tr><th>Level</th><th>What we control</th></tr></thead>
         <tbody>
@@ -114,12 +120,12 @@
           <tr><th>Each account</th><td>Its own capital, exposure limits and active strategies</td></tr>
           <tr><th>The system</th><td>No new orders if the NIFTY or SENSEX price feed stops</td></tr>
         </tbody></table></div></div>
-      <p class="fine">Limits reduce risk; they do not remove it. In a fast market, a stop can fill at a worse price than planned. See all the <a href="research#risk">risk limits and what they cannot do</a>.</p>
+      <div class="sys-note"><h3>What limits cannot do</h3><p>Limits reduce risk; they do not remove it. In a fast market, a stop can fill at a worse price than planned.</p><p>If many stops failed together, hedges would still cap the loss, but at many times the daily limit. Selling options can lose more than the premium received.</p><p>See all the <a href="research#risk">risk limits and what they cannot do</a>.</p></div>
+      </div>
     </section>
 
     <section class="container sys-sec" id="adapting">
-      <h2>Adapting to rules and markets</h2>
-      <p class="sub">Indian derivatives rules and market conditions keep changing. We review our systems as they do.</p>
+      <div class="sec-head"><h2>Adapting to rules and markets</h2><p class="sub">Indian derivatives rules and market conditions keep changing. We review our systems as they do.</p></div>
       <div class="ab-three">
         <div><h3>Regulatory changes</h3><p>We update our trading models and position-limit checks when SEBI or the exchanges change margin rules, lot sizes or contract specifications.</p></div>
         <div><h3>Market conditions</h3><p>We recalibrate our pricing models and probability distributions as volatility and liquidity shift, including changes within the trading day.</p></div>
@@ -128,7 +134,7 @@
     </section>
 
     <section class="container sys-sec" id="principles">
-      <h2>Our principles</h2>
+      <div class="sec-head"><h2>Our principles</h2><p class="sub">Four rules we follow in our research, our trading and our reporting.</p></div>
       <div class="sys-notes">
         <div><h4>Rules before opinions</h4><p>Strategies are written down in full, so they can be repeated and checked by someone else.</p></div>
         <div><h4>Losses are shown too</h4><p>We publish drawdowns and losing days next to the returns.</p></div>
@@ -138,21 +144,21 @@
     </section>
 
     <section class="container sys-sec" id="team">
-      <h2>The team</h2>
-      <p class="sub">Research and engineering, working on the same system.</p>
+      <div class="sec-head"><h2>The team</h2><p class="sub">Research and engineering, working on the same system.</p></div>
       <div id="ab-team"></div>
     </section>
 
     <section class="container sys-sec" id="registration">
-      <div class="sys-note"><h3>Our registration status</h3><p id="ab-reg"></p></div>
-      <div class="ab-talk"><div><h2>Talk to us</h2><p>Ask about the strategy, the technology or the Academy.</p></div><a class="btn btn-primary" id="ab-call" target="_blank" rel="noopener">Book a Call</a></div>
+      <div class="ab-split ab-end"><div class="sys-note"><h3>Our registration status</h3><p id="ab-reg"></p></div>
+      <div class="ab-talk"><div><h2>Talk to us</h2><p>Ask about the strategy, the technology or the Academy.</p></div><a class="btn btn-primary" id="ab-call" target="_blank" rel="noopener">Book a Call</a></div></div>
     </section>
   </main>
 
   <footer class="footer" id="footer"></footer>
 
-  <script src="site.config.js?v=47"></script>
-  <script src="assets/app.js?v=49"></script>
-  <script src="assets/about.js?v=5"></script>
+  <script src="site.config.js?v=48"></script>
+  <script src="assets/hero.js?v=36"></script>
+  <script src="assets/app.js?v=50"></script>
+  <script src="assets/about.js?v=6"></script>
 </body>
 </html>
