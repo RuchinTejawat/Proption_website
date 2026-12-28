@@ -35,6 +35,9 @@
     const { MN, minus, sg, num, lakh, nice, sum, ticks, phi } = window.ProptionCharts;
     const parse = (h) => new DOMParser().parseFromString(h, "text/html"), AB = parse(aboutHtml), RS = parse(researchHtml);
     const tx = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
+    // Pages get rearranged, so find a card by its heading or its chart, not by the section it sits in. Missing text is logged.
+    const found = (el, what) => { if (!el || !tx(el)) console.warn(`[site] brochure: "${what}" was not found on the page`); return el; };
+    const card = (D, title) => found([...D.querySelectorAll(".card")].find((e) => tx(e.querySelector("h3")) === title), title);
     const one = (D, q) => tx(D.querySelector(q)), many = (D, q, ...parts) => [...D.querySelectorAll(q)].map((e) => parts.map((p) => tx(e.querySelector(p))));
     const s = d.stats, x = d.detail, bm = d.benchmark && d.benchmark.length ? d.benchmark : null, days = x.daily, yr = d.period.to.slice(0, 4);
     const stamp = new Date(d.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
@@ -139,8 +142,8 @@
     p("Return and drawdown are measured on average capital, after charges and before tax. Past performance does not guarantee future returns. Proption Fintech is not a SEBI-registered entity; see the last page.", M, 758, CW, { z: 8.5, c: "#b8c6ee", lh: 12.5 });
 
     // ─── 2. About us ───────────────────────────────────────────────────────
-    page("About us"); h1(one(AB, ".sys-top h1"), one(AB, ".sys-top > p"));
-    y += p(tx(AB.querySelectorAll(".sys-top > p")[1]), M, y - 6, CW * 0.94, { z: 10, lh: 15 }) + 10;
+    page("About us"); const intro = [...AB.querySelectorAll(".sys-top p")]; found(intro[0], "About us introduction"); h1(one(AB, ".sys-top h1"), tx(intro[0]));
+    if (intro[1]) y += p(tx(intro[1]), M, y - 6, CW * 0.94, { z: 10, lh: 15 }) + 10;
     h2("What we do"); y += 14; blocks(many(AB, "#work .ab-three > div", "h3", "p"), 3); y += 5;
     // Core system. (The risk limits have their own page in the Research part.)
     h2(one(AB, "#core-system h2")); y += 12; y += p(one(AB, "#core-system .ab-body"), M, y, CW, { z: 9.3 }) + 7;
@@ -186,16 +189,16 @@
     h2("Probability of each close, and what the options pay"); y += 10; y += p(`${E.title}, at-the-money strike. India VIX ${E.vix}%, ${E.days} days left.`, M, y, CW, { z: 8.8, c: C.mute }) + 2;
     { const Sx = E.spot, K = Math.round(Sx / 100) * 100, z = sdp(Sx, E.vix, E.days), R = 3.2 * z, n = 41, h = 165, gx = (v) => M + ((v - Sx + R) / (2 * R)) * CW, b = y + h; for (let i = 0; i < n; i++) { const a = Sx - R + (2 * R * i) / n, m = a + R / n; bar(gx(a) + 0.8, CW / n - 1.6, b, b - (phi((m - Sx) / z) / phi(0)) * h * 0.94, C.soft); }
       const ym = R + Math.abs(Sx - K), f = (v) => b - (v / ym) * h; poly([[gx(Sx - R), f(K - Sx + R)], [gx(K), b]], { line: "#0b8a63", w: 1.7 }); poly([[gx(K), b], [gx(Sx + R), f(Sx + R - K)]], { line: C.orange, w: 1.7 }); ln(M, b, W - M, b, C.axis); ln(gx(Sx), y, gx(Sx), b, C.axis, 0.7, [3, 3]); [-2, -1, 0, 1, 2].forEach((q) => t(num(Sx + q * z), gx(Sx + q * z), b + 12, { z: 8, c: C.mute, a: "center" })); y = b + 30; legend([[C.soft, "Probability of each close"], [C.orange, "Call payoff"], ["#0b8a63", "Put payoff"]], M, y); y += 34; }
-    h2("The formulas");
-    { const rows = [...RS.querySelectorAll("#model .tbl tbody tr")], w = [112, 212]; y += 18; rows.forEach((r, i) => { const c = r.children; t(tx(c[0]), M, y, { f: "b", z: 9, c: C.ink }); let X = M + w[0]; c[1].childNodes.forEach((q) => { const sb = q.nodeName === "SUB", str = q.textContent, z = sb ? 6.4 : 9.2; t(str, X, y + (sb ? 2 : 0), { z, c: C.ink }); X += wide(str, "r", z); }); const hh = p(tx(c[2]), M + w[0] + w[1], y, CW - w[0] - w[1], { z: 9, lh: 12.6 }); y += hh - 12.6 + 7; if (i < rows.length - 1) ln(M, y, W - M, y); y += 13; }); y += 4; }
-    { const f = [...RS.querySelectorAll("#model .fine")].at(-1); if (f) fine(tx(f)); }
+    h2("The formulas"); const FC = card(RS, "The formulas");
+    { const rows = [...(FC ? FC.querySelectorAll("tbody tr") : [])], w = [112, 212]; y += 18; rows.forEach((r, i) => { const c = r.children; t(tx(c[0]), M, y, { f: "b", z: 9, c: C.ink }); let X = M + w[0]; c[1].childNodes.forEach((q) => { const sb = q.nodeName === "SUB", str = q.textContent, z = sb ? 6.4 : 9.2; t(str, X, y + (sb ? 2 : 0), { z, c: C.ink }); X += wide(str, "r", z); }); const hh = p(tx(c[2]), M + w[0] + w[1], y, CW - w[0] - w[1], { z: 9, lh: 12.6 }); y += hh - 12.6 + 7; if (i < rows.length - 1) ln(M, y, W - M, y); y += 13; }); y += 4; }
+    { const f = FC && FC.querySelector(".fine"); if (f) fine(tx(f)); }
 
     // ─── 6. Research: prices, position ─────────────────────────────────────
     page("Research"); h1("From price to position", one(RS, "#position .sub"));
     h2("Market price against model price"); y += 10; y += p(`${E.title}. Call and put combined, in index points, with the gap above each pair.`, M, y, CW, { z: 8.8, c: C.mute }) + 4;
     { const R = E.rows.map(([K, c, q]) => [K, c + q, both(K, E.days)]), all = R.flatMap((r) => [r[1], r[2]]), lo = Math.floor(Math.min(...all) / 25 - 0.4) * 25, hi = Math.ceil(Math.max(...all) / 25) * 25, h = 150, pl = 28, f = (v) => y + 12 + (1 - (v - lo) / (hi - lo)) * h, sp = (CW - pl) / R.length;
       ticks(lo, hi, 4).forEach((v) => { ln(M + pl, f(v), W - M, f(v), C.grid); t(num(v), M + pl - 6, f(v) + 3, { z: 8, c: C.mute, a: "right" }); }); R.forEach(([K, a, m], i) => { const cx = M + pl + sp * i + sp / 2; ln(cx, f(a), cx, f(m), C.axis, 2); [[m, C.blue], [a, C.orange]].forEach(([v, c]) => { doc.setFillColor(c); doc.circle(cx, f(v), 4, "F"); }); t(`${a > m ? "+" : ""}${num(a - m)}`, cx, Math.min(f(a), f(m)) - 8, { f: "b", z: 8.5, c: C.ink, a: "center" }); t(num(K), cx, y + h + 27, { z: 8, c: C.mute, a: "center" }); }); y += h + 48; legend([[C.orange, "Market"], [C.blue, "Model"]], M, y); y += 16; }
-    { const f = RS.querySelector("#model figure .fine"); if (f) fine(tx(f)); y += 22; }
+    { const g = RS.querySelector("#c-gap"), f = found(g && g.closest("figure").querySelector(".fine"), "note under market price against model price"); if (f) fine(tx(f)); y += 22; }
     { const Sx = E.spot, z = sdp(Sx, E.vix, E.days), r = (v) => Math.round(v / 100) * 100, c1 = r(Sx + 0.3 * z), p1 = r(Sx - 0.3 * z), c2 = r(c1 + 2 * z), p2 = r(p1 - 2 * z), pr = (K, k) => price(Sx, K, E.vix, E.days, k), cr = pr(c1, 1) + pr(p1, -1) - pr(c2, 1) - pr(p2, -1), pay = (v) => cr - Math.max(v - c1, 0) + Math.max(v - c2, 0) - Math.max(p1 - v, 0) + Math.max(p2 - v, 0), mxL = Math.max(c2 - c1, p1 - p2) - cr, bu = c1 + cr, bl = p1 - cr;
       h2("Shape of a hedged position"); y += 10; y += p(`Example priced by the model: sell the ${num(p1)} put and ${num(c1)} call, buy the ${num(p2)} put and ${num(c2)} call.`, M, y, CW, { z: 8.8, c: C.mute }) + 12;
       const h = 150, lo = p2 - 0.5 * z, hi = c2 + 0.5 * z, gx = (v) => M + ((v - lo) / (hi - lo)) * CW, f = (v) => y + ((cr - v) / (cr + mxL)) * h, o = f(0), pts = [lo, p2, p1, c1, c2, hi].map((v) => [gx(v), f(pay(v))]);
