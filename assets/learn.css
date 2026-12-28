@@ -95,3 +95,6 @@ a.ls-card h3 { font-size: 24px; } .ac-head { margin: 0 0 2px; font-weight: 600; 
 .ls-thumb.long .ls-tx b { font-size: 5.9cqw; } #academy .ac-view > .sub { margin-bottom: 32px; } .ls-web .ls-count { margin-top: 24px; }
 @media (max-width: 900px) { .ls-feat { grid-template-columns: minmax(0, 1fr); } .ls-web { grid-template-areas: "pic" "info" "who"; grid-template-rows: none; } }
 .ac-view { scroll-margin-top: 240px; } .ls-left div.ls-block { padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; }
+#ac-who { grid-area: who; } #ac-who .ls-who { margin: 0; } #ac-who .ls-who p { margin: 4px 0 0; color: var(--text-2); font-size: 15px; max-width: 56ch; }
+.ac-facts { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0; } .ac-facts dt { font-size: 14px; color: var(--muted); } .ac-facts dd { margin: 2px 0 0; font-weight: 600; } .ls-web .ls-fee { margin-top: 4px; }
+.ls-info .ls-block { margin: 4px 0 0; background: var(--card); } .ls-info div.ls-block { padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; }

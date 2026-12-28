@@ -188,16 +188,14 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     <div class="ac-view" id="webinars" hidden></div>
     <div class="ac-view" id="classes" hidden></div>
     <div class="ac-view" id="courses" hidden><h2>${esc(A.recordedTitle)}</h2><p class="sub">${esc(A.recordedText)}</p>
-    <div class="product amber">
-      <div><span class="chip">${esc(A.tag)}</span><h3>${esc(A.name)}</h3><p>${esc(A.text)}</p>${feats(A.features)}
-      </div>
-      <div class="side">
-        ${A.fee ? `<div class="k-label">Program Fee</div><div class="big">${esc(A.fee)}</div><div class="note">${esc(A.feeNote || "")}</div>`
-                : `<div class="k-label" style="margin-bottom:12px">Program Details</div>`}
-        ${A.details.map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}
-        <a class="btn btn-primary btn-block" id="curr-btn" href="${esc(link(S.links.curriculum))}"${ext(S.links.curriculum)}>${esc(A.cta)} ${I.arrow}</a>
-      </div>
-    </div></div>
+    <article class="ls-feat ls-web"><div class="ls-left" id="ac-pic"></div>
+      <div class="ls-info"><p class="ls-when"><span>Recorded course</span>${esc(A.tag)}</p>
+        <h3>${esc(A.name)}</h3><p class="ls-sum">${esc(A.text)}</p>
+        <ul class="ls-tags">${A.features.map((x) => `<li>${esc((x.strong + " " + x.text).trim())}</li>`).join("")}</ul>
+        <dl class="ac-facts">${A.details.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        ${A.fee ? `<p class="ls-fee"><b>${esc(A.fee)}</b> ${esc(A.feeNote || "")}</p>` : ""}
+        <div class="ls-go"><a class="btn btn-primary" id="curr-btn" href="${esc(link(S.links.curriculum))}"${ext(S.links.curriculum)}>${esc(A.cta)} ${I.arrow}</a></div></div>
+      <div id="ac-who"></div></article></div>
     <div class="ls-note"><strong>Please note</strong><p>${esc(L.note)}</p></div>`;
   if (A.mentor) {
     const MT = A.mentor;

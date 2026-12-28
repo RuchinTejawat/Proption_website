@@ -91,8 +91,10 @@
       return s ? one(id, L[id].title, thumb(s), range(s), s.title, s.price ? `₹${s.price.toLocaleString("en-IN")} ${L.priceNote}, ${s.platform}` : `Free, ${s.platform}`, cta) : one(id, L[id].title, blank, "", up ? "Dates coming soon" : "", up ? "" : L[id].text, cta);
     };
     const steps = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMaxYMax slice">${[0, 1, 2, 3, 4, 5].map((i) => `<rect class="${i === 5 ? "b1" : "b2"}" x="${182 + i * 21}" y="${140 - i * 17}" width="17" height="${26 + i * 17}" rx="2"/>`).join("")}<path class="x" d="M176 166H312"/></svg>`;
+    const course = `<div class="ls-thumb ch long" aria-hidden="true">${steps}<div class="ls-tx"><span>Recorded course</span><b>${esc(A.name)}</b><i>${n} modules</i></div><em>${esc(A.badge)}</em></div>`;
+    $("ac-pic").innerHTML = course; $("ac-who").innerHTML = who({});   // the Courses tab
     $("ac-paths").innerHTML = live("webinars", "See webinars") + live("classes", "See live classes")
-      + one("courses", A.recordedTitle, `<div class="ls-thumb ch" aria-hidden="true">${steps}<div class="ls-tx"><span>Recorded course</span><b>${esc(A.name)}</b><i>${n} modules</i></div></div>`, "", A.name, "Recorded, at your own pace", "See the course");
+      + one("courses", A.recordedTitle, course, "", A.name, "Recorded, at your own pace", "See the course");
     $("ac-paths").querySelectorAll("img[data-own]").forEach((im) => { im.onerror = () => { im.parentNode.outerHTML = drawn(up.find((s) => s.id === im.dataset.own)); }; });
   }
 
@@ -139,13 +141,12 @@
 
   function feature(s) {
     const n = S.academy.curriculum.modules.length;
-    return `<article class="ls-feat${s.price ? "" : " ls-web"}" id="${esc(s.id)}"><div class="ls-left">${thumb(s)}${s.price ? schedule(s) : ""}</div>
+    return `<article class="ls-feat ls-web" id="${esc(s.id)}"><div class="ls-left">${thumb(s)}</div>
       <div class="ls-info"><p class="ls-when"><span>Next ${kindOf(s).toLowerCase()}</span>${range(s)}</p>
         <h3>${esc(s.title)}</h3>
-        ${s.summary ? `<p class="ls-sum">${esc(s.summary)}</p>` : s.price ? `<p class="ls-sum">All ${n} modules of the ${esc(S.academy.name)}, taught live.</p>` : ""}${points(s)}
-        ${s.price ? who(s) : ""}
+        ${s.summary ? `<p class="ls-sum">${esc(s.summary)}</p>` : s.price ? `<p class="ls-sum">All ${n} modules of the ${esc(S.academy.name)}, taught live.</p>` : ""}${points(s)}${s.price ? schedule(s) : ""}
         ${s.status === "Open" ? `<div class="ls-count" data-start="${s.start}"><p>Starts in</p><div>${["Days", "Hours", "Min", "Sec"].map((x) => `<span><b>00</b>${x}</span>`).join("")}</div></div>` : ""}
-        ${price(s)}${buttons(s)}<p class="ls-bits">${meta(s)}</p></div>${s.price ? "" : who(s)}</article>`;
+        ${price(s)}${buttons(s)}<p class="ls-bits">${meta(s)}</p></div>${who(s)}</article>`;
   }
   function card(s) {
     return `<article class="ls-card" id="${esc(s.id)}">${thumb(s)}<div><p class="ls-when">${range(s)}</p><h3>${esc(s.title)}</h3><p class="ls-by">With ${esc(teacher(s).name)}</p>${s.summary ? `<p class="ls-sum">${esc(s.summary)}</p>` : ""}${s.price ? schedule(s) : points(s)}${price(s)}${buttons(s)}<p class="ls-bits">${meta(s)}</p></div></article>`;
