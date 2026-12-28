@@ -9,15 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=39" />
-  <link rel="stylesheet" href="assets/system.css?v=6" />
+  <link rel="stylesheet" href="assets/styles.css?v=40" />
+  <link rel="stylesheet" href="assets/system.css?v=7" />
   <link rel="stylesheet" href="assets/about.css?v=8" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
 
   <main class="sys ab">
-    <section class="container sys-top top-split">
+    <section class="container sys-top top-split blk b-blue">
       <div class="top-text">
       
       <h1>We research options, build the software and trade by rules</h1>
@@ -37,7 +37,7 @@
       <nav class="sys-jump" aria-label="On this page"><a href="#core-system">Our system</a><a href="#research">Research</a><a href="#technology">Technology</a><a href="#risk-control">Risk control</a><a href="#adapting">Adapting</a><a href="#team">Team</a><a href="#registration">Registration</a></nav>
     </section>
 
-    <section class="container sys-sec" id="work">
+    <section class="container sys-sec blk b-white" id="work">
       <div class="sec-head"><h2>What we do</h2><p class="sub">Research, technology and education, each one checking the others: research has to survive real execution, and what we teach has to match what we trade.</p></div>
       <div class="ab-three">
         <div><h3>Research</h3><p>We design options strategies and test them on historical data. The work covers which strike to sell, how close to expiry, when to exit, and how much capital to put behind each entry.</p><a href="research">See our research</a></div>
@@ -46,7 +46,7 @@
       </div>
     </section>
 
-    <section class="container sys-sec" id="core-system">
+    <section class="container sys-sec blk b-blue" id="core-system">
       <div class="sec-head top"><div><h2>Our core system</h2><p class="sub">How the Proption Quant Intraday System finds and manages a trade.</p></div><p class="ab-body">The system values option contracts using probability distributions, theoretical pricing models and live market data, then looks for cases where the market price differs from the model’s estimate. The aim is to find favourable option-selling opportunities, and to build and manage each hedged position within risk limits set in advance.</p></div>
       <div class="ab-split">
         <div class="card sys-card"><h3>What each trade decision rests on</h3><ul class="ab-list">
@@ -66,7 +66,7 @@
       <p class="fine">A price gap is not a guaranteed profit, and the model can be wrong. See <a href="research">how the pricing model works</a>.</p>
     </section>
 
-    <section class="container sys-sec" id="research">
+    <section class="container sys-sec blk b-white" id="research">
       <div class="sec-head"><h2>How we research</h2><p class="sub">A backtest that shows a profit is only a starting point. We want to know what could break it.</p></div>
       <div class="ab-split">
         <div class="card sys-card"><h3>What we test</h3><div class="tbl"><table><tbody>
@@ -88,7 +88,7 @@
       <p class="fine">Backtests are simulations on past data. They are not live results and do not predict future returns.</p>
     </section>
 
-    <section class="container sys-sec" id="technology">
+    <section class="container sys-sec blk b-blue" id="technology">
       <div class="sec-head"><h2>How the system is built</h2><p class="sub">Each part has one job. Strategies share the same market data, but run separately, so a fault in one is less likely to stop the others.</p></div>
       <div class="ab-arch" role="img" aria-label="Market data feeds separate strategies, which pass through risk checks to order execution and then to each account. Monitoring watches every layer.">
         <div class="ab-stack">
@@ -108,7 +108,7 @@
       </div>
     </section>
 
-    <section class="container sys-sec" id="risk-control">
+    <section class="container sys-sec blk b-white" id="risk-control">
       <div class="sec-head"><h2>How we control risk</h2><p class="sub">Limits are decided before the market opens, when nobody is under pressure.</p></div>
       <div class="ab-split wide">
       <div class="card sys-card"><div class="tbl"><table>
@@ -124,7 +124,7 @@
       </div>
     </section>
 
-    <section class="container sys-sec" id="adapting">
+    <section class="container sys-sec blk b-blue" id="adapting">
       <div class="sec-head"><h2>Adapting to rules and markets</h2><p class="sub">Indian derivatives rules and market conditions keep changing. We review our systems as they do.</p></div>
       <div class="ab-three">
         <div><h3>Regulatory changes</h3><p>We update our trading models and position-limit checks when SEBI or the exchanges change margin rules, lot sizes or contract specifications.</p></div>
@@ -133,7 +133,7 @@
       </div>
     </section>
 
-    <section class="container sys-sec" id="principles">
+    <section class="container sys-sec blk b-white" id="principles">
       <div class="sec-head"><h2>Our principles</h2><p class="sub">Four rules we follow in our research, our trading and our reporting.</p></div>
       <div class="sys-notes">
         <div><h4>Rules before opinions</h4><p>Strategies are written down in full, so they can be repeated and checked by someone else.</p></div>
@@ -143,12 +143,12 @@
       </div>
     </section>
 
-    <section class="container sys-sec" id="team">
+    <section class="container sys-sec blk b-blue" id="team">
       <div class="sec-head"><h2>The team</h2><p class="sub">Research and engineering, working on the same system.</p></div>
       <div id="ab-team"></div>
     </section>
 
-    <section class="container sys-sec" id="registration">
+    <section class="container sys-sec blk b-white" id="registration">
       <div class="ab-split ab-end"><div class="sys-note"><h3>Our registration status</h3><p id="ab-reg"></p></div>
       <div class="ab-talk"><div><h2>Talk to us</h2><p>Ask about the strategy, the technology or the Academy.</p></div><a class="btn btn-primary" id="ab-call" target="_blank" rel="noopener">Book a Call</a></div></div>
     </section>
@@ -158,7 +158,7 @@
 
   <script src="site.config.js?v=48"></script>
   <script src="assets/hero.js?v=36"></script>
-  <script src="assets/app.js?v=51"></script>
+  <script src="assets/app.js?v=52"></script>
   <script src="assets/about.js?v=6"></script>
 </body>
 </html>

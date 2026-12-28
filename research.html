@@ -9,16 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=39" />
-  <link rel="stylesheet" href="assets/system.css?v=6" />
+  <link rel="stylesheet" href="assets/styles.css?v=40" />
+  <link rel="stylesheet" href="assets/system.css?v=7" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
 
   <main class="sys">
-    <section class="container sys-top top-split" id="sys-top"></section>
+    <section class="container sys-top top-split blk b-blue" id="sys-top"></section>
 
-    <section class="container sys-sec" id="model">
+    <section class="container sys-sec blk b-white" id="model">
       <div class="sec-head"><h2>The pricing model</h2><p class="sub">Every option has a price on the screen and a price its risk justifies. The model works out the second one for each strike, so we can see where the market is paying more or less than that.</p></div>
       <ol class="flow" id="flow"></ol>
 
@@ -38,6 +38,9 @@
         </div>
       </div>
 
+    </section>
+
+    <section class="container sys-sec blk b-blue">
       <div class="sys-grid">
         <figure class="card sys-card full"><figcaption><h3>Theoretical price across strikes and time</h3><p>Call and put combined, in index points, for the index and VIX set in the lab. Darker is higher.</p></figcaption>
           <div class="plot scroll-x" id="c-surface"></div></figure>
@@ -47,6 +50,9 @@
           <p class="fine">A gap in the seller’s favour is not a guaranteed profit. The model can be wrong, and the market may be pricing a risk it does not see. Illustration only, not a trade recommendation.</p></figure>
       </div>
 
+    </section>
+
+    <section class="container sys-sec blk b-white">
       <figure class="card sys-card" id="eod"><figcaption><h3>Model price against market price, end of day</h3><p id="eod-asof">Loading the latest end-of-day snapshot…</p></figcaption>
         <div class="eod-grid" id="eod-tables"></div>
         <p class="fine">Prices at the close of the date shown, updated once each trading day after the market closes. "Theoretical price" is the model's price for each strike. Educational illustration only, not a recommendation to buy or sell any option.</p></figure>
@@ -64,7 +70,7 @@
         <p class="fine">S is the index level, K the strike, C and P the call and put prices, T days to expiry, r a possible return and φ the normal density.</p></div>
     </section>
 
-    <section class="container sys-sec" id="position">
+    <section class="container sys-sec blk b-blue" id="position">
       <div class="sec-head"><h2>From model to position</h2><p class="sub">We sell index options and buy cheaper ones further out as protection. Orders follow written rules on a fixed intraday schedule. The model shows what the premium is worth; it does not predict the day.</p></div>
       <div class="card lab">
         <div class="lab-head"><div><h3>Shape of a hedged position</h3><p>Uses the index, VIX and days from the pricing lab, priced by the model.</p></div></div>
@@ -81,7 +87,7 @@
         <div class="plot" id="c-slots"></div></figure>
     </section>
 
-    <section class="container sys-sec" id="risk">
+    <section class="container sys-sec blk b-white" id="risk">
       <div class="sec-head"><h2>Risk limits</h2><p class="sub">Risk is set before the first trade, then checked for the order, the position, the day and the system itself.</p></div>
       <div class="card sys-card"><div class="tbl" id="t-risk"></div></div>
       <div class="note-pair"><div class="sys-note"><h3>What these limits cannot do</h3><p>A stop loss is an instruction, not a guaranteed price. In a fast market it can fill at a worse level, and some days have closed past the daily limit. If many stops failed together, hedges would still cap the loss, but at many times the daily limit. Selling options can lose more than the premium received.</p></div>
@@ -94,7 +100,7 @@
 
   <script src="site.config.js?v=48"></script>
   <script src="assets/hero.js?v=36"></script>
-  <script src="assets/app.js?v=51"></script>
+  <script src="assets/app.js?v=52"></script>
   <script src="assets/snapshot.js?v=2" defer></script>
   <script src="assets/charts.js?v=3"></script>
   <script src="assets/system.js?v=8"></script>
