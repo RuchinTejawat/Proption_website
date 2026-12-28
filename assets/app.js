@@ -177,7 +177,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     <div class="ac-view" id="overview">
     <div class="${A.visual ? "acad-head" : ""}">
       <div>
-        <span class="badge orange">${I.book}${esc(A.badge)}</span>
         <h2>${esc(A.titleA)} <span class="o">${esc(A.titleB)}</span></h2>
         <p class="sub">${esc(A.overviewText)}</p>
         <h3 class="ac-topics-h">${esc(A.topicsTitle)}</h3>

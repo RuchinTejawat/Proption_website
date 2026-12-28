@@ -102,3 +102,4 @@ a.ls-card h3 { font-size: 24px; } .ac-head { margin: 0 0 2px; font-weight: 600; 
 #academy .ac-topics-h { font: 600 18px/1.4 var(--font); letter-spacing: 0; margin: 28px 0 12px; } .ac-topics { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 24px; }
 .ac-topics li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4; color: var(--text); padding-top: 2px; } .ac-topics span { flex: none; width: 28px; height: 28px; margin-top: -3px; border-radius: 50%; display: grid; place-items: center; background: rgba(11, 110, 79, .1); color: #0b6e4f; font-weight: 600; font-size: 14px; }
 .ac-pick { margin-top: 48px; } @media (max-width: 600px) { .ac-topics { grid-template-columns: minmax(0, 1fr); } }
+#academy .acad-head h2 { margin-top: -6px; }
