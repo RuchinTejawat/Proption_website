@@ -198,7 +198,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     </div>
     <div class="ac-view" id="webinars" hidden></div>
     <div class="ac-view" id="classes" hidden></div>
-    <div class="ac-view" id="courses" hidden><div class="sec-head"><h2>${esc(A.recordedTitle)}</h2><p class="sub">${esc(A.recordedText)}</p></div>
+    <div class="ac-view" id="courses" hidden><h2>${esc(A.recordedTitle)}</h2>
     <article class="ls-feat ls-web"><div class="ls-left" id="ac-pic"></div>
       <div class="ls-info"><p class="ls-when"><span>Recorded course</span>${esc(A.tag)}</p>
         <h3>${esc(A.name)}</h3><p class="ls-sum">${esc(A.text)}</p>

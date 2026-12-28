@@ -58,7 +58,7 @@
   }
 
   async function listPage() {
-    ["webinars", "classes"].forEach((id) => { $(id).innerHTML = `<div class="sec-head"><h2>${esc(L[id].title)}</h2><p class="sub">${esc(L[id].text)}</p></div><p class="ls-meta">Loading sessions…</p>`; });
+    ["webinars", "classes"].forEach((id) => { $(id).innerHTML = `<h2>${esc(L[id].title)}</h2><p class="ls-meta">Loading sessions…</p>`; });
     paths(null); show(true);
     $("academy").addEventListener("click", (e) => {
       const t = e.target.closest('a[href^="#"]'), id = t && t.getAttribute("href").slice(1);
@@ -102,7 +102,7 @@
   const isWebinar = (s) => s.type === "Webinar" && !s.price;
   function section(id, list, past) {
     const T = L[id], main = nextOf(list);   // the large one
-    $(id).innerHTML = `<div class="sec-head"><h2>${esc(T.title)}</h2><p class="sub">${esc(T.text)}</p></div>` + (main ? feature(main) + (list.length > 1 ? `<h3 class="ls-more">${esc(T.more)}</h3><div class="ls-cards">${list.filter((s) => s !== main).map(card).join("")}</div>` : "")
+    $(id).innerHTML = `<h2>${esc(T.title)}</h2>` + (main ? feature(main) + (list.length > 1 ? `<h3 class="ls-more">${esc(T.more)}</h3><div class="ls-cards">${list.filter((s) => s !== main).map(card).join("")}</div>` : "")
       : `<div class="ls-empty"><p>${esc(T.empty)}</p><a class="btn btn-primary" href="${esc(wa(T.ask))}" target="_blank" rel="noopener">Tell me about the next one</a></div>`)
       + (past.length ? `<div class="ls-past"><h3>${esc(T.past)}</h3><ul>${past.map((s) => `<li>${esc(s.title)}<span>${f(s.start, { day: "numeric", month: "short", year: "numeric" })}</span></li>`).join("")}</ul></div>` : "");
     $(id).querySelectorAll(".ls-thumb img[data-own]").forEach((im) => { im.onerror = () => { im.parentNode.outerHTML = drawn(list.find((s) => s.id === im.dataset.own)); }; });

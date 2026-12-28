@@ -108,3 +108,4 @@ a.ls-card h3 { font-size: 24px; } .ac-head { margin: 0 0 2px; font-weight: 600; 
 #academy .ac-view > .sec-head h2 { font-size: clamp(32px, 4vw, 46px); } #academy .ac-view > .sec-head .sub { font-size: 17px; } #academy .ls-note { max-width: none; }
 #academy .ac-view > .sec-head { column-gap: 56px; }
 #webinars .ls-feat { align-items: start; }
+#academy .ac-view > h2 { margin-bottom: 28px; }
