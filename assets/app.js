@@ -196,7 +196,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
         <ul class="ls-tags">${A.features.map((x) => `<li>${esc((x.strong + " " + x.text).trim())}</li>`).join("")}</ul>
         <dl class="ac-facts">${A.details.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
         ${A.fee ? `<p class="ls-fee"><b>${esc(A.fee)}</b> ${esc(A.feeNote || "")}</p>` : ""}
-        <div class="ls-go"><a class="btn btn-primary" id="curr-btn" href="${esc(link(S.links.curriculum))}"${ext(S.links.curriculum)}>${esc(A.cta)} ${I.arrow}</a></div></div>
+        <div class="ls-go"><a class="btn btn-ghost" id="curr-btn" href="${esc(link(S.links.curriculum))}"${ext(S.links.curriculum)}>${esc(A.cta)}</a>${A.curriculum && A.curriculum.enrollLink ? `<a class="btn btn-primary" href="${esc(A.curriculum.enrollLink)}" target="_blank" rel="noopener">${esc(A.curriculum.enrollLabel)} ${I.arrow}</a>` : ""}</div></div>
       <div id="ac-who"></div></article></div>
     <div class="ls-note"><strong>Please note</strong><p>${esc(L.note)}</p></div>`;
   if (A.mentor) {
