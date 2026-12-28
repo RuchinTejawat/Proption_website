@@ -120,7 +120,7 @@
     const t = teacher(s), photo = !isWebinar(s) && t.photo;
     const art = photo ? `<img src="${esc(s.teacher ? t.photo : t.thumb || t.photo)}" alt="">`
       : curve;
-    return `<div class="ls-thumb ${photo ? "ph" : "ch"}" aria-hidden="true">${art}<div class="ls-tx"><span>${esc(kindOf(s))}</span><b>${esc(s.title)}</b><i>${f(s.start, { day: "numeric", month: "long" })}, ${time(s.start)} IST</i></div><em>${esc(S.academy.badge)}</em></div>`;
+    return `<div class="ls-thumb ${photo ? "ph" : "ch"}${s.title.length > 32 ? " long" : ""}" aria-hidden="true">${art}<div class="ls-tx"><span>${esc(kindOf(s))}</span><b>${esc(s.title)}</b><i>${f(s.start, { day: "numeric", month: "long" })}, ${time(s.start)} IST</i></div><em>${esc(S.academy.badge)}</em></div>`;
   }
 
   function buttons(s) {
@@ -139,13 +139,13 @@
 
   function feature(s) {
     const n = S.academy.curriculum.modules.length;
-    return `<article class="ls-feat" id="${esc(s.id)}"><div class="ls-left">${thumb(s)}${s.price ? schedule(s) : ""}</div>
+    return `<article class="ls-feat${s.price ? "" : " ls-web"}" id="${esc(s.id)}"><div class="ls-left">${thumb(s)}${s.price ? schedule(s) : ""}</div>
       <div class="ls-info"><p class="ls-when"><span>Next ${kindOf(s).toLowerCase()}</span>${range(s)}</p>
         <h3>${esc(s.title)}</h3>
         ${s.summary ? `<p class="ls-sum">${esc(s.summary)}</p>` : s.price ? `<p class="ls-sum">All ${n} modules of the ${esc(S.academy.name)}, taught live.</p>` : ""}${points(s)}
-        ${who(s)}
+        ${s.price ? who(s) : ""}
         ${s.status === "Open" ? `<div class="ls-count" data-start="${s.start}"><p>Starts in</p><div>${["Days", "Hours", "Min", "Sec"].map((x) => `<span><b>00</b>${x}</span>`).join("")}</div></div>` : ""}
-        ${price(s)}${buttons(s)}<p class="ls-bits">${meta(s)}</p></div></article>`;
+        ${price(s)}${buttons(s)}<p class="ls-bits">${meta(s)}</p></div>${s.price ? "" : who(s)}</article>`;
   }
   function card(s) {
     return `<article class="ls-card" id="${esc(s.id)}">${thumb(s)}<div><p class="ls-when">${range(s)}</p><h3>${esc(s.title)}</h3><p class="ls-by">With ${esc(teacher(s).name)}</p>${s.summary ? `<p class="ls-sum">${esc(s.summary)}</p>` : ""}${s.price ? schedule(s) : points(s)}${price(s)}${buttons(s)}<p class="ls-bits">${meta(s)}</p></div></article>`;

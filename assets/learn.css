@@ -88,3 +88,10 @@ a.ls-card h3 { font-size: 24px; } .ac-head { margin: 0 0 2px; font-weight: 600; 
 #overview .mentor { margin-top: 40px; } .ls-tags li { background: var(--card); border: 1px solid var(--line-2); } #academy .ls-note { margin-top: 56px; } .ac-view .ls-past { margin-top: 56px; }
 @media (max-width: 900px) { .ls-cards.ac-paths { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
 @media (max-width: 600px) { .ac-bar nav { gap: 28px; } .ac-view { padding-top: 40px; } .ac-pick { margin-top: 44px; } #academy.page-top { padding-bottom: 48px; } }
+
+/* Webinar: thumbnail and teacher on the left, details on the right, both from the top. On a phone the teacher comes last. */
+#webinars .ls-feat { align-items: start; } .ls-feat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ls-info h3 { font-size: clamp(26px, 2.75vw, 36px); line-height: 1.2; }
+.ls-web { grid-template-areas: "pic info" "who info"; grid-template-rows: auto 1fr; row-gap: 24px; } .ls-web .ls-left { grid-area: pic; } .ls-web .ls-info { grid-area: info; } .ls-web > .ls-who { grid-area: who; margin: 0; } .ls-web > .ls-who p { margin: 4px 0 0; color: var(--text-2); font-size: 15px; max-width: 56ch; }
+.ls-thumb.long .ls-tx b { font-size: 5.9cqw; } #academy .ac-view > .sub { margin-bottom: 32px; } .ls-web .ls-count { margin-top: 24px; }
+@media (max-width: 900px) { .ls-feat { grid-template-columns: minmax(0, 1fr); } .ls-web { grid-template-areas: "pic" "info" "who"; grid-template-rows: none; } }
+.ac-view { scroll-margin-top: 240px; } .ls-left div.ls-block { padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; }
