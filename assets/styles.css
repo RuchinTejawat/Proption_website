@@ -676,3 +676,16 @@ body { background: var(--bg); }
   .doc-cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
 @media (max-width: 600px) { .doc .doc-help li { grid-template-columns: 1fr; } .how div { grid-template-columns: 1fr; gap: 2px; } }
+.sys .top-text h1 { margin-top: -8px; }
+@media (min-width: 901px) { .top-text { display: flex; flex-direction: column; align-items: flex-start; } #sys-top .top-text .sys-jump { margin-top: auto; } #sys-top { align-items: stretch; } }
+@media (max-width: 900px) { .sys .top-text h1 { margin-top: 0; } }
+@media (min-width: 901px) { .ab .top-split { align-items: stretch; } .ab .top-text [data-brochure-slot] { margin-top: auto; } .ab .top-text .bro { margin: 24px 0 8px; } }
+
+/* Same alignment on every page: the text starts on the heading's first line; text and picture start and end level. */
+@media (min-width: 901px) {
+  .sec-head, .sec-head.top, .sec-head.page { align-items: first baseline; }
+  .sec-head > .sub { padding-bottom: 0; } .sec-head.page > .sub { padding-top: 0; }
+  .hero { align-items: stretch; padding-top: 56px; } .hero > div:first-child { display: flex; flex-direction: column; } .hero .hero-ctas { margin-top: auto; }
+}
+.hero.hero h1 { margin-top: -8px; }
+@media (max-width: 900px) { .hero.hero h1 { margin-top: 0; } .sec-head.page > .sub { padding-top: 0; } }

@@ -113,7 +113,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   const H = S.hero;
   $("hero").innerHTML = `
     <div>
-      <span class="badge">${I.shield}${esc(H.badge)}</span>
       <h1><span>${esc(H.line1)}</span><span class="g">${esc(H.line2)}</span><span>${esc(H.line3)}</span><span class="o">${esc(H.line4)}</span></h1>
       <p class="lead">${esc(H.text)}</p>
       <div class="hero-ctas">${btn("strategies", H.primaryCta)}<a class="btn btn-ghost" href="${esc(S.links.watchDemo)}"${ext(S.links.watchDemo)}>${I.play}${esc(H.secondaryCta)}</a></div>
@@ -141,8 +140,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   safe("Performance", () => {
   const P = S.performance;
   $("performance").innerHTML = `
-    <div class="sec-head page"><div><span class="badge">${I.chart}${esc(P.badge)}</span>
-    <h2>${esc(P.titleA)} <span class="g">${esc(P.titleB)}</span></h2>
+    <div class="sec-head page"><div><h2>${esc(P.titleA)} <span class="g">${esc(P.titleB)}</span></h2>
     ${window.ProptionBrochureButton}</div>
     <p class="sub">${esc(P.text)}</p></div>
     <div class="tiles">
@@ -157,8 +155,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   safe("Quant Strategies", () => {
   const M = S.strategy;
   $("strategies").innerHTML = `
-    <div class="sec-head page"><div><span class="badge">${esc(M.badge)}</span>
-    <h2>${esc(M.titleA)} <span class="g">${esc(M.titleB)}</span></h2></div>
+    <div class="sec-head page"><div><h2>${esc(M.titleA)} <span class="g">${esc(M.titleB)}</span></h2></div>
     <p class="sub">${esc(M.intro || "")}</p></div>
     ${(M.visuals || []).length ? `<div class="viz-row">${M.visuals.map((v, i) => `<figure class="viz-fig"><div id="viz-s${i}"></div><figcaption><strong>${esc(v.title)}</strong>${esc(v.caption)}</figcaption></figure>`).join("")}</div>` : ""}
     <div class="product" style="margin-top:40px">
