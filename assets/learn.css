@@ -98,3 +98,7 @@ a.ls-card h3 { font-size: 24px; } .ac-head { margin: 0 0 2px; font-weight: 600; 
 #ac-who { grid-area: who; } #ac-who .ls-who { margin: 0; } #ac-who .ls-who p { margin: 4px 0 0; color: var(--text-2); font-size: 15px; max-width: 56ch; }
 .ac-facts { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0; } .ac-facts dt { font-size: 14px; color: var(--muted); } .ac-facts dd { margin: 2px 0 0; font-weight: 600; } .ls-web .ls-fee { margin-top: 4px; }
 .ls-info .ls-block { margin: 4px 0 0; background: var(--card); } .ls-info div.ls-block { padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; }
+/* Overview: topics and buttons beside the animation */
+#academy .ac-topics-h { font: 600 18px/1.4 var(--font); letter-spacing: 0; margin: 28px 0 12px; } .ac-topics { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 24px; }
+.ac-topics li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4; color: var(--text); padding-top: 2px; } .ac-topics span { flex: none; width: 28px; height: 28px; margin-top: -3px; border-radius: 50%; display: grid; place-items: center; background: rgba(11, 110, 79, .1); color: #0b6e4f; font-weight: 600; font-size: 14px; }
+.ac-pick { margin-top: 48px; } @media (max-width: 600px) { .ac-topics { grid-template-columns: minmax(0, 1fr); } }

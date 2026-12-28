@@ -104,6 +104,8 @@ window.SITE = {
     visualCaption: "Every trade is one draw from a distribution. Watch the law of large numbers build the bell curve: about 68% of outcomes land within ±1σ and 95% within ±2σ.",
     overviewTitle: "Overview",
     overviewText: "Free webinars, live classes and a recorded course on the statistics behind options trading.",
+    topicsTitle: "What you will learn",        // the list comes from the curriculum modules below
+    overviewCta: "See the next free webinar", overviewCta2: "See live classes",
     pickTitle: "Choose how you want to learn",
     recordedTitle: "Courses",
     recordedText: "Recorded, so you can learn at your own pace.",

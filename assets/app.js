@@ -180,6 +180,9 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
         <span class="badge orange">${I.book}${esc(A.badge)}</span>
         <h2>${esc(A.titleA)} <span class="o">${esc(A.titleB)}</span></h2>
         <p class="sub">${esc(A.overviewText)}</p>
+        <h3 class="ac-topics-h">${esc(A.topicsTitle)}</h3>
+        <ol class="ac-topics">${A.curriculum.modules.map((m, i) => `<li><span aria-hidden="true">${i + 1}</span>${esc(m.title.replace(/-/g, "\u2011"))}</li>`).join("")}</ol>
+        <div class="ls-go"><a class="btn btn-primary" href="#webinars">${esc(A.overviewCta)}</a><a class="btn btn-ghost" href="#classes">${esc(A.overviewCta2)}</a></div>
       </div>
       ${A.visual ? `<figure class="ac-viz"><div id="viz-acad"></div><figcaption>${esc(A.visualCaption || "")}</figcaption></figure>` : ""}
     </div>
