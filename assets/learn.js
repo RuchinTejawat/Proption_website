@@ -130,7 +130,7 @@
     const share = `<button type="button" class="ls-share" data-share="${esc(s.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Share</button>`;
     const say = s.status === "Cancelled" ? "This session is cancelled." : s.status !== "Open" ? "Registration is closed." : !s.seatsLeft ? "All seats are taken." : "";
     const go = say ? `<p class="ls-say">${say}</p>`
-      : s.price && !payOnline && L.payLink ? `<a class="btn btn-primary" href="${esc(L.payLink)}" target="_blank" rel="noopener">Enroll Now</a>${L.payNote ? `<small class="ls-paynote">${esc(L.payNote)}</small>` : ""}`
+      : s.price && !payOnline && L.payLink ? `<a class="btn btn-primary" href="${esc(L.payLink)}" target="_blank" rel="noopener">Enroll Now</a>${L.payNote ? `<p class="ls-paynote" role="note"><b>Important:</b> ${esc(L.payNote).replace(/(\+91[\s\d]{10,14}\d)/, (n) => `<a href="https://wa.me/${n.replace(/\D/g, "")}" target="_blank" rel="noopener">${n}</a>`)}</p>` : ""}`
       : s.price && !payOnline ? `<a class="btn btn-primary" href="${esc(enquire(s))}" target="_blank" rel="noopener">Enquire on WhatsApp</a>`
       : `<button type="button" class="btn btn-primary" data-reg="${esc(s.id)}">${s.price ? "Join this batch" : "Register free"}</button>`;
     return `<div class="ls-go">${go}${curr}${s.status === "Open" ? share : ""}</div>`;
