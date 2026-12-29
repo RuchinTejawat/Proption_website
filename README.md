@@ -86,6 +86,20 @@ In Cloudflare: **Pages → your project → Settings → Variables and secrets**
 sheet. A script in the LiveOptions sheet (Proption_Research_Snapshot.gs) copies the values there once each weekday
 at about 3:40 PM IST. The LiveOptions sheet is never read by the website.
 
+## Search engines and AI tools (prerender)
+
+Most page text is drawn by JavaScript from `site.config.js`, which many AI crawlers do not run. At each deploy,
+`scripts/prerender/prerender.mjs` runs the same scripts once and writes the text into each page's HTML, plus
+structured data (Organization, founder, Course). In the browser a one-line inline script empties those blocks just
+before the page scripts redraw them, so the site looks and behaves exactly as before.
+
+- Cloudflare → Pages → proption-website → Settings → Build → **Build command**:
+  `cd scripts/prerender && npm install --no-audit --no-fund && node prerender.mjs && rm -rf node_modules`
+  (Build output directory stays `/`.)
+- Without the build command the site still works; it just isn't prerendered.
+- `robots.txt`, `sitemap.xml` and `llms.txt` are plain files at the root. Add new pages to `sitemap.xml` and to
+  `PAGES` in the prerender script.
+
 ## First-time deploy (GitHub → Cloudflare Pages)
 
 1. Push this folder to a GitHub repo (e.g. `proption-site`).

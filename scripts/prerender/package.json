@@ -1,0 +1,7 @@
+{
+  "name": "proption-prerender",
+  "private": true,
+  "type": "module",
+  "description": "Build step: writes each page's text into its HTML so search engines and AI tools can read it without running JavaScript.",
+  "dependencies": { "linkedom": "0.18.12" }
+}

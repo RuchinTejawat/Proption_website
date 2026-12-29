@@ -1,0 +1,26 @@
+# Proption Fintech
+
+> Proption Fintech is a quant research and options-trading education firm from Udaipur, India. It trades a rules-based intraday options system on the NIFTY and SENSEX indices, publishes that system's live 2026 record after all charges, and teaches the statistics behind options trading through free webinars, paid live batches and a recorded course. Founded by Ruchin Tejawat, an IIT Kanpur alumnus and former Research Associate at IIM Udaipur with 15 years in live markets. Research is built on 8 years of options data.
+
+Proption Fintech is not a SEBI-registered entity. Its research is backed by a SEBI Registered Research Analyst. Nothing on the site is investment advice or a recommendation to buy or sell any security. Past performance does not indicate future results.
+
+## Main pages
+
+- [Performance](https://proption.in/performance): every trading day of the flagship strategy since 1 January 2026, after charges. Net return and maximum drawdown are measured on average capital; includes month-by-month, year-by-year against the Nifty 50, daily distribution and drawdown.
+- [Quant Strategies](https://proption.in/strategies): the Statistical Quant System, a systematic intraday index-options strategy on NIFTY and SENSEX; how it trades, minimum capital (₹25 lakhs) and live numbers.
+- [Research](https://proption.in/research): the pricing model (probability times payoff for each strike), model price against market price at end of day, position sizing and risk limits.
+- [Academy](https://proption.in/academy): the Statistical Options Trading Program (6 modules: Basics of Options, Analysis of Options, Statistical Parameters, Directional Option Strategies, Non-Directional Option Strategies, Risk Management & Position Sizing). Free webinars, paid live batches (₹25,000 including GST, 25 seats) and a recorded course.
+- [About](https://proption.in/about): the firm and its team.
+
+## Contact
+
+- WhatsApp / phone: +91 93214 74231
+- Email: proptionfintech@gmail.com
+- YouTube: https://www.youtube.com/@RuchinTejawat92
+
+## Policies
+
+- [Terms of Service](https://proption.in/legal/terms)
+- [Refund Policy](https://proption.in/legal/refund)
+- [SEBI Disclosure](https://proption.in/legal/sebi-disclosure)
+- [Risk Disclosure](https://proption.in/legal/risk-disclosure)
