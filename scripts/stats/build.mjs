@@ -15,6 +15,59 @@ const dteName = (k) => (k === "0" ? "0 (expiry day)" : k);
 const dteKeys = (D) => Object.keys(D).filter((k) => k !== "all").sort((a, b) => a - b);
 const BUCKETS = ["Under 0.25%", "0.25% to 0.5%", "0.5% to 1%", "1% to 2%", "Over 2%"];
 
+
+// ---- From one row per trading day to the numbers on the pages ----
+// rows: [date "YYYY-MM-DD", "NIFTY"|"SENSEX", dte, vix, straddle % of index, move % 9:20 -> 2:30]
+export function parseDayRows(rows) {
+  const n = (x) => { const v = parseFloat(String(x ?? "").replace(/,/g, "")); return Number.isFinite(v) ? v : null; };
+  const out = [];
+  for (const r of rows || []) {
+    const d = String(r[0] || "").trim(), idx = String(r[1] || "").trim().toUpperCase();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || (idx !== "NIFTY" && idx !== "SENSEX")) continue;
+    const dte = n(r[2]), strad = n(r[4]), move = n(r[5]);
+    if (dte == null || !(strad > 0) || move == null) continue;
+    out.push({ d, idx, dte: Math.round(dte), vix: n(r[3]), strad, move });
+  }
+  return out;
+}
+
+export function aggregate(backtest, live = []) {
+  const have = new Set(backtest.map((o) => o.d + "|" + o.idx));
+  const lastBt = backtest.reduce((m, o) => (o.d > m ? o.d : m), "");
+  const extra = live.filter((o) => !have.has(o.d + "|" + o.idx) && o.d > lastBt);
+  const all = [...backtest, ...extra].sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+  const r2 = (x) => Math.round(x * 100) / 100, r1 = (x) => Math.round(x * 10) / 10;
+  const median = (a) => { a = [...a].sort((x, y) => x - y); const k = a.length, h = k >> 1; return k % 2 ? a[h] : (a[h - 1] + a[h]) / 2; };
+  const B = [0, 0.25, 0.5, 1, 2, 99];
+  const summ = (g) => {
+    const m = g.map((o) => Math.abs(o.move)), k = g.length, share = (f) => r1(g.filter(f).length / k * 100);
+    return { n: k, strad: r2(median(g.map((o) => o.strad))), move: r2(median(m)), avg: r2(m.reduce((s, x) => s + x, 0) / k),
+      inside: share((o) => Math.abs(o.move) < o.strad), dist: B.slice(0, 5).map((lo, i) => r1(m.filter((x) => x >= lo && x < B[i + 1]).length / k * 100)),
+      over1: share((o) => Math.abs(o.move) >= 1), up: share((o) => o.move > 0) };
+  };
+  const VIX = [["Below 12", 0, 12], ["12 to 15", 12, 15], ["15 to 18", 15, 18], ["18 to 22", 18, 22], ["22 and above", 22, 999]];
+  const out = { dte: {}, vix: {}, latest: {}, live_days: 0 };
+  let used = [];
+  for (const ix of ["NIFTY", "SENSEX"]) {
+    const allowed = new Set(backtest.filter((o) => o.idx === ix).map((o) => o.dte));
+    const g = all.filter((o) => o.idx === ix && allowed.has(o.dte));
+    if (!g.length) continue;
+    used = used.concat(g);
+    const D = (out.dte[ix] = {});
+    for (const v of [...allowed].sort((a, b) => a - b)) { const s = g.filter((o) => o.dte === v); if (s.length) D[String(v)] = summ(s); }
+    D.all = summ(g);
+    out.vix[ix] = {};
+    for (const [lab, lo, hi] of VIX) { const s = g.filter((o) => o.vix != null && o.vix >= lo && o.vix < hi); if (s.length) out.vix[ix][lab] = summ(s); }
+    const L = all.filter((o) => o.idx === ix).at(-1);
+    out.latest[ix] = { d: L.d, dte: L.dte, vix: L.vix, strad: r2(L.strad), move: r2(L.move), inside: Math.abs(L.move) < L.strad };
+    out[ix === "SENSEX" ? "sensex_from" : "nifty_from"] = g[0].d;
+  }
+  used.sort((a, b) => (a.d < b.d ? -1 : 1));
+  out.from = used[0].d; out.to = all.at(-1).d;
+  out.live_days = extra.length; out.backtest_to = lastBt;
+  return out;
+}
+
 export function validStats(A) {
   return !!(A && A.from && A.to && A.dte && A.dte.NIFTY && A.dte.NIFTY["0"] && A.dte.NIFTY.all && A.vix && A.vix.NIFTY);
 }
@@ -47,7 +100,8 @@ export function buildStatsPages(A, root) {
 <li>The index level is taken from the option market itself: the synthetic future at the at-the-money strike (strike + call price − put price), at 9:20 AM and again at 2:30 PM, from 1-minute option prices.</li>
 <li>"Move" is the change in that level from 9:20 AM to 2:30 PM, as a percentage, without the sign unless stated. The last 45 minutes of the session are not included.</li>
 <li>"ATM straddle" is the at-the-money call plus put at 9:20 AM, as a percentage of the index. On days before expiry it also prices the days still to come, not only today.</li>
-<li>Figures are medians or shares of days. India VIX is its value at 9:20 AM. The pages are rebuilt every trading day${A.updated ? `; numbers last calculated ${esc(A.updated)} IST` : ""}.</li></ul>
+${A.live_days ? `<li>Days after ${d(A.backtest_to)} (${A.live_days} index-days) are recorded live from option prices at about 9:20 AM and 2:30 PM, with India VIX from Google Finance; they are replaced by the full 1-minute data once it is processed each month.</li>` : ""}
+<li>Figures are medians or shares of days. India VIX is its value at 9:20 AM. The pages are rebuilt every trading day${A.updated ? `; last rebuilt ${esc(A.updated)} IST` : ""}.</li></ul>
 <p class="fine">Market statistics for education only. They describe how the index and its options behaved in the past; they are not the results of any Proption strategy, not investment advice and not a recommendation to buy or sell any option. Past market behaviour does not predict future behaviour. Proption Fintech is not a SEBI-registered entity.</p></div>`;
 
   const more = (cur) => {
@@ -183,6 +237,6 @@ export function buildStatsPages(A, root) {
 // Run alone: node scripts/stats/build.mjs  (uses the saved stats.json)
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const here = dirname(fileURLToPath(import.meta.url));
-  const A = JSON.parse(readFileSync(join(here, "stats.json"), "utf8"));
+  const A = aggregate(parseDayRows(JSON.parse(readFileSync(join(here, "days.json"), "utf8"))));
   console.log("built", buildStatsPages(A, join(here, "..", "..")));
 }

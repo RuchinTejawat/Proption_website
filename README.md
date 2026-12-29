@@ -162,13 +162,14 @@ A second payment by the same student is noted in the Payment ID column as CHECK 
 ## Market statistics pages (/stats) — update daily
 
 Three pages: `stats/expiry-day-straddle.html`, `stats/nifty-sensex-intraday-move.html`, `stats/india-vix-and-nifty-move.html`.
-Market behaviour only (index move 9:20 AM → 2:30 PM, 9:20 ATM straddle price, India VIX), never strategy P&L.
+Market behaviour only (index move 9:20 AM → 2:30 PM, 9:20 ATM straddle as % of index, India VIX), never strategy P&L.
 
-Daily flow:
-1. ~4:15 PM IST — Apps Script `Proption_Market_Stats.gs` (in the Prop_System sheet) reads 'ATM Fixed SL' (entry prices only)
-   and 'DTE Map V2', and writes one JSON text into `Market_Stats!A1` of the Account Automation sheet (gid 771002).
-2. 4:45 PM IST weekdays — the Daily redeploy GitHub Action rebuilds the site. The prerender step reads that cell,
-   regenerates the three pages with `scripts/stats/build.mjs`, then prerenders them.
-3. If the tab can't be read, the build uses `scripts/stats/stats.json` (the last saved numbers), so a build never fails because of it.
+Data: one row per trading day — `date | index | dte | vix | straddle_pct | move_pct` — in two tabs of the Account Automation sheet:
+- `Market_Stats` (gid 771002): backtest days, written by `scripts/stats/Proption_Market_Stats.gs` in the Prop_System sheet
+  (run `updateMarketStats()` after each monthly backtest).
+- `Market_Live` (gid 771003): each new day recorded live at ~9:20 AM and ~2:30 PM by `scripts/stats/Proption_Market_Live.gs`
+  in the LiveOptions sheet (1-minute trigger; needs the price feed running). Backtest rows replace live rows for the same day.
 
-New days appear once they are in 'ATM Fixed SL' and 'DTE Map V2'. Run alone: `node scripts/stats/build.mjs`.
+Every build (including the 4:45 PM weekday redeploy) reads both tabs, computes the tables in `scripts/stats/build.mjs`
+(`aggregate`), rewrites the three pages and prerenders them. If Market_Stats can't be read, `scripts/stats/days.json`
+(the last saved backtest days) is used. Run alone: `node scripts/stats/build.mjs`.

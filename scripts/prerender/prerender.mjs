@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { parseHTML } from "linkedom";
 import { buildPerformance, readTab } from "../../functions/api/performance.js";
-import { buildStatsPages, validStats } from "../stats/build.mjs";
+import { buildStatsPages, validStats, aggregate, parseDayRows } from "../stats/build.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SITE_URL = "https://proption.in";
@@ -25,18 +25,26 @@ let perf = null;
 try { perf = await buildPerformance({ SHEET_ID: "17cfDVer-_asbVh2n-GQQEr6pzwi67_j93nmq8z9OeYs", PERF_TAB: "Normalized Performance 2026", PERF_GID: "874859976", OVERRIDE_TAB: "Website", CAPITAL: "3500000", CACHE_SECONDS: "300" }, fetch); }
 catch (e) { console.warn("[prerender] performance numbers not available, pages keep their placeholders:", e.message); }
 
-// Market statistics pages (/stats): numbers from the "Market_Stats" tab (cell A1, JSON written daily by
-// Proption_Market_Stats.gs in the Prop_System sheet). If the tab can't be read, the saved stats.json is used.
+// Market statistics pages (/stats). One row per trading day from two tabs of the Account Automation sheet:
+//   Market_Stats — backtest days, written by Proption_Market_Stats.gs (Prop_System sheet) after each monthly backtest
+//   Market_Live  — days recorded live at 9:20 / 2:30 by Proption_Market_Live.gs (LiveOptions sheet)
+// If Market_Stats can't be read, the saved scripts/stats/days.json is used, so the build never fails because of it.
 {
-  let stats = null, from = "saved stats.json";
+  const SHEET = { SHEET_ID: "17cfDVer-_asbVh2n-GQQEr6pzwi67_j93nmq8z9OeYs" };
+  const daysFile = join(ROOT, "scripts", "stats", "days.json");
+  let bt = [], live = [], from = "saved days.json";
   try {
-    const { rows } = await readTab({ SHEET_ID: "17cfDVer-_asbVh2n-GQQEr6pzwi67_j93nmq8z9OeYs" }, "Market_Stats", "771002", fetch);
-    const s = JSON.parse(String((rows[0] || [])[0] || ""));
-    if (validStats(s)) { stats = s; from = "Market_Stats tab"; }
-  } catch (e) { console.warn("[prerender] Market_Stats tab not available, using saved stats.json:", e.message); }
-  if (!stats) stats = JSON.parse(readFileSync(join(ROOT, "scripts", "stats", "stats.json"), "utf8"));
-  else writeFileSync(join(ROOT, "scripts", "stats", "stats.json"), JSON.stringify(stats));
-  console.log(`[prerender] stats pages from ${from}, data to ${stats.to}:`, buildStatsPages(stats, ROOT).join(", "));
+    const { rows } = await readTab(SHEET, "Market_Stats", "771002", fetch);
+    bt = parseDayRows(rows);
+    if (bt.length > 500) { from = "Market_Stats tab"; writeFileSync(daysFile, JSON.stringify(rows.slice(1))); } else bt = [];
+  } catch (e) { console.warn("[prerender] Market_Stats tab not available:", e.message); }
+  if (!bt.length) bt = parseDayRows(JSON.parse(readFileSync(daysFile, "utf8")));
+  try { live = parseDayRows((await readTab(SHEET, "Market_Live", "771003", fetch)).rows); }
+  catch (e) { console.warn("[prerender] Market_Live tab not available:", e.message); }
+  const stats = aggregate(bt, live);
+  stats.updated = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()).replace(",", "");
+  if (validStats(stats)) console.log(`[prerender] stats pages from ${from} + ${stats.live_days} live days, data to ${stats.to}:`, buildStatsPages(stats, ROOT).join(", "));
+  else console.warn("[prerender] stats incomplete; keeping the committed /stats pages");
 }
 
 const never = () => new Promise(() => {});
