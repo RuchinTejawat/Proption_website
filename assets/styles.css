@@ -746,3 +746,14 @@ body { background: var(--bg); }
 /* Page headers: no white strip above the first colour band; heading and its text balanced on one centre line. */
 .section.page-top:has(> .blk:first-child) { padding-top: 0; }
 @media (min-width: 901px) { .sec-head.page { align-items: center; } }
+
+/* Fill the right half: the list stretches between the headline and the numbers */
+.sh-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.sh-tags i { font-style: normal; font-size: 12.5px; font-weight: 500; color: var(--accent); background: var(--band-blue); border-radius: 999px; padding: 4px 10px; }
+@media (min-width: 901px) {
+  #strat-hero .sh-list, #v4-hero .sh-list { flex: 1; grid-auto-rows: 1fr; margin-top: 22px; }
+  #strat-hero .hero-art .hero-stats, #v4-hero .hero-art .hero-stats { margin-top: 0; padding-top: 26px; }
+  #strat-hero .sh-item { padding: 26px 28px; }
+  #strat-hero .sh-item strong { font-size: 19px; }
+  #strat-hero .sh-item small { font-size: 14.5px; line-height: 1.5; margin-top: 6px; }
+}
