@@ -195,6 +195,10 @@ window.SITE = {
       ask: "Hi, please tell me when your next live batch starts.",
     },
     priceNote: "including GST",
+    // Razorpay payment page for paid live batches. Used while online checkout (API keys) is not set up.
+    // Students pay there; then add them in the Registrations tab and the script emails their link.
+    payLink: "https://rzp.io/rzp/StatisticalOptionsTrading",
+    payNote: "After you pay, we confirm your seat and email your class link within a few hours.",
     batchText: "Shared as the batch goes on. One link works for every class.",
     scheduleNote: "One link works for every class.",   // shown under the class dates, once more than one is in the sheet
     // Who teaches. The first person is used when "Taught by" is empty in the Sessions tab.

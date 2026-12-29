@@ -109,3 +109,4 @@ a.ls-card h3 { font-size: 24px; } .ac-head { margin: 0 0 2px; font-weight: 600; 
 #academy .ac-view > .sec-head { column-gap: 56px; }
 #webinars .ls-feat { align-items: start; }
 #academy .ac-view > h2 { margin-bottom: 28px; }
+.ls-paynote { flex-basis: 100%; order: 9; margin: 0; font-size: 13px; color: var(--muted); }
