@@ -1,0 +1,21 @@
+/* Market statistics pages (/stats/*) */
+.st-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 22px 0 6px; }
+.st-key div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.st-key b { display: block; font-family: var(--display); font-size: 28px; color: var(--accent); letter-spacing: -0.01em; }
+.st-key span { color: var(--text-2); font-size: 14px; }
+.st-card { margin-top: 20px; }
+.card.st-card { padding: 24px 26px; }
+@media (max-width: 600px) { .card.st-card { padding: 18px 16px; } }
+.st-card h3 { margin: 0 0 6px; }
+.st-card > p { color: var(--text-2); margin: 0 0 12px; }
+.st-bar { display: flex; align-items: center; gap: 10px; min-width: 150px; }
+.st-bar i { display: block; height: 8px; border-radius: 4px; background: var(--accent); opacity: .85; }
+.st-bar em { font-style: normal; color: var(--text); font-weight: 600; min-width: 46px; }
+.st-prose { color: var(--text-2); }
+.st-prose p, .st-prose ul { max-width: 860px; }
+.st-prose h3 { color: var(--text); margin: 22px 0 6px; }
+.st-prose ul { padding-left: 20px; }
+.st-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+.st-more a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; color: var(--text); text-decoration: none; }
+.st-more a:hover { border-color: var(--accent); }
+.st-more a span { display: block; color: var(--text-2); font-size: 14px; margin-top: 4px; }

@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css?v=40" />
   <link rel="stylesheet" href="assets/system.css?v=7" />
+  <link rel="stylesheet" href="assets/stats.css?v=2" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
@@ -94,11 +95,20 @@
       <div class="sys-note"><h3>What the model cannot do</h3><p>Theoretical prices rest on assumptions about volatility and a bell-shaped spread of returns. Markets can move further and faster than that. The tools on this page are illustrations, not advice, and your results may differ with capital, timing, charges and taxes.</p></div></div>
     </section>
 
+    <section class="container sys-sec blk b-blue" id="market-stats">
+      <div class="sec-head"><h2>Market statistics</h2><p class="sub">How Nifty, Sensex and their options have actually behaved since 2019, measured from 1-minute option prices. Market behaviour only, not the results of any strategy.</p></div>
+      <div class="st-more">
+        <a href="stats/expiry-day-straddle"><b>Expiry day vs other days</b><span>The 9:20 AM ATM straddle price against how far the index really moved, by days to expiry.</span></a>
+        <a href="stats/nifty-sensex-intraday-move"><b>How much Nifty and Sensex move in a day</b><span>Share of days under 0.25%, 0.5%, 1% and 2%, and how often the index ends the day higher.</span></a>
+        <a href="stats/india-vix-and-nifty-move"><b>India VIX and the actual Nifty move</b><span>What each VIX level has meant for the day's move and for option prices.</span></a>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer" id="footer"></footer>
 
-  <script src="site.config.js?v=51"></script>
+  <script src="site.config.js?v=52"></script>
   <script src="assets/hero.js?v=36"></script>
   <script src="assets/app.js?v=54"></script>
   <script src="assets/snapshot.js?v=2" defer></script>

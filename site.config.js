@@ -295,7 +295,7 @@ window.SITE = {
   footer: {
     company: [
       ["About Us", "about"], ["Performance", "performance"], ["Quant Strategies", "strategies"], ["Research", "research"],
-      ["Academy", "academy"], ["Free Tools", "tools"], ["Contact", "legal/contact.html"],
+      ["Academy", "academy"], ["Free Tools", "tools"], ["Market Statistics", "research#market-stats"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [
       ["Investor Charter", "legal/investor-charter.html"],

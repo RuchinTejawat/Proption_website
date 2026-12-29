@@ -16,7 +16,8 @@ import { buildPerformance } from "../../functions/api/performance.js";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SITE_URL = "https://proption.in";
 const PAGES = ["index.html", "performance.html", "strategies.html", "academy.html", "about.html", "research.html", "tools.html",
-  ...readdirSync(join(ROOT, "legal")).filter((f) => f.endsWith(".html")).map((f) => "legal/" + f)];
+  ...readdirSync(join(ROOT, "legal")).filter((f) => f.endsWith(".html")).map((f) => "legal/" + f),
+  ...readdirSync(join(ROOT, "stats")).filter((f) => f.endsWith(".html")).map((f) => "stats/" + f)];
 
 // Live performance numbers, read once from the public sheet (same code as /api/performance).
 let perf = null;

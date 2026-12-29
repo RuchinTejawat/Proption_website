@@ -158,3 +158,11 @@ A second payment by the same student is noted in the Payment ID column as CHECK 
 **Sharing**: every open session has a Share button. The link looks like `proption.in/live/S002`; it shows a preview card (picture: `assets/share-live.png`) and opens that session. It never contains the meeting link.
 
 **Adding a student by hand** (paid by UPI or bank transfer): in `Registrations` fill in Session ID, Name, Email, WhatsApp and, if you like, Amount paid and Payment ID. Leave Reg ID and Status empty. Within 10 minutes the script fills in the rest and emails the student their link. If something is wrong, the Status column says what to check.
+
+## Market statistics pages (/stats)
+
+Three static pages built from `scripts/stats/stats.json` by `python3 scripts/stats/build_stats_pages.py`:
+`stats/expiry-day-straddle.html`, `stats/nifty-sensex-intraday-move.html`, `stats/india-vix-and-nifty-move.html`.
+They hold market behaviour only (index move 9:20 AM → 2:30 PM, 9:20 ATM straddle price, India VIX), never strategy P&L.
+Source: 'ATM Fixed SL' entry prices (synthetic future = K + C − P at 9:20 and 2:30) and 'DTE Map V2' in the Prop_System sheet.
+To refresh: recompute stats.json, rerun the script, commit. Linked from Research (#market-stats), footer, sitemap.xml and llms.txt.
