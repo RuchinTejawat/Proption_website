@@ -57,3 +57,10 @@
 .v4-how-top .v4-card { height: 100%; }
 #v4-hero .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; } #v4-hero .btn-ghost { border: 1px solid var(--line-2); }
 .v4 .blk { scroll-margin-top: 70px; }
+
+/* Statistical Quant System performance pop-up */
+.perf-results { width: min(1180px, 100% - 24px); overflow-x: hidden; }
+.perf-results .modal-in { padding-top: 8px; }
+.perf-in .blk { padding: 36px 0; }
+.perf-in .blk::before { inset: 0 -60px; }
+.perf-in .sec-head.page { margin-bottom: 18px; }

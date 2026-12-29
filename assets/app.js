@@ -4,10 +4,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
 // You normally don't need to edit this file — change text in site.config.js.
 (function () {
   // An old saved copy of the home page does not know about the chart files: fetch the current page once.
-  if (document.getElementById("performance") && !window.ProptionRecord) {
-    const u = new URL(location.href);
-    if (!u.searchParams.has("v")) { u.searchParams.set("v", "2"); location.replace(u); return; }
-  }
   const S = window.SITE;
   if (S.theme === "dark") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.setAttribute("data-theme", S.theme || "light");
@@ -15,7 +11,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   { const fav = document.querySelector('link[rel="icon"]'); if (fav) fav.href = (document.body.dataset.base || "") + LOGO; }
   const BASE = document.body.dataset.base || "";          // "../" on legal pages
   const isHome = !!document.getElementById("hero");   // only the home page has the hero
-  const SECTIONS = ["hero", "strip", "explore", "performance", "strategies", "academy", "cta"];
+  const SECTIONS = ["hero", "strip", "explore", "strategies", "academy", "cta"];
   const $ = (id) => document.getElementById(id);
   const link = (h) => (/^(https?:|mailto:|tel:)/.test(h) ? h : h.startsWith("#") ? (isHome ? h : (BASE || "./") + h) : BASE + h);
   const ext = (h) => (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : "");
@@ -118,38 +114,16 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
       <div class="hero-ctas">${btn("strategies", H.primaryCta)}<a class="btn btn-ghost" href="${esc(S.links.watchDemo)}"${ext(S.links.watchDemo)}>${I.play}${esc(H.secondaryCta)}</a></div>
     </div>
     <div class="hero-art">${H.visual ? `<div id="viz-hero"></div>` : `<div class="screen">${candleArt()}</div>`}
-      <div class="hero-stats">
-        <div><div class="v" data-k="returnPct">—</div><div class="l" data-k="yearRet">Net return</div></div>
-        <div><div class="v" data-k="maxDD">—</div><div class="l">Max drawdown</div></div>
-        <div><div class="v" data-k="tradingDays">—</div><div class="l">Trading days</div></div>
-      </div>
+      <div class="hero-stats">${(H.facts || []).map(([v, l]) => `<div><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("")}</div>
     ${H.founder ? `<a class="founder" href="about"><img src="${esc(H.founder.photo)}" alt="${esc(H.founder.name)}" width="48" height="48"><span><strong>${esc(H.founder.name)}</strong><small>${esc(H.founder.line)}</small></span></a>` : ""}</div>`;
   if (H.visual) window.ProptionVisuals.mount($("viz-hero"), H.visual);
   }, "hero");
 
   safe("Strip", () => {
-  $("strip").innerHTML = `<div class="container strip-in">
-    <div><div class="k-label" data-k="yearRetUp">Net Return</div><div class="k-val" data-k="returnPct">—</div><div class="k-sub" data-k="returnNote">since 1 Jan · after charges</div></div>
-    <div><div class="k-label">Net PnL</div><div class="k-val" data-k="netPnl">—</div><div class="k-sub" data-k="capitalNote">&nbsp;</div></div>
-    <div><div class="k-label">Sharpe Ratio</div><div class="k-val white" data-k="sharpe">—</div><div class="k-sub">risk-adjusted</div></div>
-    <div><div class="k-label">Win Rate</div><div class="k-val" data-k="winRate">—</div><div class="k-sub" data-k="rrNote">&nbsp;</div></div>
+  $("strip").innerHTML = `<div class="container strip-in">${(S.strip || []).map(([l, v, sub]) => `
+    <div><div class="k-label">${esc(l)}</div><div class="k-val">${esc(v)}</div><div class="k-sub">${esc(sub)}</div></div>`).join("")}
   </div>`;
   }, "strip");
-
-  // ─── Performance ─────────────────────────────────────────────────────────
-  safe("Performance", () => {
-  const P = S.performance;
-  $("performance").innerHTML = `
-    <div class="blk b-blue"><div class="sec-head page"><div><h2>${esc(P.titleA)} <span class="g">${esc(P.titleB)}</span></h2>
-    ${window.ProptionBrochureButton}</div>
-    <p class="sub">${esc(P.text)}</p></div>
-    <div class="tiles">
-      ${[["Net PnL", "netPnl"], ["% Return", "returnPct"], ["Sharpe", "sharpe"], ["Win Rate", "winRate"], ["Avg RR", "avgRR"], ["Max DD", "maxDD"], ["Avg Profit", "avgProfit"], ["Avg Capital", "avgCapital"]]
-        .map(([l, k]) => `<div class="tile"><div class="k-label">${l}</div><div class="tv" data-k="${k}">—</div></div>`).join("")}
-    </div>
-    <div class="live-note"><i class="live-dot"></i><span id="updated">Updated from our trading records</span></div></div>
-    ${window.ProptionRecord ? window.ProptionRecord.html(`<a class="badge" id="verified-link" href="${esc(S.links.performanceLink || "#")}" target="_blank" rel="noopener">${I.chart}${esc(S.links.performanceLabel || "View Performance")}</a>`) : ""}`;
-  }, "performance");
 
   // ─── Quant Strategies ─────────────────────────────────────────────────────────────────
   safe("Quant Strategies", () => {
@@ -172,15 +146,13 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
       <div><h3>${esc(M.name)}</h3><p>${esc(M.text)}</p>${feats(M.features)}
         ${(M.how || []).length ? `<dl class="how">${M.how.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}</div>
       <div class="side">
-        <div class="k-label" data-k="sideLabel">Net return</div>
-        <div class="big" data-k="returnPct">—</div>
-        <div class="note" data-k="sideNote">Live account · after charges</div>
+        <div class="k-label">Live performance</div>
+        <div class="big v4-hide" aria-hidden="true">••.••%</div>
+        <div class="note">Live account · after charges · shown after a disclosure</div>
         <div class="kv"><span>Min. Capital</span><span>${esc(M.minCapital)}</span></div>
-        <div class="kv"><span>Avg. Capital (live)</span><span class="mono" data-k="avgCapital">—</span></div>
-        <div class="kv"><span>Win Rate</span><span class="mono" data-k="winRate">—</span></div>
-        <div class="kv"><span>Sharpe</span><span class="mono" data-k="sharpe">—</span></div>
-        <div class="kv"><span>Max DD</span><span class="mono" data-k="maxDD">—</span></div>
-        <a class="btn btn-primary btn-block" href="${esc(S.links.bookCall)}"${ext(S.links.bookCall)}>${esc(M.cta)} ${I.arrow}</a>
+        ${["Net return", "Win Rate", "Sharpe", "Max DD"].map((k) => `<div class="kv"><span>${k}</span><span class="mono v4-hide" aria-hidden="true">••.••</span></div>`).join("")}
+        <button type="button" class="btn btn-primary btn-block" data-perf-open>View performance ${I.arrow}</button>
+        <a class="v4-more" href="${esc(S.links.bookCall)}"${ext(S.links.bookCall)}>${esc(M.cta)}</a>
       </div>
     </div></div>
     ${S.stocksV4 ? (() => { const V = S.stocksV4; return `
@@ -286,7 +258,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   // About Us is its own page now; old "#about" links still work.
   hashOpeners["#about"] = () => { location.href = "about"; };
   // Performance, Quant Strategies and Academy have their own pages; old "#…" links still work.
-  [["#performance", "performance"], ["#strategies", "strategies"], ["#academy", "academy"], ["#curriculum", "academy#curriculum"]].forEach(([h, url]) => {
+  [["#performance", "strategies#sqs"], ["#strategies", "strategies"], ["#academy", "academy"], ["#curriculum", "academy#curriculum"]].forEach(([h, url]) => {
     const id = h === "#curriculum" ? "academy" : h.slice(1);
     if (!$(id)) hashOpeners[h] = () => { location.href = url; };
   });
@@ -294,7 +266,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   // ─── Explore (home page): one card per page ──────────────────────────────
   safe("Explore", () => {
   const cards = S.explore || [
-    { icon: "chart", title: "Performance", text: "Every trading day since 1 January, after charges: growth, drawdown, month by month and year by year.", href: "performance", cta: "See performance" },
+    { icon: "chart", title: "Market Statistics", text: "How Nifty, Sensex and their options have really moved since 2019: expiry days, daily moves and India VIX.", href: "research#market-stats", cta: "See the statistics" },
     { icon: "trend", title: "Quant Strategies", text: "Our systematic index-options strategy: how it trades, the capital it needs and its live numbers.", href: "strategies", cta: "View strategies" },
     { icon: "bars", title: "Research", text: "The pricing model behind each trade, position sizing and the risk limits we work to.", href: "research", cta: "Read the research" },
     { icon: "book", title: "Academy", text: "Live webinars and classes, and a recorded course, on the statistics behind options trading.", href: "academy", cta: "Explore the Academy" },
@@ -332,6 +304,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     });
   }
   if (document.querySelector("[data-k]")) load(3, false);
+  window.ProptionLoadPerformance = () => load(3, false);
 
   function fill(d) {
     if (!d || !d.ok) { if (window.ProptionRecord && $("performance")) window.ProptionRecord.fail(); return; }

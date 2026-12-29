@@ -25,7 +25,6 @@ window.SITE = {
   },
 
   nav: [
-    { label: "Performance", href: "performance" },
     { label: "Quant Strategies", href: "strategies" },
     { label: "Research", href: "research" },
     { label: "Academy", href: "academy" }, { label: "Tools", href: "tools" },
@@ -43,10 +42,20 @@ window.SITE = {
     text: "A quant research and education firm from Udaipur, founded by an IIT Kanpur alumnus. We trade a rules-based intraday options system on NIFTY and SENSEX, and teach the statistics behind it.",
     primaryCta: "Explore Strategies",
     secondaryCta: "Watch Demo",
-    visual: "curve",
+    visual: "tape",
+    // Three facts under the picture (no performance figures: those are shown only after a disclosure)
+    facts: [["2019", "Trading live since"], ["9:20 → 3:20", "Trading window (IST)"], ["0", "Overnight short positions"]],
     // Founder line under the hero numbers (click opens the About pop-up). Set to null to hide.
     founder: { name: "Ruchin Tejawat", photo: "assets/team/ruchin.jpg", line: "Founder · Alumnus, IIT Kanpur · Former Research Associate, IIM Udaipur" },
   },
+
+  // Dark strip under the home hero: label, value, small line (facts only, no performance figures)
+  strip: [
+    ["Trading live since", "2019", "rules-based, every day recorded"],
+    ["Instruments", "2 indices", "NIFTY 50 and SENSEX options"],
+    ["Entry window", "9:20–2:45", "small entries through the day (IST)"],
+    ["Overnight", "None", "all short positions closed intraday"],
+  ],
 
   performance: {
     badge: "Performance",
@@ -328,7 +337,7 @@ window.SITE = {
 
   footer: {
     company: [
-      ["About Us", "about"], ["Performance", "performance"], ["Quant Strategies", "strategies"], ["Intraday Stock System", "intraday-stocks"], ["Research", "research"],
+      ["About Us", "about"], ["Quant Strategies", "strategies"], ["Intraday Stock System", "intraday-stocks"], ["Research", "research"],
       ["Academy", "academy"], ["Free Tools", "tools"], ["Market Statistics", "research#market-stats"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [

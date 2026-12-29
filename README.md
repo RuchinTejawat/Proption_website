@@ -182,3 +182,12 @@ Every build (including the 4:45 PM weekday redeploy) reads both tabs, computes t
   `=QUERY(IMPORTRANGE(LiveOptions, "Stocks_intraday_V4!A1:O"), "select …")`, which copies only the trade columns
   (no instrument token, no trade id, nothing from other tabs). It updates by itself as the scanner writes rows.
 - `functions/api/v4.js` computes the metrics; cached 15 minutes. Notice text lives in `intraday-stocks.html`.
+
+## Performance behind a disclosure (Statistical Quant System)
+
+- There is no Performance page any more: `/performance` redirects to `/strategies#sqs` (`_redirects`).
+- No performance figure is shown anywhere without the visitor first ticking and accepting a disclosure.
+  `assets/perfgate.js` adds the disclosure; "View performance" on the Statistical Quant System card then opens
+  the full performance (tiles + all charts from `record.js`) in a pop-up and only then calls `/api/performance`.
+- The brochure (it contains the same figures) asks for the same disclosure before downloading.
+- The home hero and strip show facts (`hero.facts`, `strip` in site.config.js), not figures.
