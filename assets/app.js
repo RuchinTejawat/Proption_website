@@ -153,9 +153,22 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
 
   // ─── Quant Strategies ─────────────────────────────────────────────────────────────────
   safe("Quant Strategies", () => {
-  const M = S.strategy;
+  const M = S.strategy, SH = S.strategiesHero, V0 = S.stocksV4;
+  if ($("strat-hero") && SH) $("strat-hero").innerHTML = `
+    <div>
+      <h1><span>${esc(SH.line1)}</span><span class="g">${esc(SH.line2)}</span><span>${esc(SH.line3)}</span><span class="o">${esc(SH.line4)}</span></h1>
+      <p class="lead">${esc(SH.text)}</p>
+      <div class="hero-ctas"><a class="btn btn-primary" href="#sqs">${esc(M.name)} ${I.arrow}</a>${V0 ? `<a class="btn btn-ghost" href="#v4">${esc(V0.name)}</a>` : ""}</div>
+    </div>
+    <div class="hero-art">
+      <div class="sh-list">
+        <a class="sh-item" href="#sqs"><span class="sh-n">01</span><span><strong>${esc(M.name)}</strong><small>NIFTY 50 and SENSEX index options · hedged · intraday</small></span>${I.arrow}</a>
+        ${V0 ? `<a class="sh-item" href="#v4"><span class="sh-n">02</span><span><strong>${esc(V0.name)}</strong><small>NSE stocks · up to 12 entries a day · fixed risk</small></span>${I.arrow}</a>` : ""}
+      </div>
+      <div class="hero-stats">${SH.stats.map(([v, l]) => `<div><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("")}</div>
+    </div>`;
   $("strategies").innerHTML = `
-    <div class="blk b-blue"><div class="product even">
+    <div class="blk b-white" id="sqs">${M.eyebrow ? `<div class="sh-eyebrow">${esc(M.eyebrow)}</div>` : ""}<div class="product even">
       <div><h3>${esc(M.name)}</h3><p>${esc(M.text)}</p>${feats(M.features)}
         ${(M.how || []).length ? `<dl class="how">${M.how.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}</div>
       <div class="side">
@@ -171,7 +184,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
       </div>
     </div></div>
     ${S.stocksV4 ? (() => { const V = S.stocksV4; return `
-    <div class="blk b-white"><div class="product even">
+    <div class="blk b-blue" id="v4">${V.eyebrow ? `<div class="sh-eyebrow">${esc(V.eyebrow)}</div>` : ""}<div class="product even">
       <div><h3>${esc(V.name)}</h3><p>${esc(V.text)}</p>${feats(V.features)}
         <dl class="how">${V.how.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
       <div class="side">

@@ -137,7 +137,7 @@ ${A.live_days ? `<li>Days after ${d(A.backtest_to)} (${A.live_days} index-days) 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/styles.css?v=41" />
+  <link rel="stylesheet" href="../assets/styles.css?v=42" />
   <link rel="stylesheet" href="../assets/system.css?v=7" />
   <link rel="stylesheet" href="../assets/stats.css?v=2" />
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
@@ -159,8 +159,8 @@ ${A.live_days ? `<li>Days after ${d(A.backtest_to)} (${A.live_days} index-days) 
     </section>
   </main>
   <footer class="footer" id="footer"></footer>
-  <script src="../site.config.js?v=54"></script>
-  <script src="../assets/app.js?v=56"></script>
+  <script src="../site.config.js?v=55"></script>
+  <script src="../assets/app.js?v=57"></script>
 </body>
 </html>
 `;

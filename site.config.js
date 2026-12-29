@@ -67,8 +67,19 @@ window.SITE = {
     ],
   },
 
+  // Top of the Quant Strategies page (hero style, text only).
+  strategiesHero: {
+    line1: "Two systems.",
+    line2: "Run by rules.",        // accent colour
+    line3: "Closed by",
+    line4: "3:20 PM.",             // second colour
+    text: "Every entry, stop-loss and exit is decided by written rules and placed on a fixed schedule. No overnight positions, no gut calls, and risk is set before the market opens.",
+    stats: [["2", "Rules-based systems"], ["0", "Overnight positions"], ["9:20 → 3:20", "Trading window (IST)"]],
+  },
+
   strategy: {
     badge: "Quant Strategies",
+    eyebrow: "01 · Index options",
     titleA: "A single, focused",
     titleB: "quant strategy.",
     intro: "One rules-based system on NIFTY and SENSEX index options, instead of many ideas at once. Entries follow a fixed schedule through the day, and risk limits are set before the market opens.",
@@ -98,6 +109,7 @@ window.SITE = {
 
   // Second card on the Quant Strategies page. Its numbers stay hidden until a visitor accepts the notice.
   stocksV4: {
+    eyebrow: "02 · NSE stocks",
     name: "Intraday Stock System (V4)",
     text: "A rules-based intraday system on NSE stocks. A scanner picks the stock, the direction, the stop-loss and the target at fixed times through the day.",
     features: [
