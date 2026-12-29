@@ -11,7 +11,8 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { parseHTML } from "linkedom";
-import { buildPerformance } from "../../functions/api/performance.js";
+import { buildPerformance, readTab } from "../../functions/api/performance.js";
+import { buildStatsPages, validStats } from "../stats/build.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SITE_URL = "https://proption.in";
@@ -23,6 +24,20 @@ const PAGES = ["index.html", "performance.html", "strategies.html", "academy.htm
 let perf = null;
 try { perf = await buildPerformance({ SHEET_ID: "17cfDVer-_asbVh2n-GQQEr6pzwi67_j93nmq8z9OeYs", PERF_TAB: "Normalized Performance 2026", PERF_GID: "874859976", OVERRIDE_TAB: "Website", CAPITAL: "3500000", CACHE_SECONDS: "300" }, fetch); }
 catch (e) { console.warn("[prerender] performance numbers not available, pages keep their placeholders:", e.message); }
+
+// Market statistics pages (/stats): numbers from the "Market_Stats" tab (cell A1, JSON written daily by
+// Proption_Market_Stats.gs in the Prop_System sheet). If the tab can't be read, the saved stats.json is used.
+{
+  let stats = null, from = "saved stats.json";
+  try {
+    const { rows } = await readTab({ SHEET_ID: "17cfDVer-_asbVh2n-GQQEr6pzwi67_j93nmq8z9OeYs" }, "Market_Stats", "771002", fetch);
+    const s = JSON.parse(String((rows[0] || [])[0] || ""));
+    if (validStats(s)) { stats = s; from = "Market_Stats tab"; }
+  } catch (e) { console.warn("[prerender] Market_Stats tab not available, using saved stats.json:", e.message); }
+  if (!stats) stats = JSON.parse(readFileSync(join(ROOT, "scripts", "stats", "stats.json"), "utf8"));
+  else writeFileSync(join(ROOT, "scripts", "stats", "stats.json"), JSON.stringify(stats));
+  console.log(`[prerender] stats pages from ${from}, data to ${stats.to}:`, buildStatsPages(stats, ROOT).join(", "));
+}
 
 const never = () => new Promise(() => {});
 // A script error after the page has rendered (a timer, a scroll call) must not stop the build.
