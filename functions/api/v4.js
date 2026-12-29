@@ -19,7 +19,7 @@ export async function onRequestGet(context) {
   for (const k of [...Object.keys(DEFAULTS), "GOOGLE_SERVICE_ACCOUNT", "GOOGLE_API_KEY"]) if (context.env[k]) env[k] = context.env[k];
   const url = new URL(context.request.url);
   const cache = caches.default;
-  const key = new Request(url.origin + "/api/v4?v=1", { method: "GET" });
+  const key = new Request(url.origin + "/api/v4?v=2", { method: "GET" });
   if (!url.searchParams.has("fresh")) { const hit = await cache.match(key); if (hit) return hit; }
   try {
     const { rows } = await readTab(env, env.V4_TAB, env.V4_GID, fetch);
@@ -81,7 +81,6 @@ export function buildV4(rows) {
   const exits = {};
   for (const t of trades) { const k = t.status === "EOD EXIT" ? "Closed at 3:20 PM" : t.status === "SL HIT" ? "Stop-loss hit" : t.status === "TARGET HIT" ? "Target hit" : "Other / still marked open"; exits[k] = (exits[k] || 0) + 1; }
 
-  const last = days.slice(-3).map((d) => d.date);
   return {
     ok: true,
     from: days[0].date, to: days[days.length - 1].date, tradingDays: days.length, trades: trades.length, riskPerTrade,
@@ -94,7 +93,6 @@ export function buildV4(rows) {
     avgEntries: r1(trades.length / days.length), avgStocks: r1(days.reduce((s, d) => s + d.stocks, 0) / days.length),
     repeatDays: days.filter((d) => d.topRepeat >= 3).length, maxRepeat: Math.max(...days.map((d) => d.topRepeat)),
     exits, months: Object.values(months).map((m) => ({ ...m, pnl: r0(m.pnl) })), days,
-    recent: trades.filter((t) => last.includes(t.date)).reverse().map((t) => ({ ...t, pnl: r0(t.pnl) })),
   };
 }
 

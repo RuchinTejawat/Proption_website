@@ -155,9 +155,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   safe("Quant Strategies", () => {
   const M = S.strategy;
   $("strategies").innerHTML = `
-    <div class="blk b-blue"><div class="sec-head page"><div><h2>${esc(M.titleA)} <span class="g">${esc(M.titleB)}</span></h2></div>
-    <p class="sub">${esc(M.intro || "")}</p></div>
-    ${(M.visuals || []).length ? `<div class="viz-row">${M.visuals.map((v, i) => `<figure class="viz-fig"><div id="viz-s${i}"></div><figcaption><strong>${esc(v.title)}</strong>${esc(v.caption)}</figcaption></figure>`).join("")}</div>` : ""}</div>
     <div class="blk b-white"><div class="product">
       <div><span class="chip">${esc(M.tag)}</span><h3>${esc(M.name)}</h3><p>${esc(M.text)}</p>${feats(M.features)}
         ${(M.how || []).length ? `<dl class="how">${M.how.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}</div>
@@ -173,7 +170,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
         <a class="btn btn-primary btn-block" href="${esc(S.links.bookCall)}"${ext(S.links.bookCall)}>${esc(M.cta)} ${I.arrow}</a>
       </div>
     </div></div>`;
-  (M.visuals || []).forEach((v, i) => window.ProptionVisuals.mount($("viz-s" + i), v.type));
   }, "strategies");
 
   // ─── Academy ─────────────────────────────────────────────────────────────

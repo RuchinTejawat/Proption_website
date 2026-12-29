@@ -44,7 +44,6 @@
     const kpi = (v, label, sub, c = "") => `<div><b class="${c}">${v}</b><span>${label}</span>${sub ? `<em>${sub}</em>` : ""}</div>`;
     const months = d.months.map((m) => { const [y, mo] = m.month.split("-"); return `<tr><th>${MN[mo - 1]} ${y}</th><td class="n">${m.days}</td><td class="n">${m.up}</td><td class="n ${cls(m.pnl)}">${inr(m.pnl, 1)}</td><td class="n ${cls(m.pnl)}">${(m.pnl / R).toFixed(1)}</td></tr>`; }).join("");
     const exits = Object.entries(d.exits).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><th>${esc(k)}</th><td class="n">${v}</td><td class="n">${(v / d.trades * 100).toFixed(1)}%</td></tr>`).join("");
-    const recent = d.recent.map((t) => `<tr><td>${short(t.date)}</td><td>${esc(t.time)}</td><th>${esc(t.stock)}</th><td>${t.side === "BUY" ? "Buy" : "Sell"}</td><td class="n">${pr(t.entry)}</td><td class="n">${pr(t.sl)}</td><td class="n">${pr(t.target)}</td><td class="n">${pr(t.exit)}</td><td>${esc(t.status === "EOD EXIT" ? "3:20 PM close" : t.status === "SL HIT" ? "Stop-loss" : t.status === "TARGET HIT" ? "Target" : t.status)}</td><td class="n ${cls(t.pnl)}">${inr(t.pnl, 1)}</td></tr>`).join("");
     $("v4-body").innerHTML = `
       <div class="v4-kpis">
         ${kpi(inr(d.total, 1), "Net result", `${d.totalR > 0 ? "+" : ""}${d.totalR} times the risk per entry`, cls(d.total))}
@@ -62,8 +61,6 @@
         <div><h4>By month</h4><div class="tbl"><table><thead><tr><th>Month</th><th class="n">Days</th><th class="n">Up days</th><th class="n">Result</th><th class="n">× risk</th></tr></thead><tbody>${months}</tbody></table></div></div>
         <div><h4>How entries ended</h4><div class="tbl"><table><thead><tr><th>Exit</th><th class="n">Entries</th><th class="n">Share</th></tr></thead><tbody>${exits}</tbody></table></div></div>
       </div>
-      <h4>Entries on the last three days</h4>
-      <div class="tbl"><table><thead><tr><th>Date</th><th>Time</th><th>Stock</th><th>Side</th><th class="n">Entry</th><th class="n">Stop-loss</th><th class="n">Target</th><th class="n">Exit</th><th>Ended by</th><th class="n">Result</th></tr></thead><tbody>${recent}</tbody></table></div>
       <p class="fine">Simulated (paper) trades on live market prices; no real orders. Results are before brokerage, taxes and slippage. The performance data presented herein are not verified by Past Risk and Return Verification Agency (PaRRVA) or any other agency recognized by SEBI for this purpose. Proption Fintech is not registered with SEBI; this is not investment advice or a recommendation. Past results do not guarantee future results.</p>`;
     charts(d);
   }
