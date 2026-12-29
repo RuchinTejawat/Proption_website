@@ -757,3 +757,9 @@ body { background: var(--bg); }
   #strat-hero .sh-item strong { font-size: 19px; }
   #strat-hero .sh-item small { font-size: 14.5px; line-height: 1.5; margin-top: 6px; }
 }
+
+/* Headline cap line level with the top of the first card */
+@media (min-width: 901px) {
+  #strat-hero.hero h1, #v4-hero.hero h1 { margin-top: 14px; }
+  #strat-hero .sh-list, #v4-hero .sh-list { margin-top: 22px; }
+}
