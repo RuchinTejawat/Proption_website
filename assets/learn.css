@@ -109,6 +109,6 @@ a.ls-card h3 { font-size: 24px; } .ac-head { margin: 0 0 2px; font-weight: 600; 
 #academy .ac-view > .sec-head { column-gap: 56px; }
 #webinars .ls-feat { align-items: start; }
 #academy .ac-view > h2 { margin-bottom: 28px; }
-.ls-paynote { flex-basis: 100%; order: 9; margin: 4px 0 0; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; color: #5c3b00; background: #fff4d6; border: 1px solid #f3c969; border-left: 4px solid #e0a100; border-radius: 10px; }
-.ls-paynote b { color: #7a4a00; }
-.ls-paynote a { color: #0b6e4f; font-weight: 700; white-space: nowrap; text-decoration: underline; }
+.ls-paynote { flex-basis: 100%; order: 9; margin: 4px 0 0; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; color: var(--text); background: var(--card); border: 1px solid var(--accent); border-left: 4px solid var(--accent); box-shadow: var(--shadow); border-radius: 10px; }
+.ls-paynote b { color: var(--accent); }
+.ls-paynote a { color: var(--accent); font-weight: 700; white-space: nowrap; text-decoration: underline; }
