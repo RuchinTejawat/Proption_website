@@ -44,17 +44,17 @@ window.SITE = {
     secondaryCta: "Watch Demo",
     visual: "tape",
     // Three facts under the picture (no performance figures: those are shown only after a disclosure)
-    facts: [["2019", "Trading live since"], ["9:20 → 3:20", "Trading window (IST)"], ["0", "Overnight short positions"]],
+    facts: [["15+", "Years in the markets"], ["2", "Rules-based systems"], ["Free", "Daily market statistics"]],
     // Founder line under the hero numbers (click opens the About pop-up). Set to null to hide.
     founder: { name: "Ruchin Tejawat", photo: "assets/team/ruchin.jpg", line: "Founder · Alumnus, IIT Kanpur · Former Research Associate, IIM Udaipur" },
   },
 
-  // Dark strip under the home hero: label, value, small line (facts only, no performance figures)
+  // Band under the home hero: how the firm works, in four steps (title, one line)
   strip: [
-    ["Trading live since", "2019", "rules-based, every day recorded"],
-    ["Instruments", "2 indices", "NIFTY 50 and SENSEX options"],
-    ["Entry window", "9:20–2:45", "small entries through the day (IST)"],
-    ["Overnight", "None", "all short positions closed intraday"],
+    ["Measure", "Study how NIFTY and SENSEX really move, from years of 1-minute data."],
+    ["Price", "A probability model sets a fair value for every strike, every day."],
+    ["Protect", "Each short option is hedged, with its stop-loss placed in advance."],
+    ["Close", "Every position is closed the same day, and every day is recorded."],
   ],
 
   performance: {

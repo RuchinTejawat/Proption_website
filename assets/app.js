@@ -120,8 +120,8 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   }, "hero");
 
   safe("Strip", () => {
-  $("strip").innerHTML = `<div class="container strip-in">${(S.strip || []).map(([l, v, sub]) => `
-    <div><div class="k-label">${esc(l)}</div><div class="k-val">${esc(v)}</div><div class="k-sub">${esc(sub)}</div></div>`).join("")}
+  $("strip").innerHTML = `<div class="container strip-in strip-steps">${(S.strip || []).map(([t, line], i) => `
+    <div><div class="k-label">How we work · ${String(i + 1).padStart(2, "0")}</div><div class="st-title">${esc(t)}</div><div class="k-sub">${esc(line)}</div></div>`).join("")}
   </div>`;
   }, "strip");
 
