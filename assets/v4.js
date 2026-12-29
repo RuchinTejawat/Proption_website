@@ -6,15 +6,13 @@
   if (!document.querySelector("[data-v4-open]")) return;
   if (!$("v4-consent")) document.body.insertAdjacentHTML("beforeend", DIALOGS);
   const consent = $("v4-consent"), results = $("v4-results"), check = $("v4-check"), accept = $("v4-accept");
-  const KEY = "proption_v4_notice";
-  const agreed = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
   const show = (d) => { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); };
   const hide = (d) => { if (d.close) d.close(); else d.removeAttribute("open"); };
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => hide(b.closest("dialog"))));
   [consent, results].forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) hide(d); }));
   check.addEventListener("change", () => { accept.disabled = !check.checked; });
-  document.addEventListener("click", (e) => { if (!e.target.closest || !e.target.closest("[data-v4-open]")) return; e.preventDefault(); if (agreed()) showRecord(); else { check.checked = false; accept.disabled = true; show(consent); } });
-  accept.addEventListener("click", () => { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} hide(consent); showRecord(); });
+  document.addEventListener("click", (e) => { if (!e.target.closest || !e.target.closest("[data-v4-open]")) return; e.preventDefault(); check.checked = false; accept.disabled = true; show(consent); });
+  accept.addEventListener("click", () => { hide(consent); showRecord(); });
 
   let data = null;
   async function showRecord() {

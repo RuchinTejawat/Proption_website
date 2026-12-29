@@ -177,7 +177,7 @@ Every build (including the 4:45 PM weekday redeploy) reads both tabs, computes t
 ## Intraday Stock System (V4) page (/intraday-stocks)
 
 - Public text explains how V4 works. The record (metrics, charts, last three days' entries) is blurred and is fetched from
-  `/api/v4` only after the visitor ticks and accepts the regulatory notice (remembered for the browser session).
+  `/api/v4` only after the visitor ticks and accepts the regulatory notice (asked every time the button is clicked).
 - Data: tab `V4_Record` (gid 771004) of the Account Automation sheet holds one formula,
   `=QUERY(IMPORTRANGE(LiveOptions, "Stocks_intraday_V4!A1:O"), "select …")`, which copies only the trade columns
   (no instrument token, no trade id, nothing from other tabs). It updates by itself as the scanner writes rows.
