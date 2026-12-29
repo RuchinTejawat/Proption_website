@@ -1,9 +1,11 @@
 // Intraday Stock System (V4): blurred preview -> regulatory notice -> record pop-up.
 // The record is fetched from /api/v4 only after the visitor agrees, so it is never in the page source.
 (function () {
+  const DIALOGS = "<dialog class=\"modal v4-consent\" id=\"v4-consent\" aria-labelledby=\"v4c-title\">\n    <div class=\"modal-in\">\n      <button type=\"button\" class=\"modal-x\" data-close aria-label=\"Close\">\u2715</button>\n      <h3 id=\"v4c-title\">Before you continue</h3>\n      <p class=\"modal-sub\">Please read this regulatory notice.</p>\n      <div class=\"v4-notice\">\n        <p><b>Proption Fintech is not registered with SEBI</b> as an investment adviser or research analyst. Nothing on this page is investment advice, a research report or a recommendation to buy or sell any security.</p>\n        <p>The record you are about to see is of <b>simulated (paper) trades</b> taken by our scanner on live market prices. No real orders were placed. Results are before brokerage, taxes, slippage and other charges, which would lower them.</p>\n        <p><b>The performance data presented herein are not verified by Past Risk and Return Verification Agency (PaRRVA) or any other agency recognized by SEBI for this purpose.</b></p>\n        <p>The record covers a short period. Past results do not indicate or guarantee future results. Intraday trading in stocks, especially with leverage, can lose money quickly, and the loss can exceed the risk planned for a trade.</p>\n        <p>You are viewing this information at your own request, for education only. Investments in the securities market are subject to market risks; read all related documents carefully.</p>\n      </div>\n      <label class=\"v4-agree\"><input type=\"checkbox\" id=\"v4-check\"> I have read and understood this notice, and I am viewing the record for information only.</label>\n      <div class=\"v4-actions\"><button type=\"button\" class=\"btn btn-ghost\" data-close>Cancel</button><button type=\"button\" class=\"btn btn-primary\" id=\"v4-accept\" disabled>I agree, show the record</button></div>\n    </div>\n  </dialog>\n\n  <dialog class=\"modal v4-results\" id=\"v4-results\" aria-labelledby=\"v4r-title\">\n    <div class=\"modal-in\">\n      <button type=\"button\" class=\"modal-x\" data-close aria-label=\"Close\">\u2715</button>\n      <h3 id=\"v4r-title\">Intraday Stock System (V4): record</h3>\n      <p class=\"modal-sub\" id=\"v4-period\">Loading\u2026</p>\n      <div id=\"v4-body\" class=\"v4-body\"></div>\n    </div>\n  </dialog>";
   const $ = (id) => document.getElementById(id);
-  const open = $("v4-open"), consent = $("v4-consent"), results = $("v4-results"), check = $("v4-check"), accept = $("v4-accept");
-  if (!open || !consent || !results) return;
+  if (!document.querySelector("[data-v4-open]")) return;
+  if (!$("v4-consent")) document.body.insertAdjacentHTML("beforeend", DIALOGS);
+  const consent = $("v4-consent"), results = $("v4-results"), check = $("v4-check"), accept = $("v4-accept");
   const KEY = "proption_v4_notice";
   const agreed = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
   const show = (d) => { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); };
@@ -11,7 +13,7 @@
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => hide(b.closest("dialog"))));
   [consent, results].forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) hide(d); }));
   check.addEventListener("change", () => { accept.disabled = !check.checked; });
-  open.addEventListener("click", () => { if (agreed()) showRecord(); else { check.checked = false; accept.disabled = true; show(consent); } });
+  document.addEventListener("click", (e) => { if (!e.target.closest || !e.target.closest("[data-v4-open]")) return; e.preventDefault(); if (agreed()) showRecord(); else { check.checked = false; accept.disabled = true; show(consent); } });
   accept.addEventListener("click", () => { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} hide(consent); showRecord(); });
 
   let data = null;

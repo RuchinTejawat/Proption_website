@@ -72,7 +72,6 @@ window.SITE = {
     titleA: "A single, focused",
     titleB: "quant strategy.",
     intro: "One rules-based system on NIFTY and SENSEX index options, instead of many ideas at once. Entries follow a fixed schedule through the day, and risk limits are set before the market opens.",
-    tag: "Flagship · Intraday Options",
     name: "Statistical Quant System",
     text: "Data-driven, rules-based trading system built on statistical edges, rigorous backtests and disciplined risk management.",
     features: [
@@ -95,6 +94,29 @@ window.SITE = {
       { type: "chain", title: "Rules pick the strikes", caption: "Open interest, implied volatility and the expected move decide where we sell. No gut calls." },
     ],
     cta: "Book a Call",
+  },
+
+  // Second card on the Quant Strategies page. Its numbers stay hidden until a visitor accepts the notice.
+  stocksV4: {
+    name: "Intraday Stock System (V4)",
+    text: "A rules-based intraday system on NSE stocks. A scanner picks the stock, the direction, the stop-loss and the target at fixed times through the day.",
+    features: [
+      { icon: "bars", strong: "NSE stocks", text: "· Buy or sell" },
+      { icon: "sun", strong: "", text: "Pure Intraday · No overnight risk" },
+      { icon: "shield", strong: "", text: "Same fixed risk on every entry" },
+    ],
+    how: [
+      ["Entries", "Up to 12 a day: 9:20 AM, 9:30 AM, then every 30 minutes to 2:30 PM"],
+      ["Risk", "Quantity set so every stop-loss loses the same fixed amount"],
+      ["Repeats", "The same stock can be picked again later, with its own stop-loss"],
+      ["Exit", "Stop-loss, target, or everything closed at 3:20 PM"],
+    ],
+    sideLabel: "V4 record",
+    sideNote: "Simulated trades · shown after a regulatory notice",
+    facts: [["Entries a day", "Up to 12"], ["Square-off", "3:20 PM"]],
+    hidden: ["Net result", "Profit factor", "Max DD"],
+    cta: "View the record",
+    more: "intraday-stocks",
   },
 
   academy: {

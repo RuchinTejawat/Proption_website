@@ -711,3 +711,11 @@ body { background: var(--bg); }
 .blk > .sys-card + .sys-card { margin-top: 20px; } .blk > .fine:last-child { margin-bottom: 0; }
 #cta.blk { padding: 64px 0; } @media (max-width: 720px) { #cta.blk { padding: 44px 0; } }
 .b-white .sys-note.sys-note, .b-white .ab-end .ab-talk { background: var(--band-blue); } .b-blue .ab-arch { background: var(--card); }
+
+/* Quant Strategies page: two strategy cards with equal columns */
+.product.even h3 { margin-top: 0; }
+@media (min-width: 901px) { .product.even { grid-template-columns: 1fr 1fr; gap: 48px; } .product.even > div:first-child > p { max-width: none; } }
+.v4-hide { filter: blur(7px); user-select: none; }
+.side .v4-more { display: block; text-align: center; margin-top: 12px; font-size: 14px; color: var(--accent); text-decoration: none; }
+.side .v4-more:hover { text-decoration: underline; }
+.side button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }

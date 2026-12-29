@@ -155,8 +155,8 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   safe("Quant Strategies", () => {
   const M = S.strategy;
   $("strategies").innerHTML = `
-    <div class="blk b-white"><div class="product">
-      <div><span class="chip">${esc(M.tag)}</span><h3>${esc(M.name)}</h3><p>${esc(M.text)}</p>${feats(M.features)}
+    <div class="blk b-blue"><div class="product even">
+      <div><h3>${esc(M.name)}</h3><p>${esc(M.text)}</p>${feats(M.features)}
         ${(M.how || []).length ? `<dl class="how">${M.how.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}</div>
       <div class="side">
         <div class="k-label" data-k="sideLabel">Net return</div>
@@ -169,7 +169,21 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
         <div class="kv"><span>Max DD</span><span class="mono" data-k="maxDD">—</span></div>
         <a class="btn btn-primary btn-block" href="${esc(S.links.bookCall)}"${ext(S.links.bookCall)}>${esc(M.cta)} ${I.arrow}</a>
       </div>
-    </div></div>`;
+    </div></div>
+    ${S.stocksV4 ? (() => { const V = S.stocksV4; return `
+    <div class="blk b-white"><div class="product even">
+      <div><h3>${esc(V.name)}</h3><p>${esc(V.text)}</p>${feats(V.features)}
+        <dl class="how">${V.how.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
+      <div class="side">
+        <div class="k-label">${esc(V.sideLabel)}</div>
+        <div class="big v4-hide" aria-hidden="true">₹•,••,•••</div>
+        <div class="note">${esc(V.sideNote)}</div>
+        ${V.facts.map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}
+        ${V.hidden.map((k) => `<div class="kv"><span>${esc(k)}</span><span class="mono v4-hide" aria-hidden="true">••.••</span></div>`).join("")}
+        <button type="button" class="btn btn-primary btn-block" data-v4-open>${esc(V.cta)} ${I.arrow}</button>
+        <a class="v4-more" href="${esc(link(V.more))}">How the system works</a>
+      </div>
+    </div></div>`; })() : ""}`;
   }, "strategies");
 
   // ─── Academy ─────────────────────────────────────────────────────────────
