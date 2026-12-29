@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Options Calculators: Expected Move, Probability, Position Size — Proption Fintech</title>
+  <meta name="description" content="Free options calculators for NIFTY and SENSEX traders: expected move from implied volatility, probability the index stays in a range, and position size from capital and stop-loss." />
+  <meta property="og:title" content="Free Options Calculators — Proption Fintech" />
+  <meta property="og:description" content="Free options calculators for NIFTY and SENSEX traders: expected move from implied volatility, probability the index stays in a range, and position size from capital and stop-loss." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="assets/logo-light.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=40" />
+  <link rel="stylesheet" href="assets/system.css?v=7" />
+  <link rel="stylesheet" href="assets/tools.css?v=1" />
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+
+  <main>
+    <section class="section container page-top">
+      <div class="blk b-blue">
+        <div class="sec-head page"><div><span class="badge">Free tools</span><h2>Options <span class="g">calculators</span></h2></div>
+          <p class="sub">Three quick calculators we use every day, built on the same statistics we teach in the Academy. Type your own numbers; nothing here uses live prices, and nothing you type leaves your browser.</p></div>
+        <nav class="tl-jump" aria-label="Calculators"><a href="#expected-move">Expected move from IV</a><a href="#probability">Probability of staying in a range</a><a href="#position-size">Position size</a></nav>
+      </div>
+
+      <article class="card tl" id="expected-move">
+        <div class="tl-text">
+          <h3>Expected move from implied volatility</h3>
+          <p>Implied volatility (IV) is the market's estimate of how much the index will move in a year. Scaled down to the days left to expiry, it gives the <b>one standard deviation (1σ) move</b>: the range the index stays inside about 68% of the time if prices follow a normal (lognormal) distribution.</p>
+          <p class="tl-f">1σ move = Spot × IV × √(days ÷ 365)</p>
+          <p>Example: NIFTY at 25,500 with IV 13% and 5 days left gives 25,500 × 0.13 × √(5/365) ≈ <b>388 points</b>, so the 1σ range is about 25,112 to 25,888. Use India VIX for the index as a whole, or the IV of the at-the-money option for one expiry.</p>
+        </div>
+        <form class="tl-calc" data-calc="em" autocomplete="off">
+          <label>Spot<input name="spot" type="number" step="any" value="25500" inputmode="decimal"></label>
+          <label>IV (% a year)<input name="iv" type="number" step="any" value="13" inputmode="decimal"></label>
+          <label>Days to expiry<input name="days" type="number" step="any" value="5" inputmode="decimal"></label>
+          <label>Calendar or trading days<select name="basis"><option value="365">Calendar days (÷ 365)</option><option value="252">Trading days (÷ 252)</option></select></label>
+          <output class="tl-out" aria-live="polite"></output>
+        </form>
+      </article>
+
+      <article class="card tl" id="probability">
+        <div class="tl-text">
+          <h3>Probability the index stays in a range</h3>
+          <p>Sellers of strangles, straddles and iron condors make money when the index ends expiry between their breakevens. This works out that chance from implied volatility, assuming a lognormal distribution centred on the current price (risk-neutral, so no view on direction).</p>
+          <p class="tl-f">P(lower &lt; S<sub>T</sub> &lt; upper) = N(d<sub>upper</sub>) − N(d<sub>lower</sub>), &nbsp;d = [ln(level ÷ spot) + σ²t ÷ 2] ÷ (σ√t)</p>
+          <p>Use your breakevens as the two levels (for a short strangle: put strike − premium received, call strike + premium received). Real markets have fatter tails than this model, so treat the answer as an estimate, not a promise.</p>
+        </div>
+        <form class="tl-calc" data-calc="pop" autocomplete="off">
+          <label>Spot<input name="spot" type="number" step="any" value="25500" inputmode="decimal"></label>
+          <label>IV (% a year)<input name="iv" type="number" step="any" value="13" inputmode="decimal"></label>
+          <label>Days to expiry<input name="days" type="number" step="any" value="5" inputmode="decimal"></label>
+          <label>Lower level<input name="lo" type="number" step="any" value="25100" inputmode="decimal"></label>
+          <label>Upper level<input name="hi" type="number" step="any" value="25900" inputmode="decimal"></label>
+          <output class="tl-out" aria-live="polite"></output>
+        </form>
+      </article>
+
+      <article class="card tl" id="position-size">
+        <div class="tl-text">
+          <h3>Position size from capital and stop-loss</h3>
+          <p>The most common reason traders blow up is size, not strategy. Decide first how much of your capital you are willing to lose on one trade, then let the stop-loss decide how many lots that allows.</p>
+          <p class="tl-f">Lots = (Capital × risk %) ÷ (stop-loss points × lot size)</p>
+          <p>Example: ₹10 lakh capital, 1% risk per trade (₹10,000), a 30-point stop-loss on a NIFTY option with lot size 65 (₹1,950 a lot) allows <b>5 lots</b>. Round down, never up. Lot sizes change from time to time; check the exchange's current figure.</p>
+        </div>
+        <form class="tl-calc" data-calc="size" autocomplete="off">
+          <label>Capital (₹)<input name="cap" type="number" step="any" value="1000000" inputmode="decimal"></label>
+          <label>Risk per trade (% of capital)<input name="risk" type="number" step="any" value="1" inputmode="decimal"></label>
+          <label>Stop-loss (points)<input name="sl" type="number" step="any" value="30" inputmode="decimal"></label>
+          <label>Lot size<select name="lot"><option value="65">NIFTY (65)</option><option value="20">SENSEX (20)</option><option value="30">BANKNIFTY (30)</option><option value="custom">Other…</option></select></label>
+          <label class="tl-custom" hidden>Lot size (units)<input name="lotc" type="number" step="1" value="75" inputmode="numeric"></label>
+          <output class="tl-out" aria-live="polite"></output>
+        </form>
+      </article>
+
+      <p class="tl-note">For education only. These calculators use standard textbook formulas and the numbers you type; they are not investment advice or a recommendation to trade. Options trading carries a high risk of loss. Want the full method behind these numbers? <a href="academy">See the Academy</a> or <a href="research">read our research</a>.</p>
+    </section>
+    <section class="section container blk b-white" id="cta"></section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="site.config.js?v=51"></script>
+  <script src="assets/app.js?v=54"></script>
+  <script src="assets/tools.js?v=1"></script>
+</body>
+</html>

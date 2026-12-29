@@ -1,0 +1,22 @@
+/* Free calculators page (tools.html) */
+.tl-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.tl-jump a { padding: 8px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line-2); color: var(--text); font-weight: 500; font-size: 14px; text-decoration: none; }
+.tl-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.tl { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; padding: 32px; margin-top: 24px; scroll-margin-top: 90px; }
+.tl h3 { margin: 0 0 12px; font-size: 22px; }
+.tl-text p { color: var(--text-2, var(--muted)); line-height: 1.65; margin: 0 0 12px; }
+.tl-f { font-family: var(--mono); font-size: 14px; background: var(--chip-bg); color: var(--text) !important; padding: 10px 14px; border-radius: 10px; overflow-x: auto; }
+.tl-calc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; background: var(--bg-2, var(--chip-bg)); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.tl-calc label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.tl-calc input, .tl-calc select { font: 500 16px var(--font); color: var(--text); background: var(--card); border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
+.tl-calc input:focus, .tl-calc select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.tl-out { grid-column: 1 / -1; display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 16px; }
+.tl-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.tl-row:last-child { border-bottom: 0; }
+.tl-row span { color: var(--muted); }
+.tl-row b { color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+.tl-row.big b { color: var(--accent); font-size: 18px; }
+.tl-err { margin: 10px 0; color: var(--muted); }
+.tl-note { margin: 28px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+@media (max-width: 900px) { .tl { grid-template-columns: 1fr; padding: 22px; gap: 20px; } }
+@media (max-width: 480px) { .tl-calc { grid-template-columns: 1fr; } .tl-row { flex-direction: column; gap: 2px; } .tl-row b { text-align: left; } }

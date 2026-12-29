@@ -28,7 +28,7 @@ window.SITE = {
     { label: "Performance", href: "performance" },
     { label: "Quant Strategies", href: "strategies" },
     { label: "Research", href: "research" },
-    { label: "Academy", href: "academy" },
+    { label: "Academy", href: "academy" }, { label: "Tools", href: "tools" },
     { label: "About", href: "about" },
   ],
 
@@ -295,7 +295,7 @@ window.SITE = {
   footer: {
     company: [
       ["About Us", "about"], ["Performance", "performance"], ["Quant Strategies", "strategies"], ["Research", "research"],
-      ["Academy", "academy"], ["Contact", "legal/contact.html"],
+      ["Academy", "academy"], ["Free Tools", "tools"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [
       ["Investor Charter", "legal/investor-charter.html"],

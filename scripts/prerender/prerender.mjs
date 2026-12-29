@@ -15,7 +15,7 @@ import { buildPerformance } from "../../functions/api/performance.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SITE_URL = "https://proption.in";
-const PAGES = ["index.html", "performance.html", "strategies.html", "academy.html", "about.html", "research.html",
+const PAGES = ["index.html", "performance.html", "strategies.html", "academy.html", "about.html", "research.html", "tools.html",
   ...readdirSync(join(ROOT, "legal")).filter((f) => f.endsWith(".html")).map((f) => "legal/" + f)];
 
 // Live performance numbers, read once from the public sheet (same code as /api/performance).
@@ -118,6 +118,10 @@ function addHead(doc, file) {
       instructor: { "@id": SITE_URL + "/about#founder" }, inLanguage: ["en", "hi"],
       hasCourseInstance: [{ "@type": "CourseInstance", courseMode: "online", courseWorkload: "PT15H" }] });
   }
+  if (path === "/tools") for (const [id, name, text] of [["expected-move", "Expected move from implied volatility", "Works out the one and two standard deviation move of an index from spot, implied volatility and days to expiry."],
+      ["probability", "Probability the index stays in a range", "Works out the chance an index ends expiry between two levels, from implied volatility (lognormal model)."],
+      ["position-size", "Options position size calculator", "Works out how many lots to trade from capital, risk per trade and stop-loss."]])
+    graph.push({ "@type": "WebApplication", "@id": `${SITE_URL}/tools#${id}`, name, description: text, url: `${SITE_URL}/tools#${id}`, applicationCategory: "FinanceApplication", operatingSystem: "Any", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "INR" }, provider: { "@id": SITE_URL + "/#org" } });
   const tag = doc.createElement("script"); tag.setAttribute("type", "application/ld+json");
   tag.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
   doc.head.append(tag);
