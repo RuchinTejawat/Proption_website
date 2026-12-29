@@ -173,3 +173,12 @@ Data: one row per trading day — `date | index | dte | vix | straddle_pct | mov
 Every build (including the 4:45 PM weekday redeploy) reads both tabs, computes the tables in `scripts/stats/build.mjs`
 (`aggregate`), rewrites the three pages and prerenders them. If Market_Stats can't be read, `scripts/stats/days.json`
 (the last saved backtest days) is used. Run alone: `node scripts/stats/build.mjs`.
+
+## Intraday Stock System (V4) page (/intraday-stocks)
+
+- Public text explains how V4 works. The record (metrics, charts, last three days' entries) is blurred and is fetched from
+  `/api/v4` only after the visitor ticks and accepts the regulatory notice (remembered for the browser session).
+- Data: tab `V4_Record` (gid 771004) of the Account Automation sheet holds one formula,
+  `=QUERY(IMPORTRANGE(LiveOptions, "Stocks_intraday_V4!A1:O"), "select …")`, which copies only the trade columns
+  (no instrument token, no trade id, nothing from other tabs). It updates by itself as the scanner writes rows.
+- `functions/api/v4.js` computes the metrics; cached 15 minutes. Notice text lives in `intraday-stocks.html`.

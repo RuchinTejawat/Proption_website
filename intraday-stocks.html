@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intraday Stock System (V4) — Proption Fintech</title>
+  <meta name="description" content="How Proption's rules-based intraday stock system (V4) works: up to 12 entries a day from 9:20 AM to 2:30 PM, fixed risk per entry, stop-loss and target on every trade, all positions closed by 3:20 PM." />
+  <meta property="og:title" content="Intraday Stock System (V4) — Proption Fintech" />
+  <meta property="og:description" content="A rules-based intraday stock system: up to 12 entries a day, fixed risk per entry, every position closed by 3:20 PM." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="assets/logo-light.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=40" />
+  <link rel="stylesheet" href="assets/system.css?v=7" />
+  <link rel="stylesheet" href="assets/v4.css?v=1" />
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+
+  <main class="v4">
+    <section class="section container page-top">
+      <div class="blk b-blue">
+        <div class="sec-head page"><div><span class="badge">Intraday stocks</span><h2>Intraday Stock <span class="g">System (V4)</span></h2></div>
+          <p class="sub">A rules-based intraday system on NSE stocks. A scanner picks the stock, the direction, the stop-loss and the target at fixed times through the day, and every position is closed the same day.</p></div>
+      </div>
+
+      <div class="v4-how">
+        <article class="card v4-card">
+          <h3>How it works</h3>
+          <ul class="v4-list">
+            <li><b>Up to 12 entries a day.</b> The scanner runs at 9:20 AM, 9:30 AM and then every 30 minutes from 10:00 AM to 2:30 PM. At each of these times it picks one stock and a direction, buy or sell.</li>
+            <li><b>Same risk on every entry.</b> Each entry has its own stop-loss. The quantity is set so that hitting the stop-loss loses the same fixed amount every time: quantity = risk per entry ÷ (entry price − stop-loss).</li>
+            <li><b>Three ways out.</b> A trade ends when its stop-loss is hit, when its target is hit, or at 3:20 PM, when everything still open is closed. Nothing is carried overnight.</li>
+          </ul>
+        </article>
+        <article class="card v4-card">
+          <h3>One stock can come many times</h3>
+          <p>The scanner looks at the market afresh at each of the 12 times. If the same stock is still the best fit, it is picked again and a new entry is taken at the new price, with its own stop-loss and target.</p>
+          <p>So a day usually has only a few different stocks, with several entries in each, and on strong trend days one stock can take most of the 12 entries. That adds to a winning move, but if that stock turns, several stop-losses can be hit together and the day's loss is a multiple of the risk on one entry.</p>
+        </article>
+      </div>
+
+      <div class="card v4-lock" id="v4-lock">
+        <div class="v4-blur" aria-hidden="true">
+          <div class="v4-fk"><div><b>₹ ••,••,•••</b><span>Net result</span></div><div><b>••%</b><span>Winning days</span></div><div><b>•.••</b><span>Profit factor</span></div><div><b>₹ •,••,•••</b><span>Max drawdown</span></div></div>
+          <svg viewBox="0 0 600 160" preserveAspectRatio="none"><path d="M0,150 C60,140 90,120 140,124 C200,128 220,90 280,84 C330,80 350,104 400,96 C460,86 480,50 540,40 L600,30 L600,160 L0,160Z" fill="currentColor" opacity=".18"/><path d="M0,150 C60,140 90,120 140,124 C200,128 220,90 280,84 C330,80 350,104 400,96 C460,86 480,50 540,40 L600,30" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+          <div class="v4-fr"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="v4-gate">
+          <h3>Record of the V4 system</h3>
+          <p>Day-by-day results, charts and metrics since October 2026. Shown only on request, after you read a short regulatory notice.</p>
+          <button type="button" class="btn btn-primary" id="v4-open">View the record</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal v4-consent" id="v4-consent" aria-labelledby="v4c-title">
+    <div class="modal-in">
+      <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
+      <h3 id="v4c-title">Before you continue</h3>
+      <p class="modal-sub">Please read this regulatory notice.</p>
+      <div class="v4-notice">
+        <p><b>Proption Fintech is not registered with SEBI</b> as an investment adviser or research analyst. Nothing on this page is investment advice, a research report or a recommendation to buy or sell any security.</p>
+        <p>The record you are about to see is of <b>simulated (paper) trades</b> taken by our scanner on live market prices. No real orders were placed. Results are before brokerage, taxes, slippage and other charges, which would lower them.</p>
+        <p><b>The performance data presented herein are not verified by Past Risk and Return Verification Agency (PaRRVA) or any other agency recognized by SEBI for this purpose.</b></p>
+        <p>The record covers a short period. Past results do not indicate or guarantee future results. Intraday trading in stocks, especially with leverage, can lose money quickly, and the loss can exceed the risk planned for a trade.</p>
+        <p>You are viewing this information at your own request, for education only. Investments in the securities market are subject to market risks; read all related documents carefully.</p>
+      </div>
+      <label class="v4-agree"><input type="checkbox" id="v4-check"> I have read and understood this notice, and I am viewing the record for information only.</label>
+      <div class="v4-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="button" class="btn btn-primary" id="v4-accept" disabled>I agree, show the record</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal v4-results" id="v4-results" aria-labelledby="v4r-title">
+    <div class="modal-in">
+      <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
+      <h3 id="v4r-title">Intraday Stock System (V4): record</h3>
+      <p class="modal-sub" id="v4-period">Loading…</p>
+      <div id="v4-body" class="v4-body"></div>
+    </div>
+  </dialog>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="site.config.js?v=53"></script>
+  <script src="assets/hero.js?v=36"></script>
+  <script src="assets/app.js?v=54"></script>
+  <script src="assets/charts.js?v=3"></script>
+  <script src="assets/v4.js?v=1"></script>
+</body>
+</html>
