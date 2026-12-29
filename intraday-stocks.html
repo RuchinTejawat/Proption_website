@@ -13,21 +13,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=42" />
+  <link rel="stylesheet" href="assets/styles.css?v=43" />
   <link rel="stylesheet" href="assets/system.css?v=7" />
-  <link rel="stylesheet" href="assets/v4.css?v=3" />
+  <link rel="stylesheet" href="assets/v4.css?v=4" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
 
   <main class="v4">
-    <section class="section container page-top">
-      <div class="blk b-blue">
-        <div class="sec-head page"><div><span class="badge">Intraday stocks</span><h2>Intraday Stock <span class="g">System (V4)</span></h2></div>
-          <p class="sub">A rules-based intraday system on NSE stocks. A scanner picks the stock, the direction, the stop-loss and the target at fixed times through the day, and every position is closed the same day.</p></div>
+    <section class="hero container blk b-blue" id="v4-hero">
+      <div>
+        <h1><span>Intraday Stock</span><span class="g">System (V4).</span><span>Closed by</span><span class="o">3:20 PM.</span></h1>
+        <p class="lead">A rules-based intraday system on NSE stocks. A scanner picks the stock, the direction, the stop-loss and the target at fixed times through the day, and every position is closed the same day.</p>
+        <div class="hero-ctas"><button type="button" class="btn btn-primary" data-v4-open>View the record <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-ghost" href="#how">How it works</a></div>
       </div>
+      <div class="hero-art">
+        <div class="sh-list">
+          <a class="sh-item" href="#how"><span class="sh-n">01</span><span><strong>Up to 12 entries a day</strong><small>9:20 AM, 9:30 AM, then every 30 minutes to 2:30 PM</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="sh-item" href="#how"><span class="sh-n">02</span><span><strong>Same risk on every entry</strong><small>Quantity set from the stop-loss distance</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="sh-item" href="#how"><span class="sh-n">03</span><span><strong>Out the same day</strong><small>Stop-loss, target, or close at 3:20 PM</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="hero-stats"><div><div class="v">12</div><div class="l">Entry times a day</div></div><div><div class="v">3</div><div class="l">Ways out of a trade</div></div><div><div class="v">0</div><div class="l">Overnight positions</div></div></div>
+      </div>
+    </section>
 
-      <div class="v4-how">
+    <section class="section container blk b-white" id="how">
+      <div class="v4-how v4-how-top">
         <article class="card v4-card">
           <h3>How it works</h3>
           <ul class="v4-list">
@@ -43,7 +54,10 @@
         </article>
       </div>
 
-      <div class="card v4-lock" id="v4-lock">
+    </section>
+
+    <section class="section container blk b-blue" id="record">
+      <div class="card v4-lock v4-lock-top" id="v4-lock">
         <div class="v4-blur" aria-hidden="true">
           <div class="v4-fk"><div><b>₹ ••,••,•••</b><span>Net result</span></div><div><b>••%</b><span>Winning days</span></div><div><b>•.••</b><span>Profit factor</span></div><div><b>₹ •,••,•••</b><span>Max drawdown</span></div></div>
           <svg viewBox="0 0 600 160" preserveAspectRatio="none"><path d="M0,150 C60,140 90,120 140,124 C200,128 220,90 280,84 C330,80 350,104 400,96 C460,86 480,50 540,40 L600,30 L600,160 L0,160Z" fill="currentColor" opacity=".18"/><path d="M0,150 C60,140 90,120 140,124 C200,128 220,90 280,84 C330,80 350,104 400,96 C460,86 480,50 540,40 L600,30" fill="none" stroke="currentColor" stroke-width="3"/></svg>
