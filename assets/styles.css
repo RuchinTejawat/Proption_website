@@ -763,3 +763,11 @@ body { background: var(--bg); }
   #strat-hero.hero h1, #v4-hero.hero h1 { margin-top: 14px; }
   #strat-hero .sh-list, #v4-hero .sh-list { margin-top: 22px; }
 }
+
+/* Academy top: buttons level with the bottom of the picture caption */
+@media (min-width: 901px) {
+  .acad-head { align-items: stretch; }
+  .acad-head > div:first-child { display: flex; flex-direction: column; }
+  .acad-head > div:first-child > h2 { margin-bottom: 0; }
+  .acad-head > div:first-child > .ls-go { margin-top: auto; }
+}
