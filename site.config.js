@@ -110,7 +110,7 @@ window.SITE = {
   // Second card on the Quant Strategies page. Its numbers stay hidden until a visitor accepts the notice.
   stocksV4: {
     eyebrow: "02 · NSE stocks",
-    name: "Intraday Stock System (V4)",
+    name: "Intraday Stock System",
     text: "A rules-based intraday system on NSE stocks. A scanner picks the stock, the direction, the stop-loss and the target at fixed times through the day.",
     features: [
       { icon: "bars", strong: "NSE stocks", text: "· Buy or sell" },
@@ -123,7 +123,7 @@ window.SITE = {
       ["Repeats", "The same stock can be picked again later, with its own stop-loss"],
       ["Exit", "Stop-loss, target, or everything closed at 3:20 PM"],
     ],
-    sideLabel: "V4 record",
+    sideLabel: "System record",
     sideNote: "Simulated trades · shown after a regulatory notice",
     facts: [["Entries a day", "Up to 12"], ["Square-off", "3:20 PM"]],
     hidden: ["Net result", "Profit factor", "Max DD"],
@@ -328,7 +328,7 @@ window.SITE = {
 
   footer: {
     company: [
-      ["About Us", "about"], ["Performance", "performance"], ["Quant Strategies", "strategies"], ["Intraday Stocks (V4)", "intraday-stocks"], ["Research", "research"],
+      ["About Us", "about"], ["Performance", "performance"], ["Quant Strategies", "strategies"], ["Intraday Stock System", "intraday-stocks"], ["Research", "research"],
       ["Academy", "academy"], ["Free Tools", "tools"], ["Market Statistics", "research#market-stats"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [
