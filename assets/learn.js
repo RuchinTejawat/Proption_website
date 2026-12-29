@@ -76,7 +76,7 @@
     ["webinars", "classes"].forEach((v) => $(v).addEventListener("click", (e) => { const b = e.target.closest("[data-reg]"); if (b) form(up.find((s) => s.id === b.dataset.reg));
       const sh = e.target.closest("[data-share]"); if (sh) share(up.find((s) => s.id === sh.dataset.share));
       const c = e.target.closest("[data-curr]"), s = c && up.find((x) => x.id === c.dataset.curr);
-      if (s) window.ProptionCurriculum({ title: s.title, note: full(s), label: payOnline ? "Join this batch" : L.payLink ? `Pay ₹${s.price.toLocaleString("en-IN")}` : "Enquire on WhatsApp", href: payOnline || !L.payLink ? enquire(s) : L.payLink, act: payOnline && s.seatsLeft ? () => form(s) : null }); }));
+      if (s) window.ProptionCurriculum({ title: s.title, note: full(s), label: payOnline ? "Join this batch" : L.payLink ? "Enroll Now" : "Enquire on WhatsApp", href: payOnline || !L.payLink ? enquire(s) : L.payLink, act: payOnline && s.seatsLeft ? () => form(s) : null }); }));
     if (/^S\d+$/.test(location.hash.slice(1))) show(true);   // came from a shared link
   }
 
@@ -130,7 +130,7 @@
     const share = `<button type="button" class="ls-share" data-share="${esc(s.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Share</button>`;
     const say = s.status === "Cancelled" ? "This session is cancelled." : s.status !== "Open" ? "Registration is closed." : !s.seatsLeft ? "All seats are taken." : "";
     const go = say ? `<p class="ls-say">${say}</p>`
-      : s.price && !payOnline && L.payLink ? `<a class="btn btn-primary" href="${esc(L.payLink)}" target="_blank" rel="noopener">Pay ₹${s.price.toLocaleString("en-IN")}</a>${L.payNote ? `<small class="ls-paynote">${esc(L.payNote)}</small>` : ""}`
+      : s.price && !payOnline && L.payLink ? `<a class="btn btn-primary" href="${esc(L.payLink)}" target="_blank" rel="noopener">Enroll Now</a>${L.payNote ? `<small class="ls-paynote">${esc(L.payNote)}</small>` : ""}`
       : s.price && !payOnline ? `<a class="btn btn-primary" href="${esc(enquire(s))}" target="_blank" rel="noopener">Enquire on WhatsApp</a>`
       : `<button type="button" class="btn btn-primary" data-reg="${esc(s.id)}">${s.price ? "Join this batch" : "Register free"}</button>`;
     return `<div class="ls-go">${go}${curr}${s.status === "Open" ? share : ""}</div>`;
