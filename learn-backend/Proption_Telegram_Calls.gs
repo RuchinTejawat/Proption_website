@@ -122,13 +122,21 @@ function replayToday() {
   if (ok !== ui.Button.YES) return;
   const tag = "🧪 <b>TEST REPLAY</b> (not a live call)\n";
   let n = 0;
-  rows.forEach((r, i) => {
-    const key = "test-" + today + "-" + i;
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i], key = "test-" + today + "-" + i;
     if (send_(tag + callText_(r), "TEST", key)) n++;
+    else if (i === 0) { ui.alert("Telegram refused the first message:\n\n" + LAST_ERROR + "\n\n" + explain_(LAST_ERROR)); return; }
     broadcast_((sub) => tag + callText_(r, sub), "TEST-DM", key);
     Utilities.sleep(400);
-  });
+  }
   ui.alert(`Sent ${n} of ${rows.length} calls to the channel. Subscriber results are in the ${LOG_TAB} tab (TEST-DM rows).`);
+}
+function explain_(err) {
+  if (/not a member|chat not found|need administrator|not enough rights/i.test(err)) return "The bot can't post in the saved channel. Make sure THIS bot (the token from step 1) is an admin of the channel with 'Post messages', then run 2b with the channel ID again.";
+  if (/Unauthorized|401/i.test(err)) return "The bot token isn't valid any more. Run step 1 again with the current token from BotFather.";
+  if (/can't parse entities/i.test(err)) return "The message formatting was rejected. Tell Claude this exact error.";
+  if (/Too Many Requests|429/i.test(err)) return "Telegram asked us to slow down. Wait a minute and try again.";
+  return "Send this error to Claude.";
 }
 function startCalls() {
   stopCalls();
@@ -279,11 +287,16 @@ function broadcast_(textFor, kind, key) {
 }
 
 /* ───────── Telegram ───────── */
+let LAST_ERROR = "";
 function send_(text, kind, key) {
   const chat = PropertiesService.getScriptProperties().getProperty("TG_CHAT");
   if (!chat) return false;
   const r = tg_("sendMessage", { chat_id: chat, text: text, parse_mode: "HTML", disable_web_page_preview: true });
-  if (!r || !r.ok) return false;
+  if (!r || !r.ok) {
+    LAST_ERROR = r ? `${r.error_code || ""} ${r.description || "unknown error"}` : "no answer from Telegram (is the bot token set?)";
+    log_("FAIL", key, "", `channel ${chat}: ${LAST_ERROR}`);
+    return false;
+  }
   log_(kind, key, r.result.message_id, text.replace(/<[^>]+>/g, ""));
   return true;
 }
