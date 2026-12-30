@@ -191,3 +191,10 @@ Every build (including the 4:45 PM weekday redeploy) reads both tabs, computes t
   the full performance (tiles + all charts from `record.js`) in a pop-up and only then calls `/api/performance`.
 - The brochure (it contains the same figures) asks for the same disclosure before downloading.
 - The home hero and strip show facts (`hero.facts`, `strip` in site.config.js), not figures.
+
+## Intraday Stock System: early-access list (/intraday-stocks#join)
+
+- Form on the page → `POST /api/waitlist` → Learn Apps Script action `waitlist` → tab "Stock Calls Waitlist" in the
+  private Learn sheet (one row per mobile number; a repeat updates it). Uses the Academy secrets LEARN_SCRIPT_URL / LEARN_SECRET.
+- After changing `learn-backend/Learn.gs`, redeploy the web app: Deploy → Manage deployments → Edit → Version: New version → Deploy.
+- Telegram alerts for the calls: `Proption_Telegram_Calls.gs` in the LiveOptions sheet (menu "Proption Calls").

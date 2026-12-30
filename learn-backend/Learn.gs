@@ -62,6 +62,7 @@ function doPost(e) {
     else if (body.action === 'register') out = register_(body);
     else if (body.action === 'paid') out = paid_(body);
     else if (body.action === 'joined') out = joined_(body);
+    else if (body.action === 'waitlist') out = waitlist_(body);
     else out = { ok: false, error: 'unknown' };
   } catch (err) {
     console.error(err);
@@ -342,3 +343,26 @@ function send_(s, reg, row, kind, c) {
 }
 function stamp_(ms) { return Utilities.formatDate(new Date(ms), 'UTC', "yyyyMMdd'T'HHmmss'Z'"); }
 function h_(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+
+// ─── Intraday Stock System: early-access list ─────────────────────────────
+// Filled from the form on proption.in/intraday-stocks. One row per mobile number (a repeat updates the row).
+const W_TAB = 'Stock Calls Waitlist';
+const W_COLS = ['Joined at', 'Name', 'WhatsApp', 'Email', 'Risk per entry', 'Trading experience', 'Agreed to be contacted', 'Status', 'Notes'];
+function waitlist_(b) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, error: 'busy' };
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sh = ss.getSheetByName(W_TAB) || tab_(ss, W_TAB, W_COLS);
+    if (sh.getLastRow() < 1) tab_(ss, W_TAB, W_COLS);
+    sh.getRange(2, 3, sh.getMaxRows() - 1, 1).setNumberFormat('@');
+    const phone = safe_(b.phone), n = sh.getLastRow();
+    const phones = n > 1 ? sh.getRange(2, 3, n - 1, 1).getDisplayValues().map((r) => String(r[0])) : [];
+    const at = phones.indexOf(phone);
+    const row = [new Date(), safe_(b.name), phone, safe_(String(b.email).toLowerCase()), safe_(b.risk), safe_(b.experience), 'Yes'];
+    if (at >= 0) { sh.getRange(at + 2, 1, 1, row.length).setValues([row]); return { ok: true, again: true }; }
+    sh.appendRow(row.concat(['New', '']));
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}

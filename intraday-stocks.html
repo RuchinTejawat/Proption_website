@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css?v=49" />
   <link rel="stylesheet" href="assets/system.css?v=7" />
-  <link rel="stylesheet" href="assets/v4.css?v=6" />
+  <link rel="stylesheet" href="assets/v4.css?v=7" />
 </head>
 <body>
   <header class="nav" id="nav"></header>
@@ -25,7 +25,7 @@
       <div>
         <h1><span>Intraday Stock</span><span class="g">System.</span><span>Closed by</span><span class="o">3:20 PM.</span></h1>
         <p class="lead">A rules-based intraday system on NSE stocks. A scanner picks the stock, the direction, the stop-loss and the target at fixed times through the day, and every position is closed the same day.</p>
-        <div class="hero-ctas"><button type="button" class="btn btn-primary" data-v4-open>View the record <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-ghost" href="#how">How it works</a></div>
+        <div class="hero-ctas"><button type="button" class="btn btn-primary" data-v4-open>View the record <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-ghost" href="#join">Join early access</a></div>
       </div>
       <div class="hero-art">
         <div class="sh-list">
@@ -70,6 +70,36 @@
         </div>
       </div>
     </section>
+
+    <section class="section container blk b-white" id="join">
+      <div class="wl">
+        <div class="wl-text">
+          <span class="badge">Early access</span>
+          <h2>Get the calls <span class="g">on Telegram.</span></h2>
+          <p class="sub">We are opening the Intraday Stock System as a daily calls service. Join the early-access list and we will contact you before it opens. Joining is free and does not commit you to anything.</p>
+          <ul class="wl-list">
+            <li><b>Every call as it happens:</b> stock, buy or sell, entry, stop-loss and target, from 9:20 AM to 2:30 PM.</li>
+            <li><b>Sized for you:</b> each call shows the quantity for the risk per entry you choose.</li>
+            <li><b>Alerts and a summary:</b> stop-loss and target alerts, a 3:20 PM close reminder and an evening summary.</li>
+          </ul>
+          <div class="wl-ra"><b>Research Analyst:</b> CA Prachi Mehta · SEBI Registered Research Analyst · Reg. No. INH000017879. Prices and terms will be shared before launch.</div>
+        </div>
+        <form class="card wl-form" id="wl-form" novalidate>
+          <h3>Join the early-access list</h3>
+          <label>Full name<input name="name" autocomplete="name" required maxlength="80"></label>
+          <label>WhatsApp number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <div class="wl-two">
+            <label>Risk per entry<select name="risk"><option>₹1,000</option><option>₹2,500</option><option>₹5,000</option><option>₹10,000</option><option selected>Not sure yet</option></select></label>
+            <label>Trading experience<select name="experience"><option>New to trading</option><option>Less than 1 year</option><option selected>1 to 3 years</option><option>More than 3 years</option></select></label>
+          </div>
+          <input name="website" class="wl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="v4-agree"><input type="checkbox" name="consent"> I agree to be contacted by Proption Fintech and its Research Analyst on WhatsApp, phone and email about this service.</label>
+          <button type="submit" class="btn btn-primary btn-block">Join the list</button>
+          <p class="wl-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="footer" id="footer"></footer>
@@ -79,5 +109,6 @@
   <script src="assets/app.js?v=60"></script>
   <script src="assets/charts.js?v=3"></script>
   <script src="assets/v4.js?v=5"></script>
+  <script src="assets/waitlist.js?v=1"></script>
 </body>
 </html>
