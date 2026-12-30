@@ -44,6 +44,8 @@ function onOpen() {
     .addItem("4. Start (every minute in market hours)", "startCalls")
     .addItem("5. Connect bot to website (for personal calls)", "connectWebsite")
     .addItem("Stop", "stopCalls")
+    .addSeparator()
+    .addItem("Test: replay today's calls now", "replayToday")
     .addToUi();
 }
 function setBotToken() {
@@ -107,6 +109,26 @@ function connectWebsite() {
 function webhookSecret_(token) {
   const d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, "proption-webhook:" + token, Utilities.Charset.UTF_8);
   return d.map((b) => ((b + 256) % 256).toString(16).padStart(2, "0")).join("").slice(0, 48);
+}
+// Sends every call of today (repeats included) again, marked as a test, to the channel and to connected
+// subscribers. It does not change what the normal every-minute run has already sent.
+function replayToday() {
+  const ui = SpreadsheetApp.getUi();
+  const today = Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd");
+  const rows = todaysRows_(today).filter((r) => String(r[C.status]).toUpperCase().indexOf("SKIPPED") !== 0);
+  if (!rows.length) { ui.alert("No calls in " + CALLS_TAB + " for today yet."); return; }
+  const ok = ui.alert("Test replay", `Send all ${rows.length} of today's calls again, marked TEST, to the channel` +
+    (SETTINGS.personal ? " and to every connected subscriber" : "") + "?", ui.ButtonSet.YES_NO);
+  if (ok !== ui.Button.YES) return;
+  const tag = "🧪 <b>TEST REPLAY</b> (not a live call)\n";
+  let n = 0;
+  rows.forEach((r, i) => {
+    const key = "test-" + today + "-" + i;
+    if (send_(tag + callText_(r), "TEST", key)) n++;
+    broadcast_((sub) => tag + callText_(r, sub), "TEST-DM", key);
+    Utilities.sleep(400);
+  });
+  ui.alert(`Sent ${n} of ${rows.length} calls to the channel. Subscriber results are in the ${LOG_TAB} tab (TEST-DM rows).`);
 }
 function startCalls() {
   stopCalls();
