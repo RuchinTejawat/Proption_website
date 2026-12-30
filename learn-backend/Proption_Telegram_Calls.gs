@@ -108,8 +108,11 @@ function connectWebsite() {
   const token = PropertiesService.getScriptProperties().getProperty("TG_TOKEN");
   if (!token) { ui.alert("Run step 1 first."); return; }
   const r = tg_("setWebhook", { url: WEBSITE_HOOK, secret_token: webhookSecret_(token), allowed_updates: JSON.stringify(["message", "my_chat_member"]), drop_pending_updates: "true" });
-  ui.alert(r && r.ok ? "Connected. Subscribers can now press Start on their personal links. (Make sure TG_BOT_TOKEN is saved in Cloudflare.)"
-    : "Telegram did not accept it: " + (r && r.description || "no answer"));
+  if (!r || !r.ok) { ui.alert("Telegram did not accept it: " + (r ? `${r.error_code || ""} ${r.description || ""}` : "no answer")); return; }
+  Utilities.sleep(1500);
+  const h = tg_("getWebhookInfo", {});
+  ui.alert("Connected to " + (h && h.ok ? h.result.url : WEBSITE_HOOK) + ".\n\nNow open your personal Start link and press Start. " +
+    "If the bot doesn't reply within a few seconds, run Check setup: it will show Telegram's last error from the website.");
 }
 function webhookSecret_(token) {
   const d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, "proption-webhook:" + token, Utilities.Charset.UTF_8);
@@ -140,17 +143,20 @@ function checkSetup() {
   const p = PropertiesService.getScriptProperties();
   const me = tg_("getMe", {}), chat = p.getProperty("TG_CHAT"), hook = tg_("getWebhookInfo", {});
   let ch = null; if (chat) ch = tg_("getChat", { chat_id: chat });
-  let admin = null; if (chat && me && me.ok) admin = tg_("getChatMember", { chat_id: chat, user_id: me.result.id });
+  let admin = null; if (chat && me && me.ok) admin = tg_("getChatMember", { chat_id: chat, user_id: String(me.result.id) });
   const subs = subscribers_().length;
   const lines = [
     "Bot token: " + (me && me.ok ? "OK, @" + me.result.username : "missing or not valid → run step 1"),
     "Channel: " + (!chat ? "not saved → run 2b" : ch && ch.ok ? `"${ch.result.title}" (${chat})` : `${chat}, but the bot can't open it → re-add the bot as admin, then 2b`),
-    "Bot in channel: " + (admin && admin.ok ? admin.result.status + (admin.result.can_post_messages === false ? " (cannot post!)" : "") : "–"),
-    "Website connection (step 5): " + (hook && hook.ok && hook.result.url ? "connected" : "not connected → run step 5"),
+    "Bot in channel: " + (admin && admin.ok ? admin.result.status + (admin.result.can_post_messages === false ? " (cannot post!)" : "") : (admin ? admin.description || "unknown" : "–")),
+    "Website connection (step 5): " + (hook && hook.ok && hook.result.url ? "connected to " + hook.result.url : "not connected → run step 5"),
+    hook && hook.ok && hook.result.last_error_message ? "  Last error from website: " + hook.result.last_error_message +
+      (/403/.test(hook.result.last_error_message) ? " (TG_BOT_TOKEN in Cloudflare doesn't match this bot)" : /503/.test(hook.result.last_error_message) ? " (TG_BOT_TOKEN not saved in Cloudflare, or site not redeployed)" : "") : "",
+    hook && hook.ok && hook.result.pending_update_count ? "  Messages waiting for the website: " + hook.result.pending_update_count : "",
     "Every-minute run: " + (ScriptApp.getProjectTriggers().some((t) => t.getHandlerFunction() === "tick") ? "on" : "off → run step 4"),
     "Connected active subscribers: " + subs,
   ];
-  SpreadsheetApp.getUi().alert("Setup check\n\n" + lines.join("\n"));
+  SpreadsheetApp.getUi().alert("Setup check\n\n" + lines.filter(String).join("\n"));
 }
 function explain_(err) {
   if (/not a member|chat not found|need administrator|not enough rights/i.test(err)) return "The bot can't post in the saved channel. Make sure THIS bot (the token from step 1) is an admin of the channel with 'Post messages', then run 2b with the channel ID again.";
