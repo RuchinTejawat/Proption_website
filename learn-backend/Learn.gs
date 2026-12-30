@@ -63,6 +63,8 @@ function doPost(e) {
     else if (body.action === 'paid') out = paid_(body);
     else if (body.action === 'joined') out = joined_(body);
     else if (body.action === 'waitlist') out = waitlist_(body);
+    else if (body.action === 'tg_start') out = tgStart_(body);
+    else if (body.action === 'tg_cmd') out = tgCmd_(body);
     else out = { ok: false, error: 'unknown' };
   } catch (err) {
     console.error(err);
@@ -364,5 +366,103 @@ function waitlist_(b) {
     if (at >= 0) { sh.getRange(at + 2, 1, 1, row.length).setValues([row]); return { ok: true, again: true }; }
     sh.appendRow(row.concat(['New', '']));
     return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+
+
+// ─── Intraday Stock System: subscribers and their Telegram link ────────────
+// Tab "Stock Subscribers": one row per subscriber. You type Name, WhatsApp, Email, Risk per day, Status and Plan ends;
+// menu "Stock calls → Make start links" fills Code and Start link. When the person taps the link and presses Start,
+// proption.in/api/telegram asks this script to fill Telegram chat. The calls script in LiveOptions sends only to rows
+// whose Status is Active, Telegram chat is filled and Plan ends is today or later (or empty).
+const SUB_TAB = 'Stock Subscribers';
+const SUB_COLS = ['Name', 'WhatsApp', 'Email', 'Risk per day (₹)', 'Status', 'Plan ends', 'Code', 'Start link',
+  'Telegram chat', 'Telegram name', 'Linked at', 'Notes'];
+const SB = { name: 0, phone: 1, email: 2, risk: 3, status: 4, ends: 5, code: 6, link: 7, chat: 8, tgname: 9, linked: 10, notes: 11 };
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Stock calls')
+    .addItem('Set up the Stock Subscribers tab', 'setupSubscribers')
+    .addItem('Make start links', 'makeStartLinks')
+    .addToUi();
+}
+function setupSubscribers() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(SUB_TAB) || tab_(ss, SUB_TAB, SUB_COLS);
+  sh.getRange(1, 1, 1, SUB_COLS.length).setValues([SUB_COLS]).setFontWeight('bold');
+  sh.getRange(2, SB.phone + 1, 999, 1).setNumberFormat('@');
+  sh.getRange(2, SB.chat + 1, 999, 1).setNumberFormat('@');
+  sh.getRange(2, SB.ends + 1, 999, 1).setNumberFormat('dd mmm yyyy');
+  sh.getRange(2, SB.risk + 1, 999, 1).setNumberFormat('#,##0');
+  sh.getRange(2, SB.status + 1, 999, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Active', 'Paused', 'Expired', 'Blocked'], true).setAllowInvalid(false).build());
+  SpreadsheetApp.getUi().alert('The Stock Subscribers tab is ready. Add a row per person, then use "Make start links".');
+}
+function makeStartLinks() {
+  const ui = SpreadsheetApp.getUi(), props = PropertiesService.getScriptProperties();
+  let bot = props.getProperty('TG_BOT_USERNAME');
+  if (!bot) {
+    const r = ui.prompt('Bot username', 'Type your Telegram bot\'s username (it ends in "bot"), for example ProptionCallsBot.', ui.ButtonSet.OK_CANCEL);
+    if (r.getSelectedButton() !== ui.Button.OK) return;
+    bot = r.getResponseText().trim().replace(/^@/, '');
+    if (!/^\w{5,}bot$/i.test(bot)) { ui.alert('That does not look like a bot username.'); return; }
+    props.setProperty('TG_BOT_USERNAME', bot);
+  }
+  const sh = sheet_(SUB_TAB); if (!sh) { ui.alert('Run "Set up the Stock Subscribers tab" first.'); return; }
+  const n = sh.getLastRow(); if (n < 2) { ui.alert('Add a subscriber row first.'); return; }
+  const v = sh.getRange(2, 1, n - 1, SUB_COLS.length).getValues();
+  let made = 0;
+  v.forEach((r, i) => {
+    if (!String(r[SB.name]).trim() || String(r[SB.code]).trim()) return;
+    const code = Utilities.getUuid().replace(/-/g, '').slice(0, 12).toUpperCase();
+    sh.getRange(i + 2, SB.code + 1, 1, 2).setValues([[code, 'https://t.me/' + bot + '?start=' + code]]);
+    if (!String(r[SB.status]).trim()) sh.getRange(i + 2, SB.status + 1).setValue('Active');
+    made++;
+  });
+  ui.alert(made ? `Made ${made} start link(s). Send each person their own link.` : 'Every row already has a link.');
+}
+function subRows_() {
+  const sh = sheet_(SUB_TAB); if (!sh) return { sh: null, v: [] };
+  const n = sh.getLastRow();
+  return { sh: sh, v: n < 2 ? [] : sh.getRange(2, 1, n - 1, SUB_COLS.length).getValues() };
+}
+function subInfo_(r) {
+  const ends = r[SB.ends] instanceof Date ? Utilities.formatDate(r[SB.ends], TZ, 'd MMM yyyy') : String(r[SB.ends] || '');
+  return { name: String(r[SB.name]), riskDay: Number(r[SB.risk]) || 0, status: String(r[SB.status]), ends: ends };
+}
+function tgStart_(b) {
+  const lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) return { ok: false, error: 'busy' };
+  try {
+    const code = String(b.code || '').trim().toUpperCase(), chat = String(b.chatId || '').trim();
+    if (!code || !/^-?\d+$/.test(chat)) return { ok: false, error: 'invalid' };
+    const { sh, v } = subRows_(); if (!sh) return { ok: false, error: 'unknown' };
+    const i = v.findIndex((r) => String(r[SB.code]).trim().toUpperCase() === code);
+    if (i < 0) return { ok: false, error: 'unknown' };
+    const r = v[i], have = String(r[SB.chat]).trim();
+    if (have && have !== chat) return { ok: false, error: 'used' };
+    if (!have) sh.getRange(i + 2, SB.chat + 1, 1, 3).setValues([[chat, safe_(b.tgName || ''), new Date()]]);
+    return Object.assign({ ok: true, again: !!have }, subInfo_(r));
+  } finally { lock.releaseLock(); }
+}
+function tgCmd_(b) {
+  const lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) return { ok: false, error: 'busy' };
+  try {
+    const chat = String(b.chatId || '').trim();
+    const { sh, v } = subRows_(); if (!sh) return { ok: false, error: 'notlinked' };
+    const i = v.findIndex((r) => String(r[SB.chat]).trim() === chat);
+    if (i < 0) return { ok: false, error: 'notlinked' };
+    const r = v[i], row = i + 2, st = String(r[SB.status]);
+    if (b.cmd === 'risk') {
+      const d = Math.round(Number(b.arg));
+      if (!(d >= 1200 && d <= 1000000)) return { ok: false, error: 'risk' };
+      sh.getRange(row, SB.risk + 1).setValue(d); r[SB.risk] = d;
+    } else if (b.cmd === 'pause') {
+      if (st === 'Active') { sh.getRange(row, SB.status + 1).setValue('Paused'); r[SB.status] = 'Paused'; }
+    } else if (b.cmd === 'resume') {
+      if (st === 'Paused') { sh.getRange(row, SB.status + 1).setValue('Active'); r[SB.status] = 'Active'; }
+    } else if (b.cmd === 'blocked') {
+      sh.getRange(row, SB.status + 1).setValue('Blocked'); r[SB.status] = 'Blocked';
+    }
+    return Object.assign({ ok: true }, subInfo_(r));
   } finally { lock.releaseLock(); }
 }

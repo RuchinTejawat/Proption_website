@@ -198,3 +198,12 @@ Every build (including the 4:45 PM weekday redeploy) reads both tabs, computes t
   private Learn sheet (one row per mobile number; a repeat updates it). Uses the Academy secrets LEARN_SCRIPT_URL / LEARN_SECRET.
 - After changing `learn-backend/Learn.gs`, redeploy the web app: Deploy → Manage deployments → Edit → Version: New version → Deploy.
 - Telegram alerts for the calls: `Proption_Telegram_Calls.gs` in the LiveOptions sheet (menu "Proption Calls").
+
+## Personal Telegram calls (Intraday Stock System)
+
+- Subscribers: tab "Stock Subscribers" in the Proption Academy sheet (menu "Stock calls" from Learn.gs: set up the tab,
+  make start links). Status Active + Telegram chat filled + Plan ends today or later ⇒ receives calls.
+- `functions/api/telegram.js`: Telegram webhook. /start CODE links the chat; /status, /risk N, /pause, /resume.
+  Needs Cloudflare secret TG_BOT_TOKEN (+ LEARN_SCRIPT_URL, LEARN_SECRET). Request header checked against a secret derived from the token.
+- `learn-backend/Proption_Telegram_Calls.gs` (in LiveOptions): posts to the test channel and privately to every active
+  subscriber (quantity = risk per day ÷ 12 ÷ |entry − stop-loss|, protect_content on). Menu 5 points the bot at the website.
