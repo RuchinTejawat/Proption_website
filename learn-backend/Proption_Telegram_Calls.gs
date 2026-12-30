@@ -25,7 +25,7 @@ const SUBS_TAB = "Stock Subscribers";
 const WEBSITE_HOOK = "https://proption.in/api/telegram";
 const SETTINGS = {
   personal: true,                 // also send each message privately to active subscribers
-  maxCallsPerStockPerDay: 2,      // later calls in the same stock that day are not posted (0 = no limit)
+  maxCallsPerStockPerDay: 0,      // 0 = post every call, even when the same stock repeats (set e.g. 2 to cap repeats)
   sizeAtRisk: 1000,               // the quantity shown in each call is for this risk per entry (₹)
   raLine: "Research Analyst: CA Prachi Mehta · SEBI RA No. INH000017879",   // shown under every call and the summary
 };
