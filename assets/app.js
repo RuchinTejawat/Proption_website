@@ -132,12 +132,12 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     <div>
       <h1><span>${esc(SH.line1)}</span><span class="g">${esc(SH.line2)}</span><span>${esc(SH.line3)}</span><span class="o">${esc(SH.line4)}</span></h1>
       <p class="lead">${esc(SH.text)}</p>
-      <div class="hero-ctas"><a class="btn btn-primary" href="#sqs">${esc(M.name)} ${I.arrow}</a>${V0 ? `<a class="btn btn-ghost" href="#v4">${esc(V0.name)}</a>` : ""}</div>
+      <div class="hero-ctas"><a class="btn btn-primary" href="#sqs">${esc(M.name)} ${I.arrow}</a>${V0 ? `<a class="btn btn-ghost" href="${esc(link(V0.more || "intraday-stocks"))}">${esc(V0.name)}</a>` : ""}</div>
     </div>
     <div class="hero-art">
       <div class="sh-list">
         <a class="sh-item" href="#sqs"><span class="sh-n">01</span><span><strong>${esc(M.name)}</strong><small>NIFTY 50 and SENSEX index options, hedged, with entries spread from 9:20 AM to 2:45 PM.</small><span class="sh-tags"><i>Index options</i><i>Hedged</i><i>Min. ${esc(M.minCapital)}</i></span></span>${I.arrow}</a>
-        ${V0 ? `<a class="sh-item" href="#v4"><span class="sh-n">02</span><span><strong>${esc(V0.name)}</strong><small>NSE stocks, buy or sell, up to 12 entries a day from 9:20 AM to 2:30 PM.</small><span class="sh-tags"><i>NSE stocks</i><i>Fixed risk per entry</i><i>Out by 3:20 PM</i></span></span>${I.arrow}</a>` : ""}
+        ${V0 ? `<a class="sh-item" href="${esc(link(V0.more || "intraday-stocks"))}"><span class="sh-n">02</span><span><strong>${esc(V0.name)}</strong><small>NSE stocks, buy or sell, up to 12 entries a day from 9:20 AM to 2:30 PM.</small><span class="sh-tags"><i>NSE stocks</i><i>Fixed risk per entry</i><i>Out by 3:20 PM</i></span></span>${I.arrow}</a>` : ""}
       </div>
       <div class="hero-stats">${SH.stats.map(([v, l]) => `<div><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("")}</div>
     </div>`;
