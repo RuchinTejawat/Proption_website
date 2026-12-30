@@ -79,7 +79,9 @@
 .wl-form input:focus, .wl-form select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
 .wl-form .v4-agree { display: flex; font-weight: 400; color: var(--text-2); margin: 4px 0; }
 .wl-form button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
-.wl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.wl-hint { font-size: 12.5px; font-weight: 400; color: var(--muted); line-height: 1.4; }
+.wl-hint b { color: var(--accent); }
 .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .wl-msg { margin: 0; font-size: 14.5px; min-height: 1.2em; }
 .wl-msg.ok { color: var(--c1); } .wl-msg.err { color: var(--neg); }

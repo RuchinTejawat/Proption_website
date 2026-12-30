@@ -348,7 +348,7 @@ function h_(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 // ─── Intraday Stock System: early-access list ─────────────────────────────
 // Filled from the form on proption.in/intraday-stocks. One row per mobile number (a repeat updates the row).
 const W_TAB = 'Stock Calls Waitlist';
-const W_COLS = ['Joined at', 'Name', 'WhatsApp', 'Email', 'Risk per entry', 'Trading experience', 'Agreed to be contacted', 'Status', 'Notes'];
+const W_COLS = ['Joined at', 'Name', 'WhatsApp', 'Email', 'Risk per day (and per entry)', 'Trading experience', 'Agreed to be contacted', 'Status', 'Notes'];
 function waitlist_(b) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return { ok: false, error: 'busy' };
