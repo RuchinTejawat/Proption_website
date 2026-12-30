@@ -18,6 +18,7 @@
  * their own risk per day ÷ 12. Menu → 5. Connect bot to website (once), so subscribers can press Start.
  */
 
+const SCRIPT_VERSION = "2026-12-30 v7";
 const CALLS_TAB = "Stocks_intraday_V4";
 const LOG_TAB = "Telegram_Log";
 const SUBS_SHEET_ID = "1yBGaYS3dASiPmYUvC3YCb8govZFTOJ1SWv49k0ZhPus";   // Proption Academy
@@ -68,7 +69,7 @@ function findChannel() {
     ui.alert("The bot is connected to the website (step 5), so it can't search for channels. Use \"2b. Type channel ID instead\".");
     return;
   }
-  const u = tg_("getUpdates", { allowed_updates: JSON.stringify(["channel_post", "my_chat_member", "message"]) });
+  const u = tg_("getUpdates", { allowed_updates: ["channel_post", "my_chat_member", "message"] });
   const chats = {}, seen = [];
   ((u && u.result) || []).forEach((x) => {
     const c = (x.channel_post && x.channel_post.chat) || (x.my_chat_member && x.my_chat_member.chat) || (x.message && x.message.chat);
@@ -107,7 +108,7 @@ function connectWebsite() {
   const ui = SpreadsheetApp.getUi();
   const token = PropertiesService.getScriptProperties().getProperty("TG_TOKEN");
   if (!token) { ui.alert("Run step 1 first."); return; }
-  const r = tg_("setWebhook", { url: WEBSITE_HOOK, secret_token: webhookSecret_(token), allowed_updates: JSON.stringify(["message", "my_chat_member"]), drop_pending_updates: "true" });
+  const r = tg_("setWebhook", { url: WEBSITE_HOOK, secret_token: webhookSecret_(token), allowed_updates: ["message", "my_chat_member"], drop_pending_updates: true });
   if (!r || !r.ok) { ui.alert("Telegram did not accept it: " + (r ? `${r.error_code || ""} ${r.description || ""}` : "no answer")); return; }
   Utilities.sleep(1500);
   const h = tg_("getWebhookInfo", {});
@@ -145,8 +146,10 @@ function checkSetup() {
   let ch = null; if (chat) ch = tg_("getChat", { chat_id: chat });
   let admin = null; if (chat && me && me.ok) admin = tg_("getChatMember", { chat_id: chat, user_id: String(me.result.id) });
   const subs = subscribers_().length;
+  const meRaw = LAST_RAW;
   const lines = [
-    "Bot token: " + (me && me.ok ? "OK, @" + me.result.username : "missing or not valid → run step 1"),
+    "Script version: " + SCRIPT_VERSION,
+    "Bot token: " + (me && me.ok ? "OK, @" + me.result.username : "problem → " + meRaw),
     "Channel: " + (!chat ? "not saved → run 2b" : ch && ch.ok ? `"${ch.result.title}" (${chat})` : `${chat}, but the bot can't open it → re-add the bot as admin, then 2b`),
     "Bot in channel: " + (admin && admin.ok ? admin.result.status + (admin.result.can_post_messages === false ? " (cannot post!)" : "") : (admin ? admin.description || "unknown" : "–")),
     "Website connection (step 5): " + (hook && hook.ok && hook.result.url ? "connected to " + hook.result.url : "not connected → run step 5"),
@@ -155,6 +158,7 @@ function checkSetup() {
     hook && hook.ok && hook.result.pending_update_count ? "  Messages waiting for the website: " + hook.result.pending_update_count : "",
     "Every-minute run: " + (ScriptApp.getProjectTriggers().some((t) => t.getHandlerFunction() === "tick") ? "on" : "off → run step 4"),
     "Connected active subscribers: " + subs,
+    "Script files in this project: open Apps Script and check there is only ONE file with this code.",
   ];
   SpreadsheetApp.getUi().alert("Setup check\n\n" + lines.filter(String).join("\n"));
 }
@@ -321,20 +325,24 @@ function send_(text, kind, key) {
   if (!chat) { LAST_ERROR = "No channel is saved in this script."; return false; }
   const r = tg_("sendMessage", { chat_id: chat, text: text, parse_mode: "HTML", disable_web_page_preview: true });
   if (!r || !r.ok) {
-    LAST_ERROR = r ? `${r.error_code || ""} ${r.description || "unknown error"}` : "no answer from Telegram (is the bot token set?)";
+    LAST_ERROR = r ? `${r.error_code || ""} ${r.description || "unknown error"}` : (LAST_RAW || "no answer from Telegram");
     log_("FAIL", key, "", `channel ${chat}: ${LAST_ERROR}`);
     return false;
   }
   log_(kind, key, r.result.message_id, text.replace(/<[^>]+>/g, ""));
   return true;
 }
+let LAST_RAW = "";
 function tg_(method, payload) {
   const token = PropertiesService.getScriptProperties().getProperty("TG_TOKEN");
-  if (!token) return null;
+  if (!token) { LAST_RAW = "no bot token saved in this script"; return null; }
   try {
-    const res = UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/${method}`, { method: "post", payload: payload, muteHttpExceptions: true });
-    return JSON.parse(res.getContentText());
-  } catch (e) { return null; }
+    const res = UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/${method}`,
+      { method: "post", contentType: "application/json", payload: JSON.stringify(payload || {}), muteHttpExceptions: true });
+    const body = res.getContentText();
+    LAST_RAW = `${method} → HTTP ${res.getResponseCode()}: ${body.slice(0, 200)}`;
+    try { return JSON.parse(body); } catch (e) { return { ok: false, description: "not JSON: " + body.slice(0, 120) }; }
+  } catch (e) { LAST_RAW = `${method} → ${e.message}`; return null; }
 }
 
 /* ───────── Small helpers ───────── */
