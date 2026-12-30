@@ -46,6 +46,7 @@ function onOpen() {
     .addItem("Stop", "stopCalls")
     .addSeparator()
     .addItem("Test: replay today's calls now", "replayToday")
+    .addItem("Check setup", "checkSetup")
     .addToUi();
 }
 function setBotToken() {
@@ -62,7 +63,11 @@ function findChannel() {
   const ui = SpreadsheetApp.getUi();
   const me = tg_("getMe", {});
   if (!me || !me.ok) { ui.alert("The bot token isn't working. Run step 1 again."); return; }
-  tg_("deleteWebhook", {});                                   // a webhook would hide updates from this check
+  const hook = tg_("getWebhookInfo", {});
+  if (hook && hook.ok && hook.result.url) {
+    ui.alert("The bot is connected to the website (step 5), so it can't search for channels. Use \"2b. Type channel ID instead\".");
+    return;
+  }
   const u = tg_("getUpdates", { allowed_updates: JSON.stringify(["channel_post", "my_chat_member", "message"]) });
   const chats = {}, seen = [];
   ((u && u.result) || []).forEach((x) => {
@@ -131,10 +136,27 @@ function replayToday() {
   }
   ui.alert(`Sent ${n} of ${rows.length} calls to the channel. Subscriber results are in the ${LOG_TAB} tab (TEST-DM rows).`);
 }
+function checkSetup() {
+  const p = PropertiesService.getScriptProperties();
+  const me = tg_("getMe", {}), chat = p.getProperty("TG_CHAT"), hook = tg_("getWebhookInfo", {});
+  let ch = null; if (chat) ch = tg_("getChat", { chat_id: chat });
+  let admin = null; if (chat && me && me.ok) admin = tg_("getChatMember", { chat_id: chat, user_id: me.result.id });
+  const subs = subscribers_().length;
+  const lines = [
+    "Bot token: " + (me && me.ok ? "OK, @" + me.result.username : "missing or not valid → run step 1"),
+    "Channel: " + (!chat ? "not saved → run 2b" : ch && ch.ok ? `"${ch.result.title}" (${chat})` : `${chat}, but the bot can't open it → re-add the bot as admin, then 2b`),
+    "Bot in channel: " + (admin && admin.ok ? admin.result.status + (admin.result.can_post_messages === false ? " (cannot post!)" : "") : "–"),
+    "Website connection (step 5): " + (hook && hook.ok && hook.result.url ? "connected" : "not connected → run step 5"),
+    "Every-minute run: " + (ScriptApp.getProjectTriggers().some((t) => t.getHandlerFunction() === "tick") ? "on" : "off → run step 4"),
+    "Connected active subscribers: " + subs,
+  ];
+  SpreadsheetApp.getUi().alert("Setup check\n\n" + lines.join("\n"));
+}
 function explain_(err) {
   if (/not a member|chat not found|need administrator|not enough rights/i.test(err)) return "The bot can't post in the saved channel. Make sure THIS bot (the token from step 1) is an admin of the channel with 'Post messages', then run 2b with the channel ID again.";
   if (/Unauthorized|401/i.test(err)) return "The bot token isn't valid any more. Run step 1 again with the current token from BotFather.";
   if (/can't parse entities/i.test(err)) return "The message formatting was rejected. Tell Claude this exact error.";
+  if (/No channel is saved/i.test(err)) return "Use menu Proption Calls → 2b. Type channel ID instead, and paste your channel's ID (from web.telegram.org). Then run 5. Connect bot to website again and try this test once more.";
   if (/Too Many Requests|429/i.test(err)) return "Telegram asked us to slow down. Wait a minute and try again.";
   return "Send this error to Claude.";
 }
@@ -290,7 +312,7 @@ function broadcast_(textFor, kind, key) {
 let LAST_ERROR = "";
 function send_(text, kind, key) {
   const chat = PropertiesService.getScriptProperties().getProperty("TG_CHAT");
-  if (!chat) return false;
+  if (!chat) { LAST_ERROR = "No channel is saved in this script."; return false; }
   const r = tg_("sendMessage", { chat_id: chat, text: text, parse_mode: "HTML", disable_web_page_preview: true });
   if (!r || !r.ok) {
     LAST_ERROR = r ? `${r.error_code || ""} ${r.description || "unknown error"}` : "no answer from Telegram (is the bot token set?)";
