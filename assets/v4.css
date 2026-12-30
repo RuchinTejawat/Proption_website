@@ -87,3 +87,11 @@
 .wl-msg.ok { color: var(--c1); } .wl-msg.err { color: var(--neg); }
 @media (max-width: 900px) { .wl { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 480px) { .wl-two { grid-template-columns: 1fr; } }
+
+.wl-done { padding: 30px 28px; display: grid; gap: 12px; align-content: center; text-align: center; }
+.wl-done[hidden] { display: none; }
+.wl-done h3 { margin: 0; } .wl-done p { margin: 0; color: var(--text-2); }
+.wl-tick { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 4px; display: grid; place-items: center; font-size: 26px; color: #fff; background: var(--c1); }
+.wl-small { font-size: 13.5px; }
+.wl-copy { font: inherit; font-size: 13.5px; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.wl-form[hidden] { display: none; }

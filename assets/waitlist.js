@@ -24,7 +24,19 @@
     try {
       const r = await fetch("/api/waitlist", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const d = await r.json().catch(() => ({}));
-      if (d.ok) { f.querySelectorAll("input,select").forEach((x) => (x.disabled = true)); say(d.again ? "You're already on the list. We've updated your details." : "You're on the list. We'll contact you on WhatsApp before the service opens.", "ok"); return; }
+      if (d.ok) {
+        const done = document.getElementById("wl-done");
+        if (d.link && done) {
+          document.getElementById("wl-tg").href = d.link;
+          const c = document.getElementById("wl-copy");
+          c.onclick = async () => { try { await navigator.clipboard.writeText(d.link); c.textContent = "Copied"; } catch { prompt("Copy this link:", d.link); } };
+          f.hidden = true; done.hidden = false; done.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        f.querySelectorAll("input,select").forEach((x) => (x.disabled = true));
+        say(d.linked ? "Your Telegram is already connected. We've updated your details." : "You're signed up. We'll send you your Telegram link shortly.", "ok");
+        return;
+      }
       say(ERR[d.error] || "Something went wrong. Please try again in a minute.", "err");
     } catch { say("Something went wrong. Please try again in a minute.", "err"); }
     btn.disabled = false;

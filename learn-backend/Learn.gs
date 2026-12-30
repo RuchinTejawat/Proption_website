@@ -357,18 +357,72 @@ function waitlist_(b) {
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sh = ss.getSheetByName(W_TAB) || tab_(ss, W_TAB, W_COLS);
-    if (sh.getLastRow() < 1) tab_(ss, W_TAB, W_COLS);
     sh.getRange(2, 3, sh.getMaxRows() - 1, 1).setNumberFormat('@');
     const phone = safe_(b.phone), n = sh.getLastRow();
     const phones = n > 1 ? sh.getRange(2, 3, n - 1, 1).getDisplayValues().map((r) => String(r[0])) : [];
     const at = phones.indexOf(phone);
     const row = [new Date(), safe_(b.name), phone, safe_(String(b.email).toLowerCase()), safe_(b.risk), safe_(b.experience), 'Yes'];
-    if (at >= 0) { sh.getRange(at + 2, 1, 1, row.length).setValues([row]); return { ok: true, again: true }; }
-    sh.appendRow(row.concat(['New', '']));
-    return { ok: true };
+    if (at >= 0) sh.getRange(at + 2, 1, 1, row.length).setValues([row]);
+    else sh.appendRow(row.concat([FREE_ACCESS.autoActivate ? 'Given access' : 'New', '']));
+    if (!FREE_ACCESS.autoActivate) return { ok: true, again: at >= 0 };
+    const sub = addSubscriber_(b);
+    return { ok: true, again: at >= 0, link: sub.link, linked: sub.linked };
   } finally { lock.releaseLock(); }
 }
 
+// Free access while the service is free: every sign-up becomes an Active subscriber at once and gets their
+// personal Telegram link on the confirmation screen and by email. Set autoActivate to false to approve by hand.
+const FREE_ACCESS = { autoActivate: true, days: 0 };   // days: free period length (0 = no end date)
+
+function subTab_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SUB_TAB);
+  if (!sh) {
+    sh = tab_(ss, SUB_TAB, SUB_COLS);
+    sh.getRange(2, SB.phone + 1, 999, 1).setNumberFormat('@');
+    sh.getRange(2, SB.chat + 1, 999, 1).setNumberFormat('@');
+    sh.getRange(2, SB.ends + 1, 999, 1).setNumberFormat('dd mmm yyyy');
+    sh.getRange(2, SB.risk + 1, 999, 1).setNumberFormat('#,##0');
+  }
+  return sh;
+}
+function addSubscriber_(b) {
+  const bot = PropertiesService.getScriptProperties().getProperty('TG_BOT_USERNAME');
+  const sh = subTab_(), n = sh.getLastRow();
+  const v = n > 1 ? sh.getRange(2, 1, n - 1, SUB_COLS.length).getValues() : [];
+  const phone = String(b.phone), i = v.findIndex((r) => String(r[SB.phone]) === phone);
+  const riskDay = Math.round(Number(b.riskDay)) || 0;
+  let code, linked = false, row;
+  if (i >= 0) {                                  // already a subscriber: refresh details, keep the same code
+    row = i + 2; code = String(v[i][SB.code]).trim(); linked = !!String(v[i][SB.chat]).trim();
+    sh.getRange(row, 1, 1, 4).setValues([[safe_(b.name), phone, safe_(String(b.email).toLowerCase()), riskDay]]);
+    if (String(v[i][SB.status]) === 'Expired' || !String(v[i][SB.status])) sh.getRange(row, SB.status + 1).setValue('Active');
+  } else {
+    row = sh.getLastRow() + 1;
+    const ends = FREE_ACCESS.days ? new Date(Date.now() + FREE_ACCESS.days * 86400000) : '';
+    sh.getRange(row, 1, 1, 6).setValues([[safe_(b.name), phone, safe_(String(b.email).toLowerCase()), riskDay, 'Active', ends]]);
+    sh.getRange(row, SB.notes + 1).setValue('Free access from website');
+  }
+  if (!code) code = Utilities.getUuid().replace(/-/g, '').slice(0, 12).toUpperCase();
+  const link = bot ? 'https://t.me/' + bot + '?start=' + code : '';
+  sh.getRange(row, SB.code + 1, 1, 2).setValues([[code, link]]);
+  if (link && !linked) emailStartLink_(b, link, riskDay);
+  return { link: link, linked: linked };
+}
+function emailStartLink_(b, link, riskDay) {
+  try {
+    const first = String(b.name).trim().split(/\s+/)[0];
+    const perEntry = Math.round(riskDay / 12).toLocaleString('en-IN');
+    MailApp.sendEmail({
+      to: String(b.email), name: 'Proption Fintech', replyTo: REPLY_TO,
+      subject: 'Connect Telegram to get the Intraday Stock System calls',
+      htmlBody: `<p>Hi ${h_(first)},</p><p>You're in. Tap the button below on the phone where you use Telegram, then press <b>Start</b>. Calls will arrive there from 9:20 AM to 2:30 PM, sized for ₹${perEntry} risk per entry.</p>` +
+        `<p><a href="${h_(link)}" style="display:inline-block;background:#1f5bd8;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600">Connect Telegram</a></p>` +
+        `<p style="color:#666;font-size:13px">This link is personal and works for one Telegram account only. Please don't share it.</p>` +
+        `<p style="color:#666;font-size:12px">Research Analyst: CA Prachi Mehta, SEBI Registered Research Analyst, Reg. No. INH000017879.</p>`,
+    });
+  } catch (e) { console.error('start link email', e); }
+}
 
 // ─── Intraday Stock System: subscribers and their Telegram link ────────────
 // Tab "Stock Subscribers": one row per subscriber. You type Name, WhatsApp, Email, Risk per day, Status and Plan ends;

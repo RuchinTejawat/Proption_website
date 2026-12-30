@@ -207,3 +207,7 @@ Every build (including the 4:45 PM weekday redeploy) reads both tabs, computes t
   Needs Cloudflare secret TG_BOT_TOKEN (+ LEARN_SCRIPT_URL, LEARN_SECRET). Request header checked against a secret derived from the token.
 - `learn-backend/Proption_Telegram_Calls.gs` (in LiveOptions): posts to the test channel and privately to every active
   subscriber (quantity = risk per day ÷ 12 ÷ |entry − stop-loss|, protect_content on). Menu 5 points the bot at the website.
+
+- Free access (for now): the form on /intraday-stocks#join adds each person to "Stock Subscribers" as Active
+  (Learn.gs `FREE_ACCESS`: autoActivate, days) and returns their personal Telegram link, shown as "Connect Telegram"
+  and emailed. The bot username must be saved once (Stock calls → Make start links asks for it).

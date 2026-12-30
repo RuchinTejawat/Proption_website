@@ -23,8 +23,9 @@ export async function onRequestPost({ request, env }) {
   const risk = `${inr(riskDay)} a day · ${inr(riskDay / 12)} per entry`;
   const experience = EXP.includes(b.experience) ? b.experience : "";
   try {
-    const d = await callScript(env, { action: "waitlist", name, phone, email, risk, experience });
-    return json(d.ok ? { ok: true, again: !!d.again } : { ok: false, error: d.error || "unavailable" }, d.ok ? 200 : 502);
+    const d = await callScript(env, { action: "waitlist", name, phone, email, risk, riskDay, experience });
+    const link = typeof d.link === "string" && /^https:\/\/t\.me\/\w+\?start=[A-Z0-9]{6,40}$/.test(d.link) ? d.link : null;
+    return json(d.ok ? { ok: true, again: !!d.again, link, linked: !!d.linked } : { ok: false, error: d.error || "unavailable" }, d.ok ? 200 : 502);
   } catch (e) {
     console.error("waitlist", e);
     return json({ ok: false, error: "unavailable" }, 502);
