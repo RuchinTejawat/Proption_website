@@ -26,6 +26,7 @@ const WEBSITE_HOOK = "https://proption.in/api/telegram";
 const SETTINGS = {
   personal: true,                 // also send each message privately to active subscribers
   maxCallsPerStockPerDay: 0,      // 0 = post every call, even when the same stock repeats (set e.g. 2 to cap repeats)
+  maxDelayMinutes: 15,            // a call found later than this after its entry time is not sent (logged as LATE)
   sizeAtRisk: 1000,               // the quantity shown in each call is for this risk per entry (₹)
   raLine: "Research Analyst: CA Prachi Mehta · SEBI RA No. INH000017879",   // shown under every call and the summary
 };
@@ -135,8 +136,10 @@ function tick() {
       if (st.indexOf("SKIPPED") === 0) return;
       perStock[r[C.stock]] = (perStock[r[C.stock]] || 0) + 1;
       const over = SETTINGS.maxCallsPerStockPerDay && perStock[r[C.stock]] > SETTINGS.maxCallsPerStockPerDay;
-      if (!sent["CALL|" + id] && !sent["SKIP|" + id]) {
-        if (over) { log_("SKIP", id, "", "not posted: more than " + SETTINGS.maxCallsPerStockPerDay + " calls in " + r[C.stock] + " today"); sent["SKIP|" + id] = 1; }
+      if (!sent["CALL|" + id] && !sent["LATE|" + id]) {
+        const late = SETTINGS.maxDelayMinutes && hm - tmin_(r[C.time]) > SETTINGS.maxDelayMinutes;
+        if (over) { if (!sent["SKIP|" + id]) { log_("SKIP", id, "", "not posted: more than " + SETTINGS.maxCallsPerStockPerDay + " calls in " + r[C.stock] + " today"); sent["SKIP|" + id] = 1; } }
+        else if (late) { log_("LATE", id, "", `not posted: found ${hm - tmin_(r[C.time])} min after its ${hhmm_(r[C.time])} entry`); sent["LATE|" + id] = 1; }
         else if (send_(callText_(r), "CALL", id)) sent["CALL|" + id] = 1;
       }
       if (sent["CALL|" + id] && !sent["DMCALL|" + id]) { broadcast_((sub) => callText_(r, sub), "DMCALL", id); sent["DMCALL|" + id] = 1; }
@@ -274,6 +277,7 @@ function tg_(method, payload) {
 /* ───────── Small helpers ───────── */
 function num_(v) { const n = parseFloat(String(v).replace(/[,₹\s%]/g, "")); return isFinite(n) ? n : null; }
 function fmt_(n) { return n == null ? "–" : n.toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
+function tmin_(t) { const m = String(t).match(/(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : 0; }
 function hhmm_(t) { const m = String(t).match(/(\d{1,2}):(\d{2})/); if (!m) return String(t); let h = +m[1]; const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return `${h}:${m[2]} ${ap}`; }
 function pctTxt_(p) { const n = num_(p); return n == null ? "" : `${n > 0 ? "+" : ""}${n.toFixed(2)}%`; }
 function esc_(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
