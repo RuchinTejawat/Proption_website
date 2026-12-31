@@ -11,7 +11,7 @@ const DEFAULTS = {
   SHEET_ID: "17cfDVer-_asbVh2n-GQQEr6pzwi67_j93nmq8z9OeYs",
   V4_TAB: "V4_Record",
   V4_GID: "771004",
-  V4_CACHE_SECONDS: "900",
+  V4_CACHE_SECONDS: "300",
 };
 
 export async function onRequestGet(context) {
@@ -19,22 +19,23 @@ export async function onRequestGet(context) {
   for (const k of [...Object.keys(DEFAULTS), "GOOGLE_SERVICE_ACCOUNT", "GOOGLE_API_KEY"]) if (context.env[k]) env[k] = context.env[k];
   const url = new URL(context.request.url);
   const cache = caches.default;
-  const key = new Request(url.origin + "/api/v4?v=2", { method: "GET" });
-  if (!url.searchParams.has("fresh")) { const hit = await cache.match(key); if (hit) return hit; }
+  // The saved copy lives 5 minutes at most and is named after today's IST date, so a new day never waits on yesterday's copy.
+  const ist = new Date(Date.now() + 330 * 60000), today = ist.toISOString().slice(0, 10), closed = ist.getUTCHours() * 60 + ist.getUTCMinutes() >= 15 * 60 + 30;
+  const key = new Request(`${url.origin}/api/v4?v=3&d=${today}&c=${closed ? 1 : 0}`, { method: "GET" });
+  const out = (body) => new Response(body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-cache", "x-robots-tag": "noindex" } });
+  if (!url.searchParams.has("fresh")) { const hit = await cache.match(key); if (hit) return out(await hit.text()); }
   try {
     const { rows } = await readTab(env, env.V4_TAB, env.V4_GID, fetch);
-    const body = buildV4(rows);
-    const res = new Response(JSON.stringify(body), {
-      headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${Number(env.V4_CACHE_SECONDS)}`, "x-robots-tag": "noindex" },
-    });
-    context.waitUntil(cache.put(key, res.clone()));
-    return res;
+    // Today's entries count only after the market closes (3:30 PM IST); until then their P&L is still moving.
+    const body = JSON.stringify(buildV4(rows, closed ? null : today));
+    context.waitUntil(cache.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": `max-age=${Number(env.V4_CACHE_SECONDS)}` } })));
+    return out(body);
   } catch (e) {
     return new Response(JSON.stringify({ ok: false, error: "unavailable" }), { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   }
 }
 
-export function buildV4(rows) {
+export function buildV4(rows, skipDate = null) {
   const head = (rows[0] || []).map((h) => String(h || "").trim().toLowerCase());
   const col = (name, fallback) => { const i = head.indexOf(name.toLowerCase()); return i >= 0 ? i : fallback; };
   const C = { date: col("Date", 0), no: col("EntryNo", 1), stock: col("StockName", 2), side: col("Side", 3), entry: col("EntryPrice", 4),
@@ -44,7 +45,7 @@ export function buildV4(rows) {
   const trades = [];
   for (const r of rows.slice(1)) {
     const date = parseDate(r[C.date]), stock = String(r[C.stock] || "").trim(), status = String(r[C.status] || "").trim().toUpperCase();
-    if (!date || !stock || status.startsWith("SKIPPED")) continue;
+    if (!date || !stock || status.startsWith("SKIPPED") || date === skipDate) continue;
     const pnl = toNum(r[C.pnl]);
     if (!Number.isFinite(pnl)) continue;
     trades.push({ date, time: String(r[C.time] || "").slice(0, 5).replace(/:$/, ""), stock, side: String(r[C.side] || "").trim().toUpperCase(),

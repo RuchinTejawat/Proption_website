@@ -19,7 +19,7 @@
     show(results);
     if (data) return;
     try {
-      const r = await fetch("/api/v4", { headers: { accept: "application/json" } });
+      const r = await fetch("/api/v4", { cache: "no-store", headers: { accept: "application/json" } });
       const j = await r.json();
       if (!j.ok) throw new Error();
       data = j; render(j);
@@ -39,7 +39,7 @@
   const pr = (v) => (Number.isFinite(v) ? v.toLocaleString("en-IN", { maximumFractionDigits: 2 }) : "–");
 
   function render(d) {
-    $("v4-period").textContent = `${nice(d.from)} to ${nice(d.to)} · ${d.tradingDays} trading days · ${d.trades} entries · ${inr(d.riskPerTrade)} risk per entry · simulated, before charges`;
+    $("v4-period").textContent = `${nice(d.from)} to ${nice(d.to)} · ${d.tradingDays} trading days · ${d.trades} entries · ${inr(d.riskPerTrade)} risk per entry · simulated, before charges · updated after 3:30 PM each trading day`;
     const R = d.riskPerTrade;
     const kpi = (v, label, sub, c = "") => `<div><b class="${c}">${v}</b><span>${label}</span>${sub ? `<em>${sub}</em>` : ""}</div>`;
     const months = d.months.map((m) => { const [y, mo] = m.month.split("-"); return `<tr><th>${MN[mo - 1]} ${y}</th><td class="n">${m.days}</td><td class="n">${m.up}</td><td class="n ${cls(m.pnl)}">${inr(m.pnl, 1)}</td><td class="n ${cls(m.pnl)}">${(m.pnl / R).toFixed(1)}</td></tr>`; }).join("");
