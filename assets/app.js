@@ -132,11 +132,11 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
     <div>
       <h1><span>${esc(SH.line1)}</span><span class="g">${esc(SH.line2)}</span><span>${esc(SH.line3)}</span><span class="o">${esc(SH.line4)}</span></h1>
       <p class="lead">${esc(SH.text)}</p>
-      <div class="hero-ctas"><a class="btn btn-primary" href="#sqs">${esc(M.name)} ${I.arrow}</a>${V0 ? `<a class="btn btn-ghost" href="${esc(link(V0.more || "intraday-stocks"))}">${esc(V0.name)}</a>` : ""}</div>
+      <div class="hero-ctas"><a class="btn btn-primary" href="${esc(link("statistical-quant-system"))}">${esc(M.name)} ${I.arrow}</a>${V0 ? `<a class="btn btn-ghost" href="${esc(link(V0.more || "intraday-stocks"))}">${esc(V0.name)}</a>` : ""}</div>
     </div>
     <div class="hero-art">
       <div class="sh-list">
-        <a class="sh-item" href="#sqs"><span class="sh-n">01</span><span><strong>${esc(M.name)}</strong><small>NIFTY 50 and SENSEX index options, hedged, with entries spread from 9:20 AM to 2:45 PM.</small><span class="sh-tags"><i>Index options</i><i>Hedged</i><i>Min. ${esc(M.minCapital)}</i></span></span>${I.arrow}</a>
+        <a class="sh-item" href="${esc(link("statistical-quant-system"))}"><span class="sh-n">01</span><span><strong>${esc(M.name)}</strong><small>NIFTY 50 and SENSEX index options, hedged, with entries spread from 9:20 AM to 2:45 PM.</small><span class="sh-tags"><i>Index options</i><i>Hedged</i><i>Min. ${esc(M.minCapital)}</i></span></span>${I.arrow}</a>
         ${V0 ? `<a class="sh-item" href="${esc(link(V0.more || "intraday-stocks"))}"><span class="sh-n">02</span><span><strong>${esc(V0.name)}</strong><small>NSE stocks, buy or sell, up to 12 entries a day from 9:20 AM to 2:30 PM.</small><span class="sh-tags"><i>NSE stocks</i><i>Fixed risk per entry</i><i>Out by 3:20 PM</i></span></span>${I.arrow}</a>` : ""}
       </div>
       <div class="hero-stats">${SH.stats.map(([v, l]) => `<div><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("")}</div>
@@ -152,7 +152,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
         <div class="kv"><span>Min. Capital</span><span>${esc(M.minCapital)}</span></div>
         ${["Net return", "Win Rate", "Sharpe", "Max DD"].map((k) => `<div class="kv"><span>${k}</span><span class="mono v4-hide" aria-hidden="true">••.••</span></div>`).join("")}
         <button type="button" class="btn btn-primary btn-block" data-perf-open>View performance ${I.arrow}</button>
-        <a class="v4-more" href="${esc(S.links.bookCall)}"${ext(S.links.bookCall)}>${esc(M.cta)}</a>
+        <a class="v4-more" href="${esc(link("statistical-quant-system"))}">How the system works</a>
       </div>
     </div></div>
     ${S.stocksV4 ? (() => { const V = S.stocksV4; return `
@@ -258,7 +258,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   // About Us is its own page now; old "#about" links still work.
   hashOpeners["#about"] = () => { location.href = "about"; };
   // Performance, Quant Strategies and Academy have their own pages; old "#…" links still work.
-  [["#performance", "strategies#sqs"], ["#strategies", "strategies"], ["#academy", "academy"], ["#curriculum", "academy#curriculum"]].forEach(([h, url]) => {
+  [["#performance", "statistical-quant-system#record"], ["#strategies", "strategies"], ["#academy", "academy"], ["#curriculum", "academy#curriculum"]].forEach(([h, url]) => {
     const id = h === "#curriculum" ? "academy" : h.slice(1);
     if (!$(id)) hashOpeners[h] = () => { location.href = url; };
   });

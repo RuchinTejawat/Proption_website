@@ -7,6 +7,7 @@ Proption Fintech is not a SEBI-registered entity. Its research is backed by a SE
 ## Main pages
 
 - [Quant Strategies](https://proption.in/strategies): the Statistical Quant System, a systematic intraday index-options strategy on NIFTY and SENSEX; how it trades and minimum capital (₹25 lakhs). Its live performance is shown only after a visitor accepts a disclosure.
+- [Statistical Quant System](https://proption.in/statistical-quant-system): how the hedged, intraday NIFTY 50 and SENSEX options system works (small entries 9:20 AM–2:45 PM, hedge before selling, stop-loss on every short, closed the same day; minimum capital ₹25 lakhs). Performance is shown only after a disclosure.
 - [Intraday Stock System](https://proption.in/intraday-stocks): how the rules-based intraday stock system works (up to 12 entries a day from 9:20 AM to 2:30 PM, fixed risk per entry, stop-loss and target, all closed by 3:20 PM; one stock can be entered several times a day). Its record is shown only on request after a regulatory notice.
 - [Research](https://proption.in/research): the pricing model (probability times payoff for each strike), model price against market price at end of day, position sizing and risk limits.
 - [Academy](https://proption.in/academy): the Statistical Options Trading Program (6 modules: Basics of Options, Analysis of Options, Statistical Parameters, Directional Option Strategies, Non-Directional Option Strategies, Risk Management & Position Sizing). Free webinars, paid live batches (₹25,000 including GST, 25 seats) and a recorded course.

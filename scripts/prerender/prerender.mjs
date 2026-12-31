@@ -16,7 +16,7 @@ import { buildStatsPages, validStats, aggregate, parseDayRows } from "../stats/b
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SITE_URL = "https://proption.in";
-const PAGES = ["index.html", "strategies.html", "academy.html", "about.html", "research.html", "tools.html", "intraday-stocks.html",
+const PAGES = ["index.html", "strategies.html", "academy.html", "about.html", "research.html", "tools.html", "intraday-stocks.html", "statistical-quant-system.html",
   ...readdirSync(join(ROOT, "legal")).filter((f) => f.endsWith(".html")).map((f) => "legal/" + f),
   ...readdirSync(join(ROOT, "stats")).filter((f) => f.endsWith(".html")).map((f) => "stats/" + f)];
 

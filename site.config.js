@@ -337,7 +337,7 @@ window.SITE = {
 
   footer: {
     company: [
-      ["About Us", "about"], ["Quant Strategies", "strategies"], ["Intraday Stock System", "intraday-stocks"], ["Research", "research"],
+      ["About Us", "about"], ["Quant Strategies", "strategies"], ["Statistical Quant System", "statistical-quant-system"], ["Intraday Stock System", "intraday-stocks"], ["Research", "research"],
       ["Academy", "academy"], ["Free Tools", "tools"], ["Market Statistics", "research#market-stats"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [

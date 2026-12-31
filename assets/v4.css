@@ -55,7 +55,7 @@
 
 .v4-how.v4-how-top, .v4-lock.v4-lock-top { margin-top: 0; }
 .v4-how-top .v4-card { height: 100%; }
-#v4-hero .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; } #v4-hero .btn-ghost { border: 1px solid var(--line-2); }
+#v4-hero .btn, #sqs-hero .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }#v4-hero .btn-ghost, #sqs-hero .btn-ghost { border: 1px solid var(--line-2); }
 .v4 .blk { scroll-margin-top: 70px; }
 
 /* Statistical Quant System performance pop-up */
