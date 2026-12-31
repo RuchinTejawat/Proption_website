@@ -121,7 +121,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
 
   safe("Strip", () => {
   $("strip").innerHTML = `<div class="container strip-in strip-steps">${(S.strip || []).map(([t, line], i) => `
-    <div><div class="k-label">How we work · ${String(i + 1).padStart(2, "0")}</div><div class="st-title">${esc(t)}</div><div class="k-sub">${esc(line)}</div></div>`).join("")}
+    <div><div class="k-label"><span class="hw">How we work · </span><span class="hw-m">Step </span>${String(i + 1).padStart(2, "0")}</div><div class="st-title">${esc(t)}</div><div class="k-sub">${esc(line)}</div></div>`).join("")}
   </div>`;
   }, "strip");
 
