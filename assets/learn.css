@@ -112,3 +112,7 @@ a.ls-card h3 { font-size: 24px; } .ac-head { margin: 0 0 2px; font-weight: 600; 
 .ls-paynote { flex-basis: 100%; order: 9; margin: 4px 0 0; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; color: var(--text); background: var(--card); border: 1px solid var(--accent); border-left: 4px solid var(--accent); box-shadow: var(--shadow); border-radius: 10px; }
 .ls-paynote b { color: var(--accent); }
 .ls-paynote a { color: var(--accent); font-weight: 700; white-space: nowrap; text-decoration: underline; }
+
+/* More than one upcoming session: each one in the same large layout, divided by a line */
+.ls-feat + .ls-feat { margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--line); }
+@media (max-width: 600px) { .ls-feat + .ls-feat { margin-top: 44px; padding-top: 44px; } }

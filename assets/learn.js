@@ -102,7 +102,7 @@
   const isWebinar = (s) => s.type === "Webinar" && !s.price;
   function section(id, list, past) {
     const T = L[id], main = nextOf(list);   // the large one
-    $(id).innerHTML = `<h2>${esc(T.title)}</h2>` + (main ? feature(main) + (list.length > 1 ? `<h3 class="ls-more">${esc(T.more)}</h3><div class="ls-cards">${list.filter((s) => s !== main).map(card).join("")}</div>` : "")
+    $(id).innerHTML = `<h2>${esc(T.title)}</h2>` + (main ? feature(main) + list.filter((s) => s !== main).map((s) => feature(s, true)).join("")
       : `<div class="ls-empty"><p>${esc(T.empty)}</p><a class="btn btn-primary" href="${esc(wa(T.ask))}" target="_blank" rel="noopener">Tell me about the next one</a></div>`)
       + (past.length ? `<div class="ls-past"><h3>${esc(T.past)}</h3><ul>${past.map((s) => `<li>${esc(s.title)}<span>${f(s.start, { day: "numeric", month: "short", year: "numeric" })}</span></li>`).join("")}</ul></div>` : "");
     $(id).querySelectorAll(".ls-thumb img[data-own]").forEach((im) => { im.onerror = () => { im.parentNode.outerHTML = drawn(list.find((s) => s.id === im.dataset.own)); }; });
@@ -140,10 +140,10 @@
   // Short points become tags; longer ones stay a list.
   const points = (s) => (!s.learn.length ? "" : s.learn.every((x) => x.length <= 34) ? `<ul class="ls-tags">${s.learn.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : learnList(s));
 
-  function feature(s) {
+  function feature(s, later) {   // every upcoming session gets the same large layout; only the first is labelled "Next"
     const n = S.academy.curriculum.modules.length;
     return `<article class="ls-feat ls-web" id="${esc(s.id)}"><div class="ls-left">${thumb(s)}</div>
-      <div class="ls-info"><p class="ls-when"><span>Next ${kindOf(s).toLowerCase()}</span>${range(s)}</p>
+      <div class="ls-info"><p class="ls-when"><span>${later ? "Upcoming" : "Next"} ${kindOf(s).toLowerCase()}</span>${range(s)}</p>
         <h3>${esc(s.title)}</h3>
         ${s.summary ? `<p class="ls-sum">${esc(s.summary)}</p>` : s.price ? `<p class="ls-sum">All ${n} modules of the ${esc(S.academy.name)}, taught live.</p>` : ""}${points(s)}${s.price ? schedule(s) : ""}
         ${s.status === "Open" ? `<div class="ls-count" data-start="${s.start}"><p>Starts in</p><div>${["Days", "Hours", "Min", "Sec"].map((x) => `<span><b>00</b>${x}</span>`).join("")}</div></div>` : ""}
