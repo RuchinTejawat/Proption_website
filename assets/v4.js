@@ -88,8 +88,10 @@
       const ticks = C.ticks(lo, hi, 4), y0 = Math.min(lo, ticks[0]), y1 = Math.max(hi, ticks[ticks.length - 1]);
       const Y = (v) => t + ih - ((v - y0) / (y1 - y0 || 1)) * ih, bw = iw / days.length;
       let s = ticks.map((v) => C.L(l, Y(v), w - r, Y(v)) + C.T(l - 8, Y(v) + 4, (v / 1e5).toFixed(1) + "L", "end")).join("");
-      s += days.map((x, i) => C.bar(l + i * bw + bw * 0.15, bw * 0.7, Y(0), Y(x.pnl), x.pnl >= 0 ? "var(--c1)" : "var(--neg)",
-        `${nice(x.date)}\n${inr(x.pnl, 1)} · ${x.entries} entries in ${x.stocks} stock${x.stocks > 1 ? "s" : ""}`)).join("");
+      const tipOf = (x) => `${nice(x.date)}\nP&L ${inr(x.pnl, 1)}\n${x.entries} entries in ${x.stocks} stock${x.stocks > 1 ? "s" : ""}`;
+      s += days.map((x, i) => C.bar(l + i * bw + bw * 0.15, bw * 0.7, Y(0), Y(x.pnl), x.pnl >= 0 ? "var(--c1)" : "var(--neg)", tipOf(x))).join("");
+      // A full-height strip over each day, so even a small bar is easy to hover or tap
+      s += days.map((x, i) => `<rect class="hov" x="${(l + i * bw).toFixed(1)}" y="${t}" width="${bw.toFixed(1)}" height="${ih}" fill="transparent" data-tip="${esc(tipOf(x))}"/>`).join("");
       const step = Math.ceil(days.length / Math.max(2, Math.floor(iw / 90)));
       s += days.map((x, i) => (i % step === 0 ? C.T(l + i * bw + bw / 2, h - 8, short(x.date)) : "")).join("");
       return C.svg(0, h, s, "Result of each day").replace('viewBox="0 0 0', `viewBox="0 0 ${w}`);

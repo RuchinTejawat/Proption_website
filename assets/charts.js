@@ -29,10 +29,15 @@
 
   // ─── Tooltip: any mark with data-tip ─────────────────────────────────────
   const tip = document.createElement("div"); tip.className = "sys-tip"; tip.setAttribute("role", "status"); document.body.appendChild(tip);
-  const showTip = (txt, x, y) => { tip.textContent = txt; tip.style.opacity = 1; const r = tip.getBoundingClientRect();
+  // Styled here too, so the tip works on pages without system.css
+  Object.assign(tip.style, { position: "fixed", left: "0", top: "0", zIndex: "2147483000", pointerEvents: "none", opacity: "0", transition: "opacity .1s",
+    background: "var(--text, #0f172a)", color: "var(--bg, #fff)", fontSize: "13px", lineHeight: "1.45", padding: "8px 11px", borderRadius: "8px", maxWidth: "240px", whiteSpace: "pre-line", margin: "0" });
+  // A popup (modal dialog) sits above the whole page, so the tip must live inside it while it is open.
+  const home = (el) => { const d = el && el.closest && el.closest("dialog[open]"); const want = d || document.body; if (tip.parentNode !== want) want.appendChild(tip); };
+  const showTip = (txt, x, y, el) => { home(el); tip.textContent = txt; tip.style.opacity = 1; const r = tip.getBoundingClientRect();
     tip.style.transform = `translate(${Math.max(8, Math.min(x + 14, innerWidth - r.width - 8))}px,${y - r.height - 12 < 8 ? y + 18 : y - r.height - 12}px)`; };
   const hideTip = () => { tip.style.opacity = 0; };
-  const onTip = (e) => { const m = e.target.closest && e.target.closest("[data-tip]"); if (m) showTip(m.dataset.tip, e.clientX, e.clientY); else if (!(e.target.closest && e.target.closest("#c-equity"))) hideTip(); };
+  const onTip = (e) => { const m = e.target.closest && e.target.closest("[data-tip]"); if (m) showTip(m.dataset.tip, e.clientX, e.clientY, m); else if (!(e.target.closest && e.target.closest("#c-equity"))) hideTip(); };
   document.addEventListener("pointermove", onTip); document.addEventListener("pointerdown", onTip);
   addEventListener("scroll", hideTip, { passive: true });
 

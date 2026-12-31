@@ -95,3 +95,4 @@
 .wl-small { font-size: 13.5px; }
 .wl-copy { font: inherit; font-size: 13.5px; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 .wl-form[hidden] { display: none; }
+#v4-days rect.hov:hover, #v4-eq circle:hover { fill: rgba(127,127,127,.12); cursor: crosshair; }
