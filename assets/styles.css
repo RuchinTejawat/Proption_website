@@ -394,7 +394,7 @@ img, svg { display: block; }
   .side { padding: 18px 16px; }
   .side .big { font-size: 30px; }
   .hero-stats { gap: 22px; }
-  .hero-stats .v { font-size: 20px; }
+  .hero-stats .v { font-size: 19px; white-space: nowrap; letter-spacing: -0.01em; }
   .k-val { font-size: 24px; }
   .strip-in > div { padding: 18px 14px 20px; }
   .chart-card { padding: 18px 12px; }
@@ -776,3 +776,46 @@ body { background: var(--bg); }
 .strip-steps .k-label { color: var(--accent); }
 .strip-steps .st-title { font-family: var(--display); font-size: 24px; font-weight: 700; color: var(--text); margin: 6px 0 6px; }
 .strip-steps .k-sub { font-size: 14.5px; line-height: 1.5; color: var(--text-2); max-width: 260px; }
+
+/* ───────── Phones: one consistent layout on every page (modelled on the Academy page) ───────── */
+@media (max-width: 600px) {
+  /* Main buttons: full width, stacked, same size */
+  .hero-ctas { flex-direction: column; gap: 12px; }
+  .hero-ctas .btn, .bro .btn, .v4-gate .btn, .cta .btn { width: 100%; justify-content: center; box-sizing: border-box; }
+  .bro { flex-direction: column; align-items: stretch; }
+  .bro small { text-align: center; max-width: none; }
+
+  /* Three small figures in one row, not two-and-one */
+  .hero-stats, .hero-art .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+  .hero-stats .v { font-size: 19px; white-space: nowrap; letter-spacing: -0.01em; }
+  .hero-stats .l { font-size: 12.5px; line-height: 1.35; }
+
+  /* Numbered cards: number at the top, no arrow, tighter padding */
+  .sh-item, #strat-hero .sh-item, #v4-hero .sh-item, #sqs-hero .sh-item { align-items: flex-start; gap: 14px; padding: 18px 18px; }
+  .sh-item > svg { display: none; }
+  .sh-n { padding: 6px 9px; font-size: 14px; }
+  .sh-item strong, #strat-hero .sh-item strong { font-size: 16.5px; }
+  .sh-item small, #strat-hero .sh-item small { font-size: 14px; }
+  .sh-tags i { font-size: 12px; padding: 3px 9px; }
+
+  /* Home "How we work": one step per row */
+  .strip-in.strip-steps { grid-template-columns: 1fr !important; gap: 0 !important; }
+  .strip-steps > div { padding: 18px 0 !important; border-left: 0 !important; border-bottom: 1px solid var(--line); }
+  .strip-steps > div:last-child { border-bottom: 0; }
+  .strip-steps .k-sub { max-width: none; }
+  .strip-steps .st-title { font-size: 22px; }
+
+  /* Cards: less inner padding so text gets the width */
+  .card.v4-card, .card.st-card, .wl-form, .wl-done { padding: 20px 18px; }
+  .product, .product.even { padding: 22px 18px; gap: 22px; }
+  .side { padding: 20px 18px; }
+  .card.tl { padding: 22px 16px; gap: 18px; }
+  .card.tl .tl-calc { padding: 14px 12px; gap: 12px; }
+  .card.tl .tl-out { padding: 2px 12px; }
+  .v4-lock { min-height: 300px; }
+  .v4-gate h3 { font-size: 22px; }
+
+  /* Section labels and headings */
+  .sh-eyebrow { font-size: 12px; margin-left: 0; }
+  .sec-head.page h2, .wl-text h2 { font-size: 34px; line-height: 1.08; }
+}
