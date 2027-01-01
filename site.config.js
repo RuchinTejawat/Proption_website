@@ -28,7 +28,7 @@ window.SITE = {
     { label: "Quant Strategies", href: "strategies" },
     { label: "Research", href: "research" },
     { label: "Option Chain", href: "option-chain" },
-    { label: "Academy", href: "academy" }, { label: "Tools", href: "tools" },
+    { label: "Academy", href: "academy" },
     { label: "About", href: "about" },
   ],
 
@@ -339,7 +339,7 @@ window.SITE = {
   footer: {
     company: [
       ["About Us", "about"], ["Quant Strategies", "strategies"], ["Statistical Quant System", "statistical-quant-system"], ["Intraday Stock System", "intraday-stocks"], ["Research", "research"],
-      ["Academy", "academy"], ["Free Tools", "tools"], ["Option Chain", "option-chain"], ["Market Statistics", "research#market-stats"], ["Contact", "legal/contact.html"],
+      ["Academy", "academy"], ["Option Chain", "option-chain"], ["Market Statistics", "research#market-stats"], ["Contact", "legal/contact.html"],
     ],
     disclosures: [
       ["Investor Charter", "legal/investor-charter.html"],

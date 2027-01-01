@@ -108,7 +108,6 @@ ${A.live_days ? `<li>Days after ${d(A.backtest_to)} (${A.live_days} index-days) 
     let links = Object.entries(PAGES).filter(([k]) => k !== cur).map(([k, v]) => {
       const t = DESC[k].slice(0, 110); return `<a href="${k}"><b>${esc(v)}</b><span>${esc(t.slice(0, t.lastIndexOf(" ")))}…</span></a>`;
     }).join("");
-    links += '<a href="../tools"><b>Free options calculators</b><span>Expected move from IV, probability of staying in a range and position size.</span></a>';
     return `<div class="st-card"><h3>More market statistics</h3><div class="st-more">${links}</div></div>`;
   };
 
@@ -159,7 +158,7 @@ ${A.live_days ? `<li>Days after ${d(A.backtest_to)} (${A.live_days} index-days) 
     </section>
   </main>
   <footer class="footer" id="footer"></footer>
-  <script src="../site.config.js?v=60"></script>
+  <script src="../site.config.js?v=61"></script>
   <script src="../assets/app.js?v=63"></script>
 </body>
 </html>
