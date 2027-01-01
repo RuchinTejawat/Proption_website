@@ -20,7 +20,10 @@ const DEFAULTS = {
   OVERRIDE_TAB: "Website",        // optional tab with key | value rows (see README)
   CAPITAL: "3500000",             // only used if the tab has no "Average Capital" / "Capital" row
   CACHE_SECONDS: "300",           // how long a result is reused (5 minutes)
+  DEFAULT_YEAR: "2026",           // year shown when the page does not ask for one
 };
+// One tab per year: "Normalized Performance <year>". Add a line here for each new year's tab.
+const YEAR_GIDS = { "2026": "874859976", "2027": "874862027" };
 const SECRETS = ["GOOGLE_SERVICE_ACCOUNT", "GOOGLE_API_KEY"];
 
 // Column positions in the performance tab (A = 0, B = 1, ...)
@@ -28,12 +31,16 @@ const COL = { date: 0, gross: 5, charges: 6, netPnl: 7, pctReturn: 8 };
 // ─────────────────────────────────────────────────────────────────────────────
 
 export async function onRequestGet(context) {
-  const env = { ...DEFAULTS, ...pick(context.env, Object.keys(DEFAULTS).concat(SECRETS)) };
+  const base = { ...DEFAULTS, ...pick(context.env, Object.keys(DEFAULTS).concat(SECRETS)) };
   const url = new URL(context.request.url);
   const fresh = url.searchParams.has("fresh");
+  const asked = url.searchParams.get("year");
+  if (asked && !YEAR_GIDS[asked]) return json({ ok: false, error: `No performance tab for ${asked}`, years: Object.keys(YEAR_GIDS) }, 404, 0);
+  const env = forYear(base, asked || base.DEFAULT_YEAR);
+  const y = env.YEAR;
 
   const cache = caches.default;
-  const cacheKey = new Request(url.origin + "/api/performance?v=detail1", { method: "GET" });
+  const cacheKey = new Request(url.origin + "/api/performance?v=detail1&y=" + y, { method: "GET" });
   if (!fresh) {
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
@@ -41,7 +48,7 @@ export async function onRequestGet(context) {
 
   // Build the numbers and store them twice: for a few minutes (normal use) and
   // for a day (backup, shown only if Google is slow or down).
-  const backupKey = new Request(url.origin + "/api/performance?v=backup1", { method: "GET" });
+  const backupKey = new Request(url.origin + "/api/performance?v=backup1&y=" + y, { method: "GET" });
   const refresh = buildPerformance(env).then(async (data) => {
     await Promise.all([
       cache.put(cacheKey, json(data, 200, Number(env.CACHE_SECONDS))),
@@ -62,7 +69,21 @@ export async function onRequestGet(context) {
   }
 }
 
+// Settings for one year's tab. The default year keeps any PERF_TAB / PERF_GID set in Cloudflare;
+// the "Website" overrides tab only applies to the default year.
+export function forYear(env, year) {
+  const y = String(year || env.DEFAULT_YEAR || DEFAULTS.DEFAULT_YEAR);
+  const isDefault = y === String(env.DEFAULT_YEAR || DEFAULTS.DEFAULT_YEAR);
+  return {
+    ...env, YEAR: y,
+    PERF_TAB: isDefault ? env.PERF_TAB : `Normalized Performance ${y}`,
+    PERF_GID: isDefault ? env.PERF_GID : YEAR_GIDS[y] || "",
+    OVERRIDE_TAB: isDefault ? env.OVERRIDE_TAB : "",
+  };
+}
+
 export async function buildPerformance(env, fetchImpl = fetch) {
+  if (!env.YEAR) env = forYear({ ...DEFAULTS, ...env }, env.DEFAULT_YEAR);
   const overridesP = readOverrides(env, fetchImpl);   // read both tabs at the same time
   const { rows, source } = await readTab(env, env.PERF_TAB, env.PERF_GID, fetchImpl);
   const avgCap = averageCapital(rows, Number(env.CAPITAL));
@@ -84,6 +105,9 @@ export async function buildPerformance(env, fetchImpl = fetch) {
 
   const out = {
     ok: true,
+    year: env.YEAR,
+    years: Object.keys(YEAR_GIDS),
+    sheetUrl: env.PERF_GID ? `https://docs.google.com/spreadsheets/d/${env.SHEET_ID}/edit?gid=${env.PERF_GID}#gid=${env.PERF_GID}` : null,
     source,
     updatedAt: new Date().toISOString(),
     verifiedUrl,

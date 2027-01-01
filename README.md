@@ -31,7 +31,12 @@ In `site.config.js`, set `theme: "light"` (white, navy, blue, dark green) or `th
 ## Live numbers (Google Sheet)
 
 The site reads tab **Normalized Performance 2026** of
-*Account Automation Description_1Cr* (`gid=874859976`):
+*Account Automation Description_1Cr* (`gid=874859976`) by default.
+Each year has its own tab, **Normalized Performance <year>**, and the performance pop-up
+has a tab per year (`/api/performance?year=2027`). For a new year, add its tab's gid to
+`YEAR_GIDS` in `functions/api/performance.js` and the year to `YEARS` in `assets/perfgate.js`.
+
+In every year's tab:
 
 - Column A = date, column H = Net PnL (₹), column I = % return for the day
 - Rows with 0 PnL (weekends/holidays) are skipped

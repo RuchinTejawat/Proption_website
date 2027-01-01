@@ -64,6 +64,10 @@
 .perf-in .blk { padding: 36px 0; }
 .perf-in .blk::before { inset: 0 -60px; }
 .perf-in .sec-head.page { margin-bottom: 18px; }
+.yr-tabs { display: flex; width: max-content; gap: 4px; padding: 4px; margin: 22px 0 0; border: 1px solid var(--line, rgba(127,127,127,.3)); border-radius: 999px; }
+.yr-tab { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; font-size: 15px; padding: 8px 18px; border-radius: 999px; cursor: pointer; opacity: .7; }
+.yr-tab:hover { opacity: 1; }
+.yr-tab[aria-selected="true"] { background: var(--c1, #22c58b); color: #fff; opacity: 1; }
 
 /* Early-access list */
 .wl { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: stretch; }

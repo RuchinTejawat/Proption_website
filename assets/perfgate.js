@@ -60,6 +60,7 @@
   }, true);
 
   let built = false;
+  const YEARS = ["2026", "2027"], CUR = YEARS[YEARS.length - 1], first = YEARS[0];
   function openPerformance() {
     show(results);
     if (built) return;
@@ -69,7 +70,8 @@
     $("perf-host").innerHTML = `<div id="performance" class="perf-in">
       <div class="blk b-blue"><div class="sec-head page"><div><h2 id="pr-title">Statistical Quant System: <span class="g">performance</span></h2>
       ${window.ProptionBrochureButton || ""}</div>
-      <p class="sub">${String(P.text).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</p></div>
+      <p class="sub" id="perf-sub">${String(P.text).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</p></div>
+      <div class="yr-tabs" role="tablist" aria-label="Year">${YEARS.map((y) => `<button type="button" role="tab" class="yr-tab" data-yr="${y}" aria-selected="${y === first}">${y === CUR ? `${y} so far` : y}</button>`).join("")}</div>
       <div class="tiles">
         ${[["Net PnL", "netPnl"], ["% Return", "returnPct"], ["Sharpe", "sharpe"], ["Win Rate", "winRate"], ["Avg RR", "avgRR"], ["Max DD", "maxDD"], ["Avg Profit", "avgProfit"], ["Avg Capital", "avgCapital"]]
           .map(([l, k]) => `<div class="tile"><div class="k-label">${l}</div><div class="tv" data-k="${k}">—</div></div>`).join("")}
@@ -77,6 +79,17 @@
       <div class="live-note"><i class="live-dot"></i><span id="updated">Updated from our trading records</span></div></div>
       ${window.ProptionRecord ? window.ProptionRecord.html(`<a class="badge" id="verified-link" href="${S.links.performanceLink || "#"}" target="_blank" rel="noopener">${arrow}${S.links.performanceLabel || "View Performance"}</a>`) : ""}
     </div>`;
+    $("perf-host").querySelectorAll(".yr-tab").forEach((b) => b.addEventListener("click", () => pick(b.dataset.yr)));
+    pick(first);
+  }
+
+  // Year tabs: each year has its own tab in the sheet (see functions/api/performance.js → YEAR_GIDS)
+  function pick(y) {
+    window.ProptionPerfYear = y;
+    $("perf-host").querySelectorAll(".yr-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.yr === y)));
+    const sub = $("perf-sub"); if (sub) sub.textContent = String(S.performance.text).replace(/\b20\d\d\b/, y);
+    document.querySelectorAll("#perf-host [data-k]").forEach((el) => { el.textContent = "—"; el.classList.remove("is-pos", "is-neg"); });
+    document.querySelectorAll("#perf-host .plot").forEach((el) => { el.innerHTML = '<div class="plot-empty">Loading the record…</div>'; });
     if (window.ProptionLoadPerformance) window.ProptionLoadPerformance();
   }
 })();

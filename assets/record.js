@@ -25,8 +25,11 @@
     $("t-months").parentElement.hidden = true; years(null); notes(null);
   }
 
+  const seen = {};   // years already loaded, so the year-by-year chart can show them side by side
   function fill(d) {
     if (!d || !d.ok || !d.detail || !d.series.length) return fail();
+    seen[d.period.to.slice(0, 4)] = d;
+    $("t-months").parentElement.hidden = false;
     const s = d.stats, x = d.detail, bm = d.benchmark && d.benchmark.length ? d.benchmark : null;
     $("lg-equity").innerHTML = `<span><i style="background:var(--c1)"></i>Our system ${sg(s.returnPct)}</span>${bm ? `<span><i style="background:var(--c0)"></i>Nifty 50 ${sg(bm.at(-1).pct)}</span>` : ""}<span><i style="background:var(--neg)"></i>Drawdown</span>`;
     plot("c-equity", (w, el) => equity(w, el, d.series, bm));
@@ -96,6 +99,7 @@
   }
 
   function hist(w, days) {
+    if (days.length < 5) return `<div class="plot-empty">The spread appears after a few more trading days.</div>`;
     const v = days.map((d) => d.pct), st = 0.25, lo = Math.floor(Math.min(...v) / st) * st, hi = Math.ceil((Math.max(...v) + 1e-9) / st) * st, n = Math.round((hi - lo) / st), bins = Array(n).fill(0);
     v.forEach((q) => { bins[Math.min(n - 1, Math.floor((q - lo) / st + 1e-9))]++; });
     const mu = sum(v) / v.length, sd = Math.sqrt(sum(v.map((q) => (q - mu) ** 2)) / (v.length - 1)), H = 250, pl = 28, pr = 6, t = 22, b = 26;
@@ -130,7 +134,12 @@
   }
 
   function years(d) {
-    const h = history.slice(); if (d) h.push({ year: d.period.to.slice(0, 4), ret: d.stats.returnPct, dd: d.stats.maxDD, nifty: d.stats.niftyReturn, note: `To ${nice(d.period.to)}` });
+    const h = history.slice();
+    const live = Object.values(seen); if (d && !live.includes(d)) live.push(d);
+    live.sort((a, b) => a.period.to.localeCompare(b.period.to)).forEach((q) => {
+      const yr = q.period.to.slice(0, 4), full = q.period.to.slice(5) >= "12-24";
+      h.push({ year: yr, ret: q.stats.returnPct, dd: q.stats.maxDD, nifty: q.stats.niftyReturn, note: full ? "" : `To ${nice(q.period.to)}` });
+    });
     plot("c-years", (w) => {
       const H = 260, t = 22, b = 26, v = h.flatMap((q) => [q.ret, q.nifty || 0]), hi = Math.max(...v), lo = Math.min(0, ...v), Yy = (q) => t + (1 - (q - lo) / (hi - lo)) * (H - t - b - (lo < 0 ? 14 : 0)), z = Yy(0), sp = w / h.length, bw = Math.min(24, sp / 2 - 4); let g = "";
       h.forEach((q, i) => { const x = sp * i + sp / 2, tp = `${q.year}${q.note ? ` (${q.note})` : ""}\nSystem ${sg(q.ret, 1)}${q.nifty == null ? "" : `\nNifty 50 ${sg(q.nifty, 1)}`}\nMax drawdown ${q.dd.toFixed(1)}%`;

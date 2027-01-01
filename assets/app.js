@@ -293,7 +293,9 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
   // ─── Live data ───────────────────────────────────────────────────────────
   // Tries up to three times. If the server sent its backup copy, fetch once more for the latest.
   function load(tries, again) {
-    fetch("/api/performance").then((r) => r.json()).then((d) => {
+    const y = window.ProptionPerfYear;
+    fetch("/api/performance" + (y ? `?year=${encodeURIComponent(y)}` : "")).then((r) => r.json()).then((d) => {
+      if (y && window.ProptionPerfYear !== y) return;        // the visitor switched year while this loaded
       if (!d || !d.ok) throw new Error((d && d.error) || "no data");
       fill(d);
       if (d.stale && !again) setTimeout(() => load(1, true), 6000);
@@ -343,7 +345,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().the
       el.classList.toggle("is-neg", t != null && t < 0);
     });
     const vl = $("verified-link");
-    const vu = S.links.performanceLink || d.verifiedUrl; if (vl) { if (vu) vl.href = vu; else vl.removeAttribute("href"); }
+    const vu = (window.ProptionPerfYear && d.sheetUrl) || S.links.performanceLink || d.verifiedUrl; if (vl) { if (vu) vl.href = vu; else vl.removeAttribute("href"); }
     if ($("updated")) $("updated").textContent = `Updated from our trading records · Last updated ${new Date(d.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}`;
     if (window.ProptionRecord && $("performance")) window.ProptionRecord.fill(d);
     if (window.ProptionVisuals) window.ProptionVisuals.setData(d);
