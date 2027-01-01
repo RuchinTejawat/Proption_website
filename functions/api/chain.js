@@ -8,7 +8,7 @@
 // Tab layout: A1 "NIFTY", A2:B12 label/value pairs (spot, future, ATM, VIX,
 // lot size, expiry, time of the last update...), A14 header row and the chain
 // below it in A:M. The same for SENSEX in O:AA.
-import { readTab, toNum } from "./performance.js";
+import { readTab, toNum, parseCSV } from "./performance.js";
 
 const DEFAULTS = {
   SHEET_ID: "17cfDVer-_asbVh2n-GQQEr6pzwi67_j93nmq8z9OeYs",
@@ -30,7 +30,14 @@ export async function onRequestGet(context) {
   if (!url.searchParams.has("fresh")) { const hit = await cache.match(key); if (hit) return out(await hit.text()); }
   try {
     const { rows } = await readTab(env, env.CHAIN_TAB, env.CHAIN_GID, fetch);
-    const body = JSON.stringify(parseChain(rows));
+    let parsed = parseChain(rows);
+    if (!parsed.ok) {
+      // Second try: the plain CSV export of the tab, which keeps every cell as shown
+      const r = await fetch(`https://docs.google.com/spreadsheets/d/${env.SHEET_ID}/export?format=csv&gid=${env.CHAIN_GID}`, { redirect: "follow" });
+      const text = await r.text();
+      if (r.ok && !text.trim().startsWith("<")) parsed = parseChain(parseCSV(text));
+    }
+    const body = JSON.stringify(parsed);
     context.waitUntil(cache.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": `max-age=${Number(env.CHAIN_CACHE_SECONDS)}` } })));
     return out(body);
   } catch (e) {
@@ -56,18 +63,23 @@ function when(v) {
   return `${y}-${p(mo)}-${p(d)}T${p(h)}:${p(mi)}:${p(s || 0)}+05:30`;
 }
 
-function block(rows, col) {
-  const name = String((rows[0] || [])[col] || "").trim().toUpperCase();
-  if (!name) return null;
+function block(rows, col, fallbackName) {
+  // Find the chain's header row ("Strike" in the 7th column of the block), so the reader
+  // does not depend on exact row numbers (the public CSV can drop empty rows).
+  let head = -1;
+  for (let r = 0; r < rows.length; r++) if (/^strike$/i.test(String((rows[r] || [])[col + 6] || "").trim())) { head = r; break; }
+  if (head < 0) return null;
+  const first = String((rows[0] || [])[col] || "").trim().toUpperCase();
+  const name = /^(NIFTY|SENSEX)$/.test(first) ? first : fallbackName;
   const meta = {};
-  for (let r = 1; r <= 12; r++) {
+  for (let r = 0; r < head; r++) {
     const k = String((rows[r] || [])[col] || "").trim().toLowerCase();
     const v = (rows[r] || [])[col + 1];
-    if (k) meta[k] = v;
+    if (k && v !== undefined && String(v).trim() !== "") meta[k] = v;
   }
   const find = (re) => { for (const k of Object.keys(meta)) if (re.test(k)) return meta[k]; return null; };
   const chain = [];
-  for (let r = 14; r < rows.length; r++) {
+  for (let r = head + 1; r < rows.length; r++) {
     const c = (rows[r] || []).slice(col, col + 13);
     const strike = num(c[6]);
     if (!(strike > 0)) continue;
@@ -95,8 +107,8 @@ function block(rows, col) {
 
 export function parseChain(rows) {
   const out = { ok: false, indices: {} };
-  for (const col of [0, 14]) {
-    const b = block(rows, col);
+  for (const [col, nm] of [[0, "NIFTY"], [14, "SENSEX"]]) {
+    const b = block(rows, col, nm);
     if (b && b.chain.length) out.indices[b.name] = b;
   }
   out.ok = Object.keys(out.indices).length > 0;
