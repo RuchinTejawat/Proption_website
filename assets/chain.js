@@ -61,7 +61,7 @@
     statusEl.classList.toggle("live", !!fresh);
     const secs = Math.max(0, Math.round((nextAt - Date.now()) / 1000));
     statusText.textContent = upd
-      ? (fresh ? `Live · updated ${time(t.updated)} · next in ${secs}s` : `Last update ${date(t.updated)}, ${time(t.updated)} IST · market closed or paused`)
+      ? (fresh ? `Delayed by 1 min · data as of ${time(t.updated)} · refresh in ${secs}s` : `Last update ${date(t.updated)}, ${time(t.updated)} IST · market closed or paused`)
       : "Waiting for data";
   }
 
