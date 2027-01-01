@@ -70,3 +70,15 @@
   .oc-table th.k, .oc-table td.k { min-width: 0; }
   .oc.all .oc-table th.b, .oc.all .oc-table td.b { display: table-cell; }
 }
+
+/* Highlights: highest EV and the PMP just above 50%, on each side */
+.oc-table td.hi-ev, .oc-table td.hi-pmp { position: relative; font-weight: 700; }
+.oc-table td.hi-ev { background: #e3f6ec !important; color: #0b7d55 !important; box-shadow: inset 0 0 0 2px #0fa968; }
+.oc-table td.hi-pmp { background: #fff1dc !important; color: #a35c00 !important; box-shadow: inset 0 0 0 2px #e8a23a; }
+.oc-keys { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 13px; color: var(--muted); }
+.oc-keys span { display: inline-flex; align-items: center; gap: 8px; }
+.oc-keys i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.oc-keys .k-ev { background: #e3f6ec; box-shadow: inset 0 0 0 2px #0fa968; }
+.oc-keys .k-pmp { background: #fff1dc; box-shadow: inset 0 0 0 2px #e8a23a; }
+.oc-keys .k-atm { background: var(--accent); }
+.oc-keys .k-itm { background: rgba(31, 90, 230, .12); }

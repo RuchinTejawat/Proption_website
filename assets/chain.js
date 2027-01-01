@@ -31,6 +31,13 @@
     S("lot", t.lot == null ? "–" : String(t.lot)); S("expiry", date(t.expiry));
     const spot = t.spot || t.future;
     const atm = t.atm != null ? t.atm : t.chain.reduce((a, r) => Math.abs(r.strike - spot) < Math.abs(a - spot) ? r.strike : a, t.chain[0].strike);
+    // Highlights per side: the strike with the highest EV, and the strike whose PMP is the smallest value above 50%
+    const pick = (side, key, test, better) => { let best = null; for (const r of t.chain) { const v = r[side][key]; if (v == null || !test(v)) continue; if (best == null || better(v, best.v)) best = { k: r.strike, v }; } return best ? best.k : null; };
+    const hi = {
+      ceEv: pick("ce", "ev", () => true, (a, b) => a > b), peEv: pick("pe", "ev", () => true, (a, b) => a > b),
+      cePmp: pick("ce", "pmp", (v) => v > 50, (a, b) => a < b), pePmp: pick("pe", "pmp", (v) => v > 50, (a, b) => a < b),
+    };
+    const mark = (cond, cls) => cond ? " " + cls : "";
     const prev = last[ix] || {};
     const seen = {};
     body.innerHTML = t.chain.map((r) => {
@@ -38,11 +45,11 @@
       const fl = (side, v) => (prev[r.strike + side] != null && v != null && prev[r.strike + side] !== v) ? " oc-flash" : "";
       seen[r.strike + "c"] = r.ce.ltp; seen[r.strike + "p"] = r.pe.ltp;
       return `<tr class="${r.strike === atm ? "atm" : ""}">
-        <td class="x${ceI}">${rs(r.ce.ev)}</td><td class="x${ceI}">${rs(r.ce.maxProfit)}</td><td class="x${ceI}">${fp(r.ce.pmp)}</td>
+        <td class="x${ceI}${mark(r.strike === hi.ceEv, "hi-ev")}">${rs(r.ce.ev)}</td><td class="x${ceI}">${rs(r.ce.maxProfit)}</td><td class="x${ceI}${mark(r.strike === hi.cePmp, "hi-pmp")}">${fp(r.ce.pmp)}</td>
         <td class="${ceI}">${pop(r.ce.pop)}</td><td class="b${ceI}">${f1(r.ce.be)}</td><td class="ltp${ceI}${fl("c", r.ce.ltp)}">${f2(r.ce.ltp)}</td>
         <td class="k">${f0(r.strike)}</td>
         <td class="ltp${peI}${fl("p", r.pe.ltp)}">${f2(r.pe.ltp)}</td><td class="b${peI}">${f1(r.pe.be)}</td><td class="${peI}">${pop(r.pe.pop)}</td>
-        <td class="x${peI}">${fp(r.pe.pmp)}</td><td class="x${peI}">${rs(r.pe.maxProfit)}</td><td class="x${peI}">${rs(r.pe.ev)}</td></tr>`;
+        <td class="x${peI}${mark(r.strike === hi.pePmp, "hi-pmp")}">${fp(r.pe.pmp)}</td><td class="x${peI}">${rs(r.pe.maxProfit)}</td><td class="x${peI}${mark(r.strike === hi.peEv, "hi-ev")}">${rs(r.pe.ev)}</td></tr>`;
     }).join("");
     last[ix] = seen;
     status(t);
