@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Option Chain: NIFTY and SENSEX — Proption Fintech</title>
+  <meta name="description" content="Live NIFTY and SENSEX option chain with premiums, breakevens and the probability of profit for an option seller at each strike. Updates every minute during market hours." />
+  <meta property="og:title" content="Option Chain: NIFTY and SENSEX — Proption Fintech" />
+  <meta property="og:description" content="Premiums, breakevens and the seller's probability of profit at each strike, updated every minute." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="assets/logo-light.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=53" />
+  <link rel="stylesheet" href="assets/chain.css?v=1" />
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+
+  <main>
+    <section class="section container page-top">
+      <div class="blk b-blue">
+        <div class="sec-head page"><div><span class="badge">Live · every minute</span><h2>Option <span class="g">Chain</span></h2></div>
+          <p class="sub">Premiums, breakevens and the option seller's odds at each strike, for the nearest weekly expiry. The numbers refresh on their own every minute during market hours.</p></div>
+      </div>
+
+      <div class="oc" id="oc">
+        <div class="oc-bar">
+          <div class="oc-toggle" role="tablist" aria-label="Index">
+            <button type="button" role="tab" aria-selected="true" data-ix="NIFTY">NIFTY</button>
+            <button type="button" role="tab" aria-selected="false" data-ix="SENSEX">SENSEX</button>
+          </div>
+          <p class="oc-status" id="oc-status"><span class="oc-dot"></span><span id="oc-status-text">Loading…</span></p>
+        </div>
+
+        <div class="oc-stats" id="oc-stats">
+          <div><span>Spot</span><b data-k="spot">–</b></div>
+          <div><span>Synthetic future</span><b data-k="future">–</b></div>
+          <div><span>ATM strike</span><b data-k="atm">–</b></div>
+          <div><span>India VIX</span><b data-k="vix">–</b></div>
+          <div><span>Lot size</span><b data-k="lot">–</b></div>
+          <div><span>Expiry</span><b data-k="expiry">–</b></div>
+        </div>
+
+        <div class="oc-wrap card">
+          <table class="oc-table" id="oc-table">
+            <thead>
+              <tr class="oc-side"><th colspan="6" class="ce">Calls</th><th class="k"></th><th colspan="6" class="pe">Puts</th></tr>
+              <tr>
+                <th class="x" title="Model expected value per lot for the seller">EV</th>
+                <th class="x" title="Premium × lot size">Max profit</th>
+                <th class="x" title="Chance the seller keeps the full premium">PMP</th>
+                <th title="Chance the seller ends in profit at expiry">POP</th>
+                <th class="b" title="Strike + premium">Breakeven</th>
+                <th>LTP</th>
+                <th class="k">Strike</th>
+                <th>LTP</th>
+                <th class="b" title="Strike − premium">Breakeven</th>
+                <th title="Chance the seller ends in profit at expiry">POP</th>
+                <th class="x" title="Chance the seller keeps the full premium">PMP</th>
+                <th class="x" title="Premium × lot size">Max profit</th>
+                <th class="x" title="Model expected value per lot for the seller">EV</th>
+              </tr>
+            </thead>
+            <tbody id="oc-body"><tr><td colspan="13" class="oc-empty">Loading the option chain…</td></tr></tbody>
+          </table>
+        </div>
+        <button type="button" class="oc-more" id="oc-more" aria-pressed="false">Show all columns</button>
+
+        <div class="oc-legend card">
+          <div><b>LTP</b> Last traded premium.</div>
+          <div><b>Breakeven</b> Where the index must be at expiry for the trade to end flat: strike + premium for a call, strike − premium for a put.</div>
+          <div><b>POP</b> Probability of profit: the chance that an option <em>seller</em> ends in profit at expiry.</div>
+          <div><b>PMP</b> Probability of maximum profit: the chance the option expires worthless and the seller keeps the full premium.</div>
+          <div><b>Max profit</b> The most a seller can make on one lot: premium × lot size.</div>
+          <div><b>EV</b> Expected value per lot for the seller, from Proption's pricing model.</div>
+          <p class="oc-note">Shaded cells are in the money. POP, PMP and EV are model estimates built on volatility and time to expiry; they are not forecasts. For education only, not a recommendation to buy or sell. Research Analyst: CA Prachi Mehta · SEBI RA No. INH000017879</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="site.config.js?v=60"></script>
+  <script src="assets/hero.js?v=36"></script>
+  <script src="assets/app.js?v=63"></script>
+  <script src="assets/chain.js?v=1"></script>
+</body>
+</html>

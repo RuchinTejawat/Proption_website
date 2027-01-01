@@ -211,3 +211,9 @@ Every build (including the 4:45 PM weekday redeploy) reads both tabs, computes t
 - Free access (for now): the form on /intraday-stocks#join adds each person to "Stock Subscribers" as Active
   (Learn.gs `FREE_ACCESS`: autoActivate, days) and returns their personal Telegram link, shown as "Connect Telegram"
   and emailed. The bot username must be saved once (Stock calls → Make start links asks for it).
+
+## Option Chain page (/option-chain)
+- Live NIFTY and SENSEX chain for the nearest weekly expiry, with a NIFTY/SENSEX toggle. The page polls `/api/chain` every 60 seconds.
+- `/api/chain` reads the **Option_Chain** tab (gid 771005) of the Account Automation sheet. That tab pulls only the needed columns from LiveOptions `Nifty_Calc_SA` / `Sensex_Calc_SA` with IMPORTRANGE + QUERY (no OI, IV or theta). The LiveOptions sheet is never read by the website.
+- Columns: EV, Max profit, PMP, POP, Breakeven, LTP | Strike | LTP, Breakeven, POP, PMP, Max profit, EV. On phones only LTP and POP show, with a "Show all columns" button.
+- Server cache: 45 seconds; browsers don't cache.

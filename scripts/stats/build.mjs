@@ -159,7 +159,7 @@ ${A.live_days ? `<li>Days after ${d(A.backtest_to)} (${A.live_days} index-days) 
     </section>
   </main>
   <footer class="footer" id="footer"></footer>
-  <script src="../site.config.js?v=59"></script>
+  <script src="../site.config.js?v=60"></script>
   <script src="../assets/app.js?v=63"></script>
 </body>
 </html>
