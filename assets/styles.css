@@ -862,3 +862,6 @@ body { background: var(--bg); }
   .f-grid > :nth-child(4) { grid-area: legal; }
   .f-grid li a { font-size: 14.5px; }
 }
+
+/* A page header that is the only thing in its band: equal space above and below */
+.blk > .sec-head.page:last-child { margin-bottom: 0; }
